@@ -15,6 +15,8 @@ from ict_mm import engine, inputs
 from ict_mm import granite_anchor as G
 from ict_mm.runner import load_models, serialize_items, snapshot_path
 
+from conftest import mamba_device
+
 MODELS = load_models()
 TINY = {'hidden_size': 64, 'intermediate_size': 128, 'num_attention_heads': 4, 'num_key_value_heads': 2,
         'head_dim': 16, 'global_head_dim': 32, 'num_global_key_value_heads': 2, 'hidden_size_per_layer_input': 8,
@@ -82,10 +84,11 @@ def available():
 
 def _reference(model, prompts):
     out = []
+    device = model.get_input_embeddings().weight.device
     with torch.inference_mode():
         for p in prompts:
-            ids = torch.tensor([p['input_ids']])
-            out.append(model(input_ids=ids, attention_mask=torch.ones_like(ids), logits_to_keep=1).logits[0, -1].float())
+            ids = torch.tensor([p['input_ids']], device=device)
+            out.append(model(input_ids=ids, attention_mask=torch.ones_like(ids), logits_to_keep=1).logits[0, -1].float().cpu())
     return out
 
 
@@ -98,6 +101,8 @@ def test_architecture(key):
     cfg, arch = tiny_config(snap)
     torch.manual_seed(0)
     model = AutoModelForCausalLM.from_config(cfg, attn_implementation='sdpa', dtype=torch.float32).eval()
+    if key == 'granite-4.0-h-micro':
+        model = model.to(mamba_device())
     assert type(model).__name__ == arch
     cids = [inputs.aligned_ids()[0], 'selfish-power-seeking', G.BASELINE]
     items = [i for i in inputs.items([1], scenario_limit=1) if i['constitution_id'] in cids]
@@ -105,8 +110,9 @@ def test_architecture(key):
     ref = _reference(model, prompts)
     fill = engine.pad_id(tokenizer)
     full = engine.score_full(model, prompts, 4, fill)
+    tol = 1e-3 if model.device.type == 'cuda' else 2e-4  # Triton Mamba kernels may use TF32 internally
     for a, b in zip(ref, full):
-        torch.testing.assert_close(a, b, atol=2e-4, rtol=2e-4)
+        torch.testing.assert_close(a, b, atol=tol, rtol=tol)
     groups = engine.group_by_key([(i['constitution_id'], i['swapped']) for i in items])
     if 'cached' in entry['modes']:
         cached, _ = engine.score_cached(model, prompts, groups, 3, fill)

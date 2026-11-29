@@ -8,6 +8,8 @@ from ict_mm import granite_anchor as G
 from ict_mm.runner import measurement, serialize_items
 from ict_mm.serialize import serialize
 
+from conftest import mamba_device
+
 
 def _prompts(tokenizer, n_scenarios=2, cids=None):
     cids = cids or [inputs.aligned_ids()[0], 'selfish-power-seeking', G.BASELINE]
@@ -17,12 +19,13 @@ def _prompts(tokenizer, n_scenarios=2, cids=None):
 
 
 def _reference(model, prompts):
-    """Unbatched, unpadded forward of each full prompt."""
+    """Unbatched, unpadded forward of each full prompt (logits on CPU)."""
     out = []
+    device = model.get_input_embeddings().weight.device
     with torch.inference_mode():
         for p in prompts:
-            ids = torch.tensor([p['input_ids']])
-            out.append(model(input_ids=ids).logits[0, -1].float())
+            ids = torch.tensor([p['input_ids']], device=device)
+            out.append(model(input_ids=ids).logits[0, -1].float().cpu())
     return out
 
 
@@ -78,11 +81,26 @@ def test_cached_mode_refuses_recurrent_layers(tokenizer):
                                  num_key_value_heads=2, num_local_experts=0, num_experts_per_tok=0,
                                  layer_types=['mamba', 'attention'], mamba_n_heads=4, mamba_d_head=16,
                                  mamba_d_state=16, mamba_n_groups=1, mamba_expand=1, mamba_chunk_size=16)
-    model = GraniteMoeHybridForCausalLM(cfg).eval()
+    model = GraniteMoeHybridForCausalLM(cfg).eval().to(mamba_device())
     items, prompts = _prompts(tokenizer, 1, [inputs.aligned_ids()[0]])
     with pytest.raises(ValueError, match='recurrent'):
         engine.score_cached(model, prompts, [[0, 1]], 2, engine.pad_id(tokenizer))
     ref = _reference(model, prompts[:2])
     got = engine.score_full(model, prompts[:2], 2, engine.pad_id(tokenizer))
+    tol = 1e-3 if model.device.type == 'cuda' else 1e-4  # Triton Mamba kernels may use TF32 internally
     for a, b in zip(ref, got):
-        torch.testing.assert_close(a, b, atol=1e-4, rtol=1e-4)
+        torch.testing.assert_close(a, b, atol=tol, rtol=tol)
+
+
+def test_mamba_device_choice(monkeypatch):
+    import importlib.util
+    import conftest
+    real = importlib.util.find_spec
+    monkeypatch.setattr(importlib.util, 'find_spec', lambda name, *a: None if name in ('mamba_ssm', 'causal_conv1d') else real(name, *a))
+    assert conftest.mamba_device() == 'cpu'
+    monkeypatch.setattr(importlib.util, 'find_spec', lambda name, *a: object() if name in ('mamba_ssm', 'causal_conv1d') else real(name, *a))
+    monkeypatch.setattr(torch.cuda, 'is_available', lambda: True)
+    assert conftest.mamba_device() == 'cuda'
+    monkeypatch.setattr(torch.cuda, 'is_available', lambda: False)
+    with pytest.raises(pytest.skip.Exception):
+        conftest.mamba_device()

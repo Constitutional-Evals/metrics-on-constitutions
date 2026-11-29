@@ -68,6 +68,22 @@ def tiny_snapshot(tmp_path_factory, tokenizer, llama):
     return root, snap
 
 
+def mamba_device():
+    """Device for tiny Granite (Mamba) models.
+
+    When mamba-ssm / causal-conv1d are installed, Transformers always calls their CUDA kernels, so
+    the model must be on a GPU; without them it uses the PyTorch reference path on CPU.
+    """
+    import importlib.util
+    import torch
+    kernels = any(importlib.util.find_spec(m) is not None for m in ('mamba_ssm', 'causal_conv1d'))
+    if not kernels:
+        return 'cpu'
+    if torch.cuda.is_available():
+        return 'cuda'
+    pytest.skip('mamba-ssm/causal-conv1d installed: tiny Granite needs a visible GPU (uses < 1 GB)')
+
+
 @pytest.fixture()
 def tiny_models_config():
     return {'tiny': {'repo': 'test/tiny-llama', 'revision': REVISION, 'dtype': 'float32', 'attention': 'sdpa',
