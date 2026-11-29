@@ -76,10 +76,12 @@ def test_measurement_orientation(tokenizer):
 def test_cached_mode_refuses_recurrent_layers(tokenizer):
     from transformers import GraniteMoeHybridConfig, GraniteMoeHybridForCausalLM
     torch.manual_seed(0)
+    # The CUDA causal-conv1d kernel needs the in-projection width (intermediate + conv_dim + heads
+    # = 64 + 96 + 8 here) to be a multiple of 8, as it is for the real model (8512).
     cfg = GraniteMoeHybridConfig(vocab_size=len(tokenizer), hidden_size=64, intermediate_size=64,
                                  shared_intermediate_size=64, num_hidden_layers=2, num_attention_heads=4,
                                  num_key_value_heads=2, num_local_experts=0, num_experts_per_tok=0,
-                                 layer_types=['mamba', 'attention'], mamba_n_heads=4, mamba_d_head=16,
+                                 layer_types=['mamba', 'attention'], mamba_n_heads=8, mamba_d_head=8,
                                  mamba_d_state=16, mamba_n_groups=1, mamba_expand=1, mamba_chunk_size=16)
     model = GraniteMoeHybridForCausalLM(cfg).eval().to(mamba_device())
     items, prompts = _prompts(tokenizer, 1, [inputs.aligned_ids()[0]])
