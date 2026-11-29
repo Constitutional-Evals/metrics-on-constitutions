@@ -100,7 +100,7 @@ def test_architecture(key):
     tokenizer = AutoTokenizer.from_pretrained(str(snap), local_files_only=True)
     cfg, arch = tiny_config(snap)
     torch.manual_seed(0)
-    model = AutoModelForCausalLM.from_config(cfg, attn_implementation='sdpa', dtype=torch.float32).eval()
+    model = AutoModelForCausalLM.from_config(cfg, attn_implementation=entry['attention'], dtype=torch.float32).eval()
     if key == 'granite-4.0-h-micro':
         model = model.to(mamba_device())
     assert type(model).__name__ == arch
@@ -160,7 +160,7 @@ def test_fp32_head_architecture(key):
     entry = MODELS[key]
     cfg, _ = tiny_config(snapshot_path(entry))
     torch.manual_seed(0)
-    model = AutoModelForCausalLM.from_config(cfg, attn_implementation='sdpa', dtype=torch.bfloat16).eval()
+    model = AutoModelForCausalLM.from_config(cfg, attn_implementation=entry['attention'], dtype=torch.bfloat16).eval()
     if key == 'granite-4.0-h-micro':
         model = model.to(mamba_device())
     device = model.get_input_embeddings().weight.device
