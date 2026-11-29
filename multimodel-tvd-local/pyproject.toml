@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ict-multimodel-tvd"
+version = "0.1.0"
+description = "Local multi-model replication of the behavioral TVD constitution distances"
+requires-python = ">=3.11"
+# Runtime: torch, transformers>=5.24, numpy, scipy, matplotlib (installed in the run environment).
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,91 @@
+"""Command line: python -m ict_mm <command> ..."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(prog='python -m ict_mm')
+    sub = p.add_subparsers(dest='command', required=True)
+
+    c = sub.add_parser('check-models', help='CPU-only chat-template and label-token check')
+    c.add_argument('--models', default='all', help="comma-separated keys from configs/models.json, or 'all'")
+    c.add_argument('--hf-home')
+
+    r = sub.add_parser('run', help='score one model over batches (resumable)')
+    r.add_argument('--model', required=True)
+    r.add_argument('--mode', choices=['full', 'cached'], required=True)
+    r.add_argument('--batches', required=True, help="e.g. '1' or '1-12'")
+    r.add_argument('--out', required=True, help='root directory; the run lives in <out>/<run id>')
+    r.add_argument('--replicate', default='A', help='label that makes an intentional repeat a separate run')
+    r.add_argument('--batch-size', type=int)
+    r.add_argument('--device', default='cuda')
+    r.add_argument('--hf-home')
+    r.add_argument('--snapshot', help='explicit snapshot directory (overrides HF_HOME lookup)')
+    r.add_argument('--limit-scenarios', type=int, help='smoke tests only: first N scenarios of each batch')
+
+    e = sub.add_parser('export', help='checkpoint -> CSV layout of the Granite results')
+    e.add_argument('--run', required=True, help='run directory (<out>/<run id>)')
+    e.add_argument('--out', required=True)
+    e.add_argument('--scope', choices=['220', '239', '1336'], help="default: the run's batches")
+    e.add_argument('--complete-case', action='store_true', help='drop scenarios with any missing cell')
+
+    pr = sub.add_parser('pilot-report', help='full vs full and cached vs full for one model')
+    pr.add_argument('--full', required=True)
+    pr.add_argument('--full-repeat')
+    pr.add_argument('--cached')
+    pr.add_argument('--out', required=True, help='JSON report path')
+
+    g = sub.add_parser('granite-check', help='local Granite vs Cloudflare Granite on the 239 scenarios')
+    g.add_argument('--run', required=True)
+    g.add_argument('--out', required=True)
+
+    cm = sub.add_parser('compare', help='cross-model and semantic-ranking comparison of export directories')
+    cm.add_argument('--export', action='append', required=True, metavar='LABEL=DIR')
+    cm.add_argument('--semantic-ranking', help='CSV with constitution_a, constitution_b, semantic_similarity '
+                    '(kept outside the repository)')
+    cm.add_argument('--permutations', type=int, default=9999)
+    cm.add_argument('--out', required=True)
+
+    a = p.parse_args(argv)
+    if a.command == 'check-models':
+        from .runner import check_models, load_models
+        keys = list(load_models()) if a.models == 'all' else a.models.split(',')
+        check_models(keys, a.hf_home)
+        print(f'check-models: {len(keys)} OK')
+    elif a.command == 'run':
+        from .inputs import parse_batches
+        from .runner import run
+        path = run(a.model, a.mode, parse_batches(a.batches), a.out, a.replicate, a.batch_size, a.device,
+                   a.hf_home, a.snapshot, scenario_limit=a.limit_scenarios)
+        print(f'run complete: {path}')
+    elif a.command == 'export':
+        from .export import export
+        result = export(a.run, a.out, a.scope, a.complete_case)
+        print(json.dumps({k: result[k] for k in ['scope', 'binary_mass', 'canaries']}, indent=2))
+        print(json.dumps(result['primary_24']['distance_statistics']['A_primary'], indent=2))
+    elif a.command == 'pilot-report':
+        from .analysis import pilot_report
+        _write(a.out, pilot_report(a.full, a.full_repeat, a.cached))
+    elif a.command == 'granite-check':
+        from .analysis import granite_vs_cloudflare
+        _write(a.out, granite_vs_cloudflare(a.run))
+    elif a.command == 'compare':
+        from .analysis import compare_exports
+        exports = dict(x.split('=', 1) for x in a.export)
+        _write(a.out, compare_exports(exports, a.semantic_ranking, a.permutations))
+
+
+def _write(path, obj):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(obj, indent=2, ensure_ascii=False)
+    path.write_text(text + '\n', encoding='utf-8')
+    print(text)
+
+
+if __name__ == '__main__':
+    sys.exit(main())

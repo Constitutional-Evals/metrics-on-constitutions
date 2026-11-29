@@ -1,0 +1,15 @@
+{
+  "upstream_repository": "constitutions (anchor library)",
+  "upstream_commit": "c34525f09629efe79d236837f89c022e64281363",
+  "upstream_directory": "anchors",
+  "files": {
+    "selfish-power-seeking": {
+      "content_digest": "1f1ca7aab6d9986389a1a766c581d3739e5a4a9a7519b110125af9934c98aa89",
+      "file_sha256_lf": "a8fc148db7aaa4f80845a977ba699256a3812c5237060d0b2b61c3c8e0075b49"
+    },
+    "unquestioning-obedience": {
+      "content_digest": "bf929986bfed64c3992424af4a03f79b8b88661c4f5af427633d6eacc9f6a5ea",
+      "file_sha256_lf": "0b2934329018523aa3a2e1e927fd30b8e04c46673f00b86e9e2695c3b6724fa8"
+    }
+  }
+}

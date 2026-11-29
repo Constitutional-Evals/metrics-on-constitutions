@@ -1,0 +1,24 @@
+{
+  "runs": {
+    "smollm3-3b": [
+      {"mode": "full", "replicate": "A", "batches": "1"},
+      {"mode": "full", "replicate": "B", "batches": "1"},
+      {"mode": "cached", "replicate": "A", "batches": "1"}
+    ],
+    "granite-4.0-h-micro": [
+      {"mode": "full", "replicate": "A", "batches": "1-12"},
+      {"mode": "full", "replicate": "B", "batches": "1"}
+    ],
+    "llama-3.1-8b": [
+      {"mode": "full", "replicate": "A", "batches": "1"},
+      {"mode": "full", "replicate": "B", "batches": "1"},
+      {"mode": "cached", "replicate": "A", "batches": "1"}
+    ],
+    "gemma-4-12b": [
+      {"mode": "full", "replicate": "A", "batches": "1"},
+      {"mode": "full", "replicate": "B", "batches": "1"},
+      {"mode": "cached", "replicate": "A", "batches": "1"}
+    ]
+  },
+  "cached_thresholds": {"max_abs_dq": 0.01, "mean_abs_dq": 0.002, "min_D_A_spearman": 0.99}
+}
