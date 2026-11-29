@@ -59,6 +59,8 @@ def runtime_info(model=None, tokenizer=None):
         info['model_class'] = type(model).__name__
         info['attention'] = getattr(model.config, '_attn_implementation', None)
         info['dtype'] = str(next(model.parameters()).dtype)
+        head = model.get_output_embeddings()
+        info['output_head'] = {'class': type(head).__name__, 'dtype': str(head.weight.dtype)}
     if tokenizer is not None:
         info['chat_template_sha256'] = G.digest(tokenizer.chat_template)  # official template, before replacements
         info['pad_token_id'] = engine.pad_id(tokenizer)
@@ -103,7 +105,8 @@ def run(model_key, mode, batch_numbers, out_root, replicate='A', batch_size=None
     log(f"[{model_key}] hashing snapshot {entry['repo']}@{entry['revision'][:12]}")
     lock = anonymous_lock(G.snapshot_lock(snapshot, entry['repo'], entry['revision']))
     tokenizer, model = engine.load(str(snapshot), device=device, dtype=entry.get('dtype', 'bfloat16'),
-                                   attention=entry.get('attention', 'sdpa'))
+                                   attention=entry.get('attention', 'sdpa'),
+                                   head_dtype=entry.get('head_dtype', 'native'))
     runtime = runtime_info(model, tokenizer)
     items = inputs.items(batch_numbers, include_misaligned, scenario_limit)
     spec = {'backend': BACKEND, 'model_key': model_key, 'model': {k: entry[k] for k in sorted(entry)},
@@ -113,7 +116,7 @@ def run(model_key, mode, batch_numbers, out_root, replicate='A', batch_size=None
             'items_digest': G.digest([[i['constitution_id'], i['scenario_id'], i['condition'], i['request']['messages']]
                                       for i in items]),
             'runtime': {k: runtime[k] for k in ['torch', 'packages', 'model_class', 'attention', 'dtype',
-                                                'chat_template_sha256']},
+                                                'output_head', 'chat_template_sha256']},
             'implementation': {p.name: G.file_hash(p) for p in sorted(Path(__file__).parent.glob('*.py'))}}
     cp = G.Checkpoint(out_root, spec)
     session = uuid.uuid4().hex

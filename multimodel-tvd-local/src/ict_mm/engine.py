@@ -9,6 +9,11 @@ Two modes produce the logits at each prompt's last position:
 Right padding never changes the logits of real positions (causal attention), and the logits are
 read at each row's own last real token. Caches with recurrent (Mamba / linear-attention) layers
 cannot continue a multi-token suffix from a cached state, so cached mode refuses them.
+
+With ``head_dtype='float32'`` the output projection (lm_head) is computed in FP32 from the model's
+own bf16 hidden states. In bf16 the logits carry only 8 significant bits, so log-odds fall on a
+coarse grid (0.0625 at typical magnitudes); the FP32 head removes that rounding without changing
+any other layer. The model's own post-processing (e.g. soft-capping, logit scaling) still runs.
 """
 from __future__ import annotations
 
@@ -22,7 +27,35 @@ def _torch():
     return torch
 
 
-def load(snapshot, device='cuda', dtype='bfloat16', attention='sdpa'):
+def fp32_output_head(model):
+    """Replace model.lm_head (a bias-free or biased nn.Linear) by an FP32 copy that upcasts its input.
+
+    The copy is a separate buffer, so a tied input embedding keeps its original bf16 weight.
+    """
+    torch = _torch()
+    head = getattr(model, 'lm_head', None)
+    if not isinstance(head, torch.nn.Linear) or model.get_output_embeddings() is not head:
+        raise ValueError('Expected model.lm_head to be the nn.Linear output embedding')
+
+    class FP32OutputHead(torch.nn.Module):
+        def __init__(self, linear):
+            super().__init__()
+            self.in_features, self.out_features = linear.in_features, linear.out_features
+            self.register_buffer('weight', linear.weight.detach().to(torch.float32).clone())
+            self.register_buffer('bias', None if linear.bias is None
+                                 else linear.bias.detach().to(torch.float32).clone())
+
+        def forward(self, hidden_states):
+            return torch.nn.functional.linear(hidden_states.to(torch.float32), self.weight, self.bias)
+
+    wrapped = FP32OutputHead(head)
+    model.lm_head = wrapped
+    if model.get_output_embeddings() is not wrapped:
+        raise ValueError('Output embedding replacement did not take effect')
+    return wrapped
+
+
+def load(snapshot, device='cuda', dtype='bfloat16', attention='sdpa', head_dtype='native'):
     """Load tokenizer and model from a local snapshot; no network, no offload, no quantization."""
     torch = _torch()
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -39,6 +72,11 @@ def load(snapshot, device='cuda', dtype='bfloat16', attention='sdpa'):
         raise ValueError('Model not fully on the requested device (offload prohibited)')
     if any(p.is_floating_point() and p.dtype != torch_dtype for p in model.parameters()):
         raise ValueError('Unexpected weight precision')
+    if head_dtype == 'float32':
+        torch.backends.cuda.matmul.allow_tf32 = False  # FP32 head must not fall back to TF32 matmuls
+        fp32_output_head(model)
+    elif head_dtype != 'native':
+        raise ValueError(f'Unknown head_dtype {head_dtype}')
     model.eval()
     return tokenizer, model
 

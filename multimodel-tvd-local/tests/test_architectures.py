@@ -150,3 +150,20 @@ def test_real_template(key):
         assert 'Today Date: 29 November 2026\nReasoning Mode: /no_think' in prompts[0]['text']
     if key == 'llama-3.1-8b':
         assert 'Today Date: 26 Jul 2024' in prompts[0]['text']
+
+
+@pytest.mark.parametrize('key', available())
+def test_fp32_head_architecture(key):
+    """The FP32 head works for every real architecture in bf16 (Granite on GPU when its kernels need it)."""
+    from transformers import AutoModelForCausalLM
+    from test_engine import check_fp32_head
+    entry = MODELS[key]
+    cfg, _ = tiny_config(snapshot_path(entry))
+    torch.manual_seed(0)
+    model = AutoModelForCausalLM.from_config(cfg, attn_implementation='sdpa', dtype=torch.bfloat16).eval()
+    if key == 'granite-4.0-h-micro':
+        model = model.to(mamba_device())
+    device = model.get_input_embeddings().weight.device
+    ids = torch.randint(10, 1000, (1, 64), device=device)
+    native, upgraded = check_fp32_head(model, ids)
+    assert native.shape == upgraded.shape

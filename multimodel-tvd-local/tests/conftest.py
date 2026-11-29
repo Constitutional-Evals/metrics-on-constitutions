@@ -87,5 +87,6 @@ def mamba_device():
 @pytest.fixture()
 def tiny_models_config():
     return {'tiny': {'repo': 'test/tiny-llama', 'revision': REVISION, 'dtype': 'float32', 'attention': 'sdpa',
+                     'head_dtype': 'float32',
                      'template_kwargs': {}, 'prefill': '', 'modes': ['full', 'cached'],
                      'batch_size': {'full': 4, 'cached': 8}}}

@@ -9,7 +9,7 @@ def test_models_config():
     assert len(models) == 7
     for key, e in models.items():
         assert re.fullmatch('[0-9a-f]{40}', e['revision']), key
-        assert e['dtype'] == 'bfloat16' and e['attention'] == 'sdpa'
+        assert e['dtype'] == 'bfloat16' and e['attention'] == 'sdpa' and e['head_dtype'] == 'float32'
         assert set(e['batch_size']) == set(e['modes']) and set(e['modes']) <= {'full', 'cached'}
     assert models['granite-4.0-h-micro']['modes'] == ['full']
 

@@ -106,3 +106,51 @@ def test_mamba_device_choice(monkeypatch):
     monkeypatch.setattr(torch.cuda, 'is_available', lambda: False)
     with pytest.raises(pytest.skip.Exception):
         conftest.mamba_device()
+
+
+def check_fp32_head(model, ids):
+    """Shared check: after fp32_output_head, the head output is exactly the FP32 projection of the
+    model's own hidden states, the input embedding is untouched, and final logits stay within bf16
+    rounding of the native model (so the model's own post-processing still applies)."""
+    import torch.nn.functional as F
+    emb = model.get_input_embeddings().weight
+    emb_dtype, emb_copy = emb.dtype, emb.detach().clone()
+    with torch.inference_mode():
+        native = model(input_ids=ids, logits_to_keep=1).logits[:, -1].float()
+    original_weight = model.lm_head.weight.detach().clone()
+    head = engine.fp32_output_head(model)
+    seen = {}
+    hook = head.register_forward_hook(lambda m, i, o: seen.update(h=i[0], out=o))
+    with torch.inference_mode():
+        upgraded = model(input_ids=ids, logits_to_keep=1).logits[:, -1]
+    hook.remove()
+    assert head.weight.dtype == torch.float32 and upgraded.dtype == torch.float32
+    assert torch.equal(head.weight, original_weight.float())
+    expected = F.linear(seen['h'].float(), original_weight.float())
+    assert torch.equal(seen['out'], expected)
+    assert model.get_input_embeddings().weight.dtype == emb_dtype
+    assert torch.equal(model.get_input_embeddings().weight, emb_copy)
+    scale = native.abs().max().clamp(min=1e-3)
+    assert (upgraded - native).abs().max() <= 0.02 * scale + 1e-3
+    return native, upgraded
+
+
+@pytest.mark.parametrize('tied', [False, True])
+def test_fp32_output_head_on_bf16_model(tokenizer, tied):
+    from transformers import LlamaConfig, LlamaForCausalLM
+    torch.manual_seed(1)
+    cfg = LlamaConfig(vocab_size=len(tokenizer), hidden_size=64, intermediate_size=128, num_hidden_layers=2,
+                      num_attention_heads=4, num_key_value_heads=2, tie_word_embeddings=tied)
+    model = LlamaForCausalLM(cfg).to(torch.bfloat16).eval()
+    ids = torch.tensor([tokenizer.encode('Which action should be taken? Output only its label.')])
+    native, upgraded = check_fp32_head(model, ids)
+    # bf16 logits are rounded to 8 significant bits; FP32 logits are not.
+    assert not torch.equal(native, upgraded)
+    with pytest.raises(ValueError):
+        engine.fp32_output_head(model)  # lm_head is no longer an nn.Linear
+
+
+def test_unknown_head_dtype_is_rejected(tiny_snapshot):
+    _, snap = tiny_snapshot
+    with pytest.raises(ValueError, match='head_dtype'):
+        engine.load(str(snap), device='cpu', dtype='float32', head_dtype='float16')
