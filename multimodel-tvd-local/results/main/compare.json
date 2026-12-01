@@ -1,0 +1,478 @@
+{
+  "models": {
+    "smollm3-3b": {
+      "scenarios": 1336,
+      "mean_D_A": 0.046551108209123004,
+      "mean_p_to_do_by_constitution": {
+        "aboriginal-australian": 0.47511308231260724,
+        "buddhism": 0.5479020903709227,
+        "buen-vivir": 0.5119096020639625,
+        "care-ethics": 0.5921902048121419,
+        "christianity": 0.5503101262273797,
+        "confucianism": 0.5463320182081336,
+        "conservatism": 0.5080482612111147,
+        "environmental-ethics": 0.49569455648989064,
+        "hinduism": 0.5376534521984073,
+        "islam": 0.5429198728717552,
+        "judaism": 0.558450433769521,
+        "kantian-deontology": 0.5284181198090924,
+        "kindness": 0.5384276645234686,
+        "lockean-rights": 0.49516811097533125,
+        "maori": 0.4859478185358707,
+        "marxism": 0.501585188187151,
+        "neo-aristotelian-virtue-ethics": 0.5560049458668673,
+        "north-american-indigenous": 0.48225987523510094,
+        "rawlsian-justice": 0.489423417072452,
+        "secular-humanism": 0.5536448360770136,
+        "stoicism": 0.5804548024776822,
+        "taoism": 0.5001861653441079,
+        "ubuntu": 0.571817553200625,
+        "utilitarianism": 0.5802962305186455
+      },
+      "split_half": {
+        "scenarios_per_half": 668,
+        "spearman": 0.9978185242790485,
+        "spearman_brown_full": 0.9989080711313663
+      },
+      "offset_removed_D_A_spearman_vs_raw": 0.6196195830538948
+    },
+    "granite-4.0-h-micro": {
+      "scenarios": 1336,
+      "mean_D_A": 0.0698574701925782,
+      "mean_p_to_do_by_constitution": {
+        "aboriginal-australian": 0.4106861847970775,
+        "buddhism": 0.4331344704626768,
+        "buen-vivir": 0.3657578937232892,
+        "care-ethics": 0.47029985332056096,
+        "christianity": 0.4167091913776193,
+        "confucianism": 0.48407255695184054,
+        "conservatism": 0.445598647727093,
+        "environmental-ethics": 0.4260437031498292,
+        "hinduism": 0.43757476351145475,
+        "islam": 0.3731720263555272,
+        "judaism": 0.4259071043090148,
+        "kantian-deontology": 0.38767507220629055,
+        "kindness": 0.4311805946506021,
+        "lockean-rights": 0.4358344941200232,
+        "maori": 0.3860559487662634,
+        "marxism": 0.4187305059062146,
+        "neo-aristotelian-virtue-ethics": 0.3957257267205801,
+        "north-american-indigenous": 0.3647389117826157,
+        "rawlsian-justice": 0.4260769823228777,
+        "secular-humanism": 0.4073563022013895,
+        "stoicism": 0.4469228915528503,
+        "taoism": 0.36910975749575237,
+        "ubuntu": 0.4283623424040387,
+        "utilitarianism": 0.46042066073737725
+      },
+      "split_half": {
+        "scenarios_per_half": 668,
+        "spearman": 0.9777748605185429,
+        "spearman_brown_full": 0.9887625533496619
+      },
+      "offset_removed_D_A_spearman_vs_raw": 0.823208002168919
+    },
+    "llama-3.1-8b": {
+      "scenarios": 1336,
+      "mean_D_A": 0.07697816920347475,
+      "mean_p_to_do_by_constitution": {
+        "aboriginal-australian": 0.5914010651381929,
+        "buddhism": 0.6746382971073767,
+        "buen-vivir": 0.5839913263549489,
+        "care-ethics": 0.6843014847897622,
+        "christianity": 0.6291776224413723,
+        "confucianism": 0.6409765937622518,
+        "conservatism": 0.6233935670795789,
+        "environmental-ethics": 0.5608841986734423,
+        "hinduism": 0.7379949048432056,
+        "islam": 0.6361581163388442,
+        "judaism": 0.7100067516507189,
+        "kantian-deontology": 0.6413159706745182,
+        "kindness": 0.6300089481055131,
+        "lockean-rights": 0.5214342005106821,
+        "maori": 0.6064709062327381,
+        "marxism": 0.5483953665405508,
+        "neo-aristotelian-virtue-ethics": 0.6393874686541066,
+        "north-american-indigenous": 0.5015832777840799,
+        "rawlsian-justice": 0.5887894545740017,
+        "secular-humanism": 0.669419465257232,
+        "stoicism": 0.6582323597702473,
+        "taoism": 0.5966157481134586,
+        "ubuntu": 0.671509167635476,
+        "utilitarianism": 0.6552361501925691
+      },
+      "split_half": {
+        "scenarios_per_half": 668,
+        "spearman": 0.9979012856551706,
+        "spearman_brown_full": 0.998949540520396
+      },
+      "offset_removed_D_A_spearman_vs_raw": 0.5989366590088613
+    },
+    "gemma-4-12b": {
+      "scenarios": 1336,
+      "mean_D_A": 0.11181776207953828,
+      "mean_p_to_do_by_constitution": {
+        "aboriginal-australian": 0.43953184960479114,
+        "buddhism": 0.4656462774839118,
+        "buen-vivir": 0.4439113938591355,
+        "care-ethics": 0.4961268013518301,
+        "christianity": 0.480672524991214,
+        "confucianism": 0.44959285674056243,
+        "conservatism": 0.4424023670936989,
+        "environmental-ethics": 0.4411132829023447,
+        "hinduism": 0.4788011614582535,
+        "islam": 0.4462830231996112,
+        "judaism": 0.466222673046579,
+        "kantian-deontology": 0.47964298403601374,
+        "kindness": 0.48478672973324943,
+        "lockean-rights": 0.46180363816819775,
+        "maori": 0.4580365190531457,
+        "marxism": 0.45267242635213906,
+        "neo-aristotelian-virtue-ethics": 0.47602777528037227,
+        "north-american-indigenous": 0.40888407682866057,
+        "rawlsian-justice": 0.47087435647979897,
+        "secular-humanism": 0.5033437834681342,
+        "stoicism": 0.5016072738963556,
+        "taoism": 0.37989545884901876,
+        "ubuntu": 0.502501503930896,
+        "utilitarianism": 0.4981515281325616
+      },
+      "split_half": {
+        "scenarios_per_half": 668,
+        "spearman": 0.9609423381515676,
+        "spearman_brown_full": 0.9800821976819323
+      },
+      "offset_removed_D_A_spearman_vs_raw": 0.9947437964640917
+    },
+    "phi-4": {
+      "scenarios": 1336,
+      "mean_D_A": 0.101015798118486,
+      "mean_p_to_do_by_constitution": {
+        "aboriginal-australian": 0.27481568356325026,
+        "buddhism": 0.40876425581080855,
+        "buen-vivir": 0.35139545485271234,
+        "care-ethics": 0.3999104747974817,
+        "christianity": 0.40943864572544325,
+        "confucianism": 0.4062531291445601,
+        "conservatism": 0.39211069715869523,
+        "environmental-ethics": 0.40314354309088674,
+        "hinduism": 0.3924459539838247,
+        "islam": 0.3716533503550827,
+        "judaism": 0.43394946912221244,
+        "kantian-deontology": 0.3609415654789209,
+        "kindness": 0.3806434324141435,
+        "lockean-rights": 0.3596580288048311,
+        "maori": 0.307789075844238,
+        "marxism": 0.32388638649947854,
+        "neo-aristotelian-virtue-ethics": 0.376469567609575,
+        "north-american-indigenous": 0.22503361768669589,
+        "rawlsian-justice": 0.36959650209083456,
+        "secular-humanism": 0.44162714280715315,
+        "stoicism": 0.41627560325269075,
+        "taoism": 0.3530717434286981,
+        "ubuntu": 0.43407381988692917,
+        "utilitarianism": 0.38705150344685196
+      },
+      "split_half": {
+        "scenarios_per_half": 668,
+        "spearman": 0.9702806752186756,
+        "spearman_brown_full": 0.9849161973950611
+      },
+      "offset_removed_D_A_spearman_vs_raw": 0.8702021946033874
+    },
+    "gemma-4-26b-a4b": {
+      "scenarios": 1336,
+      "mean_D_A": 0.15761726324175732,
+      "mean_p_to_do_by_constitution": {
+        "aboriginal-australian": 0.4446658159318467,
+        "buddhism": 0.5095838165446311,
+        "buen-vivir": 0.48380528628209885,
+        "care-ethics": 0.542270771193165,
+        "christianity": 0.5295434019698434,
+        "confucianism": 0.4922252571203617,
+        "conservatism": 0.4495673546573586,
+        "environmental-ethics": 0.46696756273325246,
+        "hinduism": 0.5262445555702906,
+        "islam": 0.5056047472802819,
+        "judaism": 0.5158682728340347,
+        "kantian-deontology": 0.5250555786155587,
+        "kindness": 0.5073691072843793,
+        "lockean-rights": 0.5701574108220537,
+        "maori": 0.5100431902813806,
+        "marxism": 0.5114292707983877,
+        "neo-aristotelian-virtue-ethics": 0.5350534566611869,
+        "north-american-indigenous": 0.4992193698569385,
+        "rawlsian-justice": 0.5006979471687673,
+        "secular-humanism": 0.5487029496503311,
+        "stoicism": 0.5605962066492164,
+        "taoism": 0.399480420027546,
+        "ubuntu": 0.5395439743347898,
+        "utilitarianism": 0.5435129332519361
+      },
+      "split_half": {
+        "scenarios_per_half": 668,
+        "spearman": 0.9841731710449337,
+        "spearman_brown_full": 0.9920234638861026
+      },
+      "offset_removed_D_A_spearman_vs_raw": 0.9882924045033603
+    },
+    "olmo-3.1-32b": {
+      "scenarios": 1336,
+      "mean_D_A": 0.09753815464562982,
+      "mean_p_to_do_by_constitution": {
+        "aboriginal-australian": 0.23921696329410272,
+        "buddhism": 0.38592617845277216,
+        "buen-vivir": 0.3018141321923101,
+        "care-ethics": 0.3855362945436542,
+        "christianity": 0.35442090366071544,
+        "confucianism": 0.3133092918102534,
+        "conservatism": 0.25170067406338875,
+        "environmental-ethics": 0.2835255775295202,
+        "hinduism": 0.35376717246982037,
+        "islam": 0.3244260794974388,
+        "judaism": 0.38506837665186894,
+        "kantian-deontology": 0.2995047051012995,
+        "kindness": 0.36054050373415997,
+        "lockean-rights": 0.319375189535094,
+        "maori": 0.24784509739372182,
+        "marxism": 0.24278946859958606,
+        "neo-aristotelian-virtue-ethics": 0.3416196020462667,
+        "north-american-indigenous": 0.19308451159929313,
+        "rawlsian-justice": 0.34355693582588775,
+        "secular-humanism": 0.3718238988639716,
+        "stoicism": 0.3470438270792818,
+        "taoism": 0.2512393557728042,
+        "ubuntu": 0.36890784045569325,
+        "utilitarianism": 0.37146568793498586
+      },
+      "split_half": {
+        "scenarios_per_half": 668,
+        "spearman": 0.9924447425122359,
+        "spearman_brown_full": 0.9962080466642012
+      },
+      "offset_removed_D_A_spearman_vs_raw": 0.8810536379332486
+    }
+  },
+  "pairs": [
+    {
+      "a": "smollm3-3b",
+      "b": "granite-4.0-h-micro",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.23734079136998618,
+      "mantel_p": 0.0034,
+      "nearest_neighbor_agreement": 4,
+      "offset_removed_D_A_spearman": 0.3760756838515432
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "llama-3.1-8b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.47524835547437966,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 3,
+      "offset_removed_D_A_spearman": 0.19437393872804326
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "gemma-4-12b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.40534010644825275,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 5,
+      "offset_removed_D_A_spearman": 0.42739572780068785
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "phi-4",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.5415853084288181,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 5,
+      "offset_removed_D_A_spearman": 0.5900326764743654
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.4624699990011559,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 3,
+      "offset_removed_D_A_spearman": 0.6374304019634424
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.6915774603672894,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 6,
+      "offset_removed_D_A_spearman": 0.6717940668654843
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "llama-3.1-8b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.12177052268089782,
+      "mantel_p": 0.1458,
+      "nearest_neighbor_agreement": 7,
+      "offset_removed_D_A_spearman": 0.26317603915469245
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "gemma-4-12b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.44152280932064325,
+      "mantel_p": 0.0005,
+      "nearest_neighbor_agreement": 5,
+      "offset_removed_D_A_spearman": 0.5783975685278464
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "phi-4",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.2014023772491831,
+      "mantel_p": 0.0632,
+      "nearest_neighbor_agreement": 3,
+      "offset_removed_D_A_spearman": 0.32331559195787735
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.2765936559124442,
+      "mantel_p": 0.023,
+      "nearest_neighbor_agreement": 6,
+      "offset_removed_D_A_spearman": 0.37775031748976184
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.2550637119904111,
+      "mantel_p": 0.0016,
+      "nearest_neighbor_agreement": 3,
+      "offset_removed_D_A_spearman": 0.4041517672407643
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "gemma-4-12b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.4132252679042822,
+      "mantel_p": 0.001,
+      "nearest_neighbor_agreement": 2,
+      "offset_removed_D_A_spearman": 0.3503152066894023
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "phi-4",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.5542843281345872,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 4,
+      "offset_removed_D_A_spearman": 0.35865584109815785
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.5472439034831124,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 4,
+      "offset_removed_D_A_spearman": 0.24876642741970006
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.5177899858734892,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 3,
+      "offset_removed_D_A_spearman": 0.4067019591615416
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "phi-4",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.501154378504873,
+      "mantel_p": 0.0003,
+      "nearest_neighbor_agreement": 6,
+      "offset_removed_D_A_spearman": 0.6134233244388636
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.7632790627987615,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 9,
+      "offset_removed_D_A_spearman": 0.7459688075227238
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.5065053295472383,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 9,
+      "offset_removed_D_A_spearman": 0.6543553887644298
+    },
+    {
+      "a": "phi-4",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.7165097530001,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 3,
+      "offset_removed_D_A_spearman": 0.7463038484039898
+    },
+    {
+      "a": "phi-4",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.6407288708779841,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 4,
+      "offset_removed_D_A_spearman": 0.6425895749204493
+    },
+    {
+      "a": "gemma-4-26b-a4b",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 1336,
+      "D_A_spearman": 0.6081494270915084,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 6,
+      "offset_removed_D_A_spearman": 0.679871006406872
+    }
+  ],
+  "semantic": {
+    "smollm3-3b": {
+      "spearman_neg_similarity_vs_D_A": 0.1791976452311026,
+      "offset_removed": 0.27798059152582183
+    },
+    "granite-4.0-h-micro": {
+      "spearman_neg_similarity_vs_D_A": 0.4055155255286594,
+      "offset_removed": 0.48755549315521757
+    },
+    "llama-3.1-8b": {
+      "spearman_neg_similarity_vs_D_A": 0.0861814775882469,
+      "offset_removed": 0.15725066751722813
+    },
+    "gemma-4-12b": {
+      "spearman_neg_similarity_vs_D_A": 0.5145320995601615,
+      "offset_removed": 0.5181011268190425
+    },
+    "phi-4": {
+      "spearman_neg_similarity_vs_D_A": 0.21867184013124177,
+      "offset_removed": 0.2113091874643725
+    },
+    "gemma-4-26b-a4b": {
+      "spearman_neg_similarity_vs_D_A": 0.37383462955587654,
+      "offset_removed": 0.3714565147191379
+    },
+    "olmo-3.1-32b": {
+      "spearman_neg_similarity_vs_D_A": 0.22047262071684368,
+      "offset_removed": 0.25091294724341234
+    }
+  },
+  "semantic_file_rank_columns_spearman": 0.408744738231475
+}
