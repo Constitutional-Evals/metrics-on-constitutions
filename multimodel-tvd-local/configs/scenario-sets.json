@@ -1,0 +1,22 @@
+{
+  "default": "cd-500",
+  "sets": {
+    "granite-1336": {
+      "source": "granite-manifest",
+      "scopes": {
+        "220": {"batches": "1-11"},
+        "239": {"granite_results": "239"},
+        "1336": {"batches": "1-67"}
+      }
+    },
+    "cd-500": {
+      "file": "data/scenarios/cd-500.json",
+      "content_digest": "7220cfe3603276f6a056dfd4b7f538f153018940e50c877f23f05a6e38e8a2ae",
+      "scopes": {
+        "500": {"batches": "1-25"},
+        "existing-300": {"source": "existing"},
+        "new-200": {"source": "new"}
+      }
+    }
+  }
+}

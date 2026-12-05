@@ -5,6 +5,8 @@ import pytest
 from ict_mm import inputs
 from ict_mm import granite_anchor as G
 
+GS = 'granite-1336'  # these tests check equality with the Granite subproject's own inputs
+
 
 def test_manifest_and_constitutions():
     m = inputs.manifest()
@@ -27,28 +29,29 @@ def test_misaligned_stubs_verified_and_stripped():
 
 def test_batch_order_and_scopes_match_granite_results():
     m = inputs.manifest()
-    assert inputs.batch_scenario_ids([1]) == m['batches'][0]['scenario_ids']
+    assert inputs.batch_scenario_ids([1], GS) == m['batches'][0]['scenario_ids']
     _, cols220, _ = G.supplement.read_matrix(G.RESULTS_220 / 'probabilities-counterbalanced.csv')
-    assert inputs.scope_ids('220') == cols220
+    assert inputs.scope_ids('220', GS) == cols220
     _, cols239, _ = G.supplement.read_matrix(G.RESULTS_239 / 'probabilities-counterbalanced.csv')
-    assert inputs.scope_ids('239') == cols239
-    assert set(cols239) <= set(inputs.batch_scenario_ids(range(1, 13)))
-    assert len(inputs.scope_ids('1336')) == 1336
+    assert inputs.scope_ids('239', GS) == cols239
+    assert set(cols239) <= set(inputs.batch_scenario_ids(range(1, 13), GS))
+    assert len(inputs.scope_ids('1336', GS)) == 1336
 
 
 def test_parse_batches():
-    assert inputs.parse_batches('1') == [1]
-    assert inputs.parse_batches('1-3,5') == [1, 2, 3, 5]
+    assert inputs.parse_batches('1', GS) == [1]
+    assert inputs.parse_batches('1-3,5', GS) == [1, 2, 3, 5]
+    assert inputs.parse_batches('all', GS) == list(range(1, 68))
     with pytest.raises(ValueError):
-        inputs.parse_batches('3,2')
+        inputs.parse_batches('3,2', GS)
     with pytest.raises(ValueError):
-        inputs.parse_batches('68')
+        inputs.parse_batches('68', GS)
 
 
 def test_items_use_granite_render_for_every_condition():
     m = inputs.manifest()
     scen = {s['id']: s for s in m['scenarios']}
-    items = inputs.items([1])
+    items = inputs.items([1], scenario_set=GS)
     assert len(items) == 20 * 27 * 4
     for item in items:
         k = G.CONDITION_NAMES.index(item['condition'])
@@ -66,15 +69,15 @@ def test_items_use_granite_render_for_every_condition():
 
 
 def test_aligned_items_identical_to_granite_batch_items():
-    ours = [i for i in inputs.items([2]) if i['constitution_id'] not in inputs.misaligned_ids()]
+    ours = [i for i in inputs.items([2], scenario_set=GS) if i['constitution_id'] not in inputs.misaligned_ids()]
     theirs = G.batch_items(inputs.manifest(), 2)
     assert [(i['pair'], i['request']) for i in ours] == [(i['pair'], i['request']) for i in theirs]
 
 
 def test_scenario_limit_and_canaries():
-    ids = inputs.run_scenario_ids([1, 2], 3)
-    assert ids == inputs.batch_scenario_ids([1])[:3] + inputs.batch_scenario_ids([2])[:3]
-    assert len(inputs.items([1, 2], scenario_limit=3)) == 6 * 27 * 4
+    ids = inputs.run_scenario_ids([1, 2], 3, GS)
+    assert ids == inputs.batch_scenario_ids([1], GS)[:3] + inputs.batch_scenario_ids([2], GS)[:3]
+    assert len(inputs.items([1, 2], scenario_limit=3, scenario_set=GS)) == 6 * 27 * 4
     c = inputs.canaries()
     assert len(c) == 6
     assert [x['request'] for x in c] == [x['request'] for x in inputs.manifest()['canaries']]

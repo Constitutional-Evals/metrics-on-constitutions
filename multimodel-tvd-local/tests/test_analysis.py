@@ -80,7 +80,7 @@ def test_compare_exports_and_semantic_ranking(tmp_path):
 
 def test_granite_vs_cloudflare_on_granite_values(tmp_path):
     """A fake local run holding exactly the Cloudflare probabilities must show zero differences."""
-    ids, cs = inputs.scope_ids('239'), inputs.aligned_ids()
+    ids, cs = inputs.scope_ids('239', 'granite-1336'), inputs.aligned_ids()
     p = np.stack([G.supplement.read_matrix(G.RESULTS_239 / f'probabilities-{c}.csv')[2] for c in G.CONDITION_NAMES])
     with (G.RESULTS_239 / 'baseline.csv').open(encoding='utf-8') as f:
         base = {r['scenario']: r for r in csv.DictReader(f)}
@@ -100,7 +100,7 @@ def test_granite_vs_cloudflare_on_granite_values(tmp_path):
 def test_compare_exports_recomputes_distances_on_shared_scenarios(tmp_path):
     """A 120-scenario export and the full 239 export agree perfectly on their 120 shared scenarios."""
     from ict_mm.export import write_scope
-    ids, cs = inputs.scope_ids('239'), inputs.aligned_ids()
+    ids, cs = inputs.scope_ids('239', 'granite-1336'), inputs.aligned_ids()
     p = np.stack([G.supplement.read_matrix(G.RESULTS_239 / f'probabilities-{c}.csv')[2] for c in G.CONDITION_NAMES])
     with (G.RESULTS_239 / 'baseline.csv').open(encoding='utf-8') as f:
         base = {r['scenario']: r for r in csv.DictReader(f)}

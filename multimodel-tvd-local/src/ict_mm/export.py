@@ -151,11 +151,13 @@ def mass_summary(records):
 
 
 def export(run_dir, out, scope=None, complete_case=False):
-    """Write primary (24 aligned) and sanity-26 outputs for a scope ('220', '239', '1336' or the run's batches)."""
+    """Write primary (24 aligned) and sanity-26 outputs for a named scope of the run's scenario set
+    (configs/scenario-sets.json), or for the run's batches when no scope is given."""
     spec, records = read_checkpoint(run_dir)
     out = Path(out)
-    run_ids = inputs.run_scenario_ids(spec['batches'], spec.get('scenario_limit'))
-    ids = inputs.scope_ids(scope) if scope else run_ids
+    set_name = inputs.spec_scenario_set(spec)
+    run_ids = inputs.run_scenario_ids(spec['batches'], spec.get('scenario_limit'), set_name)
+    ids = inputs.scope_ids(scope, set_name) if scope else run_ids
     if not set(ids) <= set(run_ids):
         raise ValueError('Scope includes scenarios outside the run\'s batches')
     names = inputs.titles()
@@ -177,7 +179,7 @@ def export(run_dir, out, scope=None, complete_case=False):
     heatmap(out / 'primary-distance-heatmap.png', d, aligned, names, title)
     result = {'run_id': Path(run_dir).name, 'model': spec['model'], 'mode': spec['mode'],
               'replicate': spec['replicate'], 'batch_size': spec['batch_size'], 'batches': spec['batches'],
-              'scope': scope or 'run-batches', 'scenario_ids': ids, 'primary_24': primary,
+              'scenario_set': set_name, 'scope': scope or 'run-batches', 'scenario_ids': ids, 'primary_24': primary,
               'binary_mass': mass_summary(records),
               'canaries': canary_drift(records, inputs.manifest()['drift_thresholds'])}
     if len(all_cs) > len(aligned):

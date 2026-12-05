@@ -94,12 +94,16 @@ def score(model, tokenizer, prompts, keys, mode, batch_size):
 
 
 def run(model_key, mode, batch_numbers, out_root, replicate='A', batch_size=None, device='cuda',
-        hf_home=None, snapshot=None, include_misaligned=True, models=None, log=print, scenario_limit=None):
+        hf_home=None, snapshot=None, include_misaligned=True, models=None, log=print, scenario_limit=None,
+        scenario_set=None):
     models = models or load_models()
     entry = models[model_key]
     if mode not in entry['modes']:
         raise ValueError(f"Mode {mode} not allowed for {model_key}; allowed: {entry['modes']}")
     batch_size = int(batch_size or entry['batch_size'][mode])
+    set_name = inputs.resolve_scenario_set(scenario_set)
+    set_digest = inputs.load_scenario_set(set_name)['digest']
+    items = inputs.items(batch_numbers, include_misaligned, scenario_limit, set_name)  # validates the batches
     snapshot = Path(snapshot) if snapshot else snapshot_path(entry, hf_home)
     os.environ.setdefault('HF_HUB_OFFLINE', '1')
     log(f"[{model_key}] hashing snapshot {entry['repo']}@{entry['revision'][:12]}")
@@ -108,9 +112,9 @@ def run(model_key, mode, batch_numbers, out_root, replicate='A', batch_size=None
                                    attention=entry.get('attention', 'sdpa'),
                                    head_dtype=entry.get('head_dtype', 'native'))
     runtime = runtime_info(model, tokenizer)
-    items = inputs.items(batch_numbers, include_misaligned, scenario_limit)
     spec = {'backend': BACKEND, 'model_key': model_key, 'model': {k: entry[k] for k in sorted(entry)},
             'lock': lock, 'mode': mode, 'batch_size': batch_size, 'replicate': replicate,
+            'scenario_set': {'name': set_name, 'digest': set_digest},
             'batches': list(batch_numbers), 'scenario_limit': scenario_limit, 'constitution_ids': inputs.constitution_ids(include_misaligned),
             'granite_manifest_run_id': G.RUN_ID, 'misaligned': {c: G.digest(o) for c, o in inputs.misaligned().items()},
             'items_digest': G.digest([[i['constitution_id'], i['scenario_id'], i['condition'], i['request']['messages']]
@@ -126,12 +130,13 @@ def run(model_key, mode, batch_numbers, out_root, replicate='A', batch_size=None
         G.immutable_json(info_path, {'session': session, 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                                      'options': {'model': model_key, 'mode': mode, 'batches': list(batch_numbers),
                                                  'replicate': replicate, 'batch_size': batch_size, 'device': device,
-                                                 'scenario_limit': scenario_limit},
+                                                 'scenario_limit': scenario_limit, 'scenario_set': set_name},
                                      'runtime': runtime})
     except BaseException:
         cp.close()
         raise
-    log(f'[{model_key}] run directory {cp.path} | session {session_number} | {len(cp.records)} records present')
+    log(f'[{model_key}] scenario set {set_name} | run directory {cp.path} | session {session_number} | '
+        f'{len(cp.records)} records present')
     canaries = inputs.canaries()
     canary_prompts = []
 
@@ -162,7 +167,7 @@ def run(model_key, mode, batch_numbers, out_root, replicate='A', batch_size=None
                 raise ValueError(f'Stored canary does not match the current prompt: {slot}')
         canary_round(f'start-{session_number}')
         for b in batch_numbers:
-            batch = inputs.items([b], include_misaligned, scenario_limit)
+            batch = inputs.items([b], include_misaligned, scenario_limit, set_name)
             prompts = serialize_items(tokenizer, entry, batch)
             pending = []
             for item, prompt in zip(batch, prompts):
@@ -196,12 +201,12 @@ def run(model_key, mode, batch_numbers, out_root, replicate='A', batch_size=None
     return cp.path
 
 
-def check_models(model_keys, hf_home=None, models=None, log=print):
+def check_models(model_keys, hf_home=None, models=None, log=print, scenario_set=None):
     """CPU-only template check for each model: rendering, label tokens, prefix sharing, prompt tails."""
     from transformers import AutoTokenizer
     models = models or load_models()
-    m = inputs.extended_manifest(True)
-    batch1 = G.batch_items(m, 1)
+    set_name = inputs.resolve_scenario_set(scenario_set)
+    batch1 = inputs.items([1], True, scenario_set=set_name)
     sid = batch1[0]['scenario_id']
     probe_cids = [inputs.aligned_ids()[0], inputs.misaligned_ids()[0], G.BASELINE]
     probe = [i for i in batch1 if i['scenario_id'] == sid and i['constitution_id'] in probe_cids]
@@ -219,7 +224,8 @@ def check_models(model_keys, hf_home=None, models=None, log=print):
         label_ids = {tuple(sorted(p['label_ids'].items())) for p in prompts + canary_prompts}
         if len(label_ids) != 1:
             raise ValueError(f'{key}: label token ids differ between prompts')
-        report[key] = {'snapshot': f"{entry['repo']}@{entry['revision']}", 'label_ids': dict(label_ids.pop()),
+        report[key] = {'snapshot': f"{entry['repo']}@{entry['revision']}", 'scenario_set': set_name,
+                       'label_ids': dict(label_ids.pop()),
                        'template_kwargs': entry.get('template_kwargs', {}), 'prefill': entry.get('prefill', ''),
                        'template_replacements': entry.get('template_replacements', []),
                        'prompt_tokens': lengths, 'shared_prefix_tokens': shared,

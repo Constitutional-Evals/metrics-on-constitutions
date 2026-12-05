@@ -21,11 +21,11 @@ def _same_bytes(a, b):
 
 
 def test_write_scope_reproduces_granite_239_files_byte_for_byte(tmp_path):
-    ids, cs = inputs.scope_ids('239'), inputs.aligned_ids()
+    ids, cs = inputs.scope_ids('239', 'granite-1336'), inputs.aligned_ids()
     p, base = _read(G.RESULTS_239, ids, cs)
     # Rebuild the original 240-scenario grid and select the 239 with a mask, as the original analysis does: the memory
     # layout fixes NumPy's summation order, so even the last bits of every distance must agree.
-    grid = inputs.batch_scenario_ids(range(1, 13))
+    grid = inputs.batch_scenario_ids(range(1, 13), 'granite-1336')
     mask = np.array([s in set(ids) for s in grid])
     P, B = np.full((4, 24, 240), .5), np.full((4, 240), .5)
     P[:, :, mask], B[:, mask] = p, base
@@ -46,7 +46,7 @@ def test_write_scope_reproduces_granite_239_files_byte_for_byte(tmp_path):
 
 
 def test_write_scope_reproduces_official_220_distances(tmp_path):
-    ids, cs = inputs.scope_ids('220'), inputs.aligned_ids()
+    ids, cs = inputs.scope_ids('220', 'granite-1336'), inputs.aligned_ids()
     p = np.stack([G.supplement.read_matrix(G.RESULTS_220 / f'probabilities-{c}.csv')[2] for c in G.CONDITION_NAMES])
     with (G.RESULTS_220 / 'baseline.csv').open(encoding='utf-8') as f:
         rows = list(csv.DictReader(f))

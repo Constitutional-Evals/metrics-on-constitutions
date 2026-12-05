@@ -49,7 +49,7 @@ def test_export_is_complete_and_consistent(d):
     m = json.loads((d / 'analysis-manifest.json').read_text(encoding='utf-8'))
     assert m['model']['repo'] == load_models()[d.parent.name]['repo']
     assert m['batches'] == list(range(1, 68)) and m['scope'] == 'run-batches'
-    assert m['scenario_ids'] == inputs.scope_ids('1336')
+    assert m['scenario_ids'] == inputs.scope_ids('1336', 'granite-1336')
     assert m['canaries']['within_thresholds']
     cs, ids, q = read_matrix(d / 'probabilities-counterbalanced.csv')
     assert cs == inputs.aligned_ids() and ids == m['scenario_ids']

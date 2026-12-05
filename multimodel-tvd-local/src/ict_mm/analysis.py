@@ -80,11 +80,14 @@ def compare_runs(reference_dir, other_dir, constitution_ids=None):
     spec_b, rec_b = read_checkpoint(other_dir)
     if spec_a['model'] != spec_b['model']:
         raise ValueError('Runs are for different models')
+    set_name = inputs.spec_scenario_set(spec_a)
+    if inputs.spec_scenario_set(spec_b) != set_name:
+        raise ValueError('Runs use different scenario sets')
     common = [b for b in spec_a['batches'] if b in spec_b['batches']]
     limits = {spec_a.get('scenario_limit'), spec_b.get('scenario_limit')}
     if len(limits) != 1:
         raise ValueError('Runs use different scenario limits')
-    ids = inputs.run_scenario_ids(common, limits.pop())
+    ids = inputs.run_scenario_ids(common, limits.pop(), set_name)
     cs = constitution_ids or inputs.aligned_ids()
     wanted = set(ids)
     slots = [s for s in rec_a if s in rec_b and rec_a[s].get('kind') in ('primary', 'baseline')
@@ -137,7 +140,9 @@ def granite_vs_cloudflare(run_dir):
     spec, records = read_checkpoint(run_dir)
     if spec['model']['repo'] != 'ibm-granite/granite-4.0-h-micro':
         raise ValueError('Not a Granite run')
-    ids = inputs.scope_ids('239')
+    if inputs.spec_scenario_set(spec) != inputs.LEGACY_SCENARIO_SET:
+        raise ValueError(f'The Cloudflare reference covers the {inputs.LEGACY_SCENARIO_SET} scenarios only')
+    ids = inputs.scope_ids('239', inputs.LEGACY_SCENARIO_SET)
     cs = inputs.aligned_ids()
     p, base = arrays(records, ids, cs)
     if not (np.isfinite(p).all() and np.isfinite(base).all()):

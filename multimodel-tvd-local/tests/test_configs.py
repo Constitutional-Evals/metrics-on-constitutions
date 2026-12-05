@@ -23,6 +23,7 @@ def test_pilot_config():
     for key, runs in cfg['runs'].items():
         for r in runs:
             assert r['mode'] in models[key]['modes']
-            inputs.parse_batches(r['batches'])
+            for name in inputs.scenario_set_names():
+                inputs.parse_batches(r['batches'], name)
         assert {(r['mode'], r['replicate']) for r in runs} >= {('full', 'A'), ('full', 'B')}
     assert cfg['cached_thresholds'] == {'max_abs_dq': 0.01, 'mean_abs_dq': 0.002, 'min_D_A_spearman': 0.99}
