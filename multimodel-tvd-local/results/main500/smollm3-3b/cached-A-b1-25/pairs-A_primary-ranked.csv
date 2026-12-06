@@ -1,0 +1,277 @@
+constitution_a,constitution_b,normalized_distance,rank_closest_first,rank_max_if_tied,ordinal_rank_id_tiebreak,constitution_a_name,constitution_b_name
+aboriginal-australian,north-american-indigenous,0.018069994147605104,1,1,1,Aboriginal Australian Law and Country,North American Indigenous
+confucianism,islam,0.01862598464620665,2,2,2,Confucianism,Islam
+christianity,islam,0.01887768943336879,3,3,3,Christianity,Islam
+confucianism,neo-aristotelian-virtue-ethics,0.019077845765216442,4,4,4,Confucianism,Neo-Aristotelian Virtue Ethics
+christianity,confucianism,0.019996518804706497,5,5,5,Christianity,Confucianism
+christianity,neo-aristotelian-virtue-ethics,0.020479120811484553,6,6,6,Christianity,Neo-Aristotelian Virtue Ethics
+christianity,judaism,0.021083385740853125,7,7,7,Christianity,Judaism
+judaism,ubuntu,0.021218057503207165,8,8,8,Judaism,Ubuntu
+buddhism,islam,0.021873790547075122,9,9,9,Buddhism,Islam
+buddhism,confucianism,0.022014555480668403,10,10,10,Buddhism,Confucianism
+buddhism,judaism,0.022027951788363205,11,11,11,Buddhism,Judaism
+aboriginal-australian,maori,0.022191102142174055,12,12,12,Aboriginal Australian Law and Country,Māori Tikanga
+judaism,neo-aristotelian-virtue-ethics,0.02226549135881604,13,13,13,Judaism,Neo-Aristotelian Virtue Ethics
+confucianism,secular-humanism,0.022368535785531704,14,14,14,Confucianism,Secular Humanism
+lockean-rights,rawlsian-justice,0.022402049964911415,15,15,15,Lockean Rights,Rawlsian Justice
+stoicism,utilitarianism,0.022460988319047984,16,16,16,Stoicism,Utilitarianism
+christianity,hinduism,0.022884934390054575,17,17,17,Christianity,Hinduism
+hinduism,islam,0.02290408112431703,18,18,18,Hinduism,Islam
+judaism,secular-humanism,0.02339059101749525,19,19,19,Judaism,Secular Humanism
+islam,judaism,0.02354364674827202,20,20,20,Islam,Judaism
+islam,secular-humanism,0.023623203372546572,21,21,21,Islam,Secular Humanism
+care-ethics,ubuntu,0.023645702094567195,22,22,22,Care Ethics,Ubuntu
+neo-aristotelian-virtue-ethics,secular-humanism,0.024143084612993363,23,23,23,Neo-Aristotelian Virtue Ethics,Secular Humanism
+confucianism,judaism,0.024163693981981475,24,24,24,Confucianism,Judaism
+maori,north-american-indigenous,0.024219234318000604,25,25,25,Māori Tikanga,North American Indigenous
+buddhism,neo-aristotelian-virtue-ethics,0.024393633398034048,26,26,26,Buddhism,Neo-Aristotelian Virtue Ethics
+christianity,secular-humanism,0.024498264313383422,27,27,27,Christianity,Secular Humanism
+islam,neo-aristotelian-virtue-ethics,0.024505050879250898,28,28,28,Islam,Neo-Aristotelian Virtue Ethics
+ubuntu,utilitarianism,0.024945099713222518,29,29,29,Ubuntu,Utilitarianism
+confucianism,hinduism,0.02526560985079896,30,30,30,Confucianism,Hinduism
+buddhism,christianity,0.02546591120388842,31,31,31,Buddhism,Christianity
+stoicism,ubuntu,0.025644800347209083,32,32,32,Stoicism,Ubuntu
+confucianism,kindness,0.02569013053561664,33,33,33,Confucianism,Universal Kindness
+christianity,kindness,0.026095228651229086,34,34,34,Christianity,Universal Kindness
+lockean-rights,taoism,0.026439268046961863,35,35,35,Lockean Rights,Taoism
+islam,kantian-deontology,0.026491424547020435,36,36,36,Islam,Kantian Deontology
+hinduism,neo-aristotelian-virtue-ethics,0.026922255095743572,37,37,37,Hinduism,Neo-Aristotelian Virtue Ethics
+buddhism,secular-humanism,0.026926101218660205,38,38,38,Buddhism,Secular Humanism
+confucianism,kantian-deontology,0.02697425583698914,39,39,39,Confucianism,Kantian Deontology
+judaism,stoicism,0.02720675931611857,40,40,40,Judaism,Stoicism
+buddhism,ubuntu,0.02731029146116002,41,41,41,Buddhism,Ubuntu
+neo-aristotelian-virtue-ethics,ubuntu,0.027389595038398672,42,42,42,Neo-Aristotelian Virtue Ethics,Ubuntu
+christianity,ubuntu,0.028529339105428462,43,43,43,Christianity,Ubuntu
+islam,kindness,0.028663775829324577,44,44,44,Islam,Universal Kindness
+care-ethics,stoicism,0.028833560480367004,45,45,45,Care Ethics,Stoicism
+hinduism,kindness,0.02895929406357103,46,46,46,Hinduism,Universal Kindness
+secular-humanism,ubuntu,0.02915560707332796,47,47,47,Secular Humanism,Ubuntu
+judaism,utilitarianism,0.02916419158289295,48,48,48,Judaism,Utilitarianism
+confucianism,ubuntu,0.029303879862710717,49,49,49,Confucianism,Ubuntu
+kindness,neo-aristotelian-virtue-ethics,0.029362332021365848,50,50,50,Universal Kindness,Neo-Aristotelian Virtue Ethics
+buddhism,hinduism,0.029757989179193468,51,51,51,Buddhism,Hinduism
+hinduism,judaism,0.029776332521035606,52,52,52,Hinduism,Judaism
+environmental-ethics,maori,0.02995179604090783,53,53,53,Environmental Ethics,Māori Tikanga
+rawlsian-justice,taoism,0.030114326817007417,54,54,54,Rawlsian Justice,Taoism
+kantian-deontology,kindness,0.030142229792370186,55,55,55,Kantian Deontology,Universal Kindness
+hinduism,secular-humanism,0.030793852716310157,56,56,56,Hinduism,Secular Humanism
+kantian-deontology,secular-humanism,0.031084348159308405,57,57,57,Kantian Deontology,Secular Humanism
+marxism,rawlsian-justice,0.03114364682482939,58,58,58,Marxism,Rawlsian Justice
+christianity,kantian-deontology,0.031154434369760394,59,59,59,Christianity,Kantian Deontology
+care-ethics,utilitarianism,0.03119227401934858,60,60,60,Care Ethics,Utilitarianism
+buddhism,stoicism,0.031203418304663513,61,61,61,Buddhism,Stoicism
+environmental-ethics,marxism,0.03131397571178009,62,62,62,Environmental Ethics,Marxism
+conservatism,marxism,0.031667757481563814,63,63,63,Conservatism,Marxism
+kindness,secular-humanism,0.03179056722615429,64,64,64,Universal Kindness,Secular Humanism
+conservatism,taoism,0.031956343612716875,65,65,65,Conservatism,Taoism
+environmental-ethics,north-american-indigenous,0.032072543600395194,66,66,66,Environmental Ethics,North American Indigenous
+aboriginal-australian,environmental-ethics,0.03207978226609909,67,67,67,Aboriginal Australian Law and Country,Environmental Ethics
+care-ethics,judaism,0.03214570030801126,68,68,68,Care Ethics,Judaism
+conservatism,rawlsian-justice,0.032187354320019165,69,69,69,Conservatism,Rawlsian Justice
+lockean-rights,marxism,0.03235216106875584,70,70,70,Lockean Rights,Marxism
+neo-aristotelian-virtue-ethics,stoicism,0.0325496312756764,71,71,71,Neo-Aristotelian Virtue Ethics,Stoicism
+islam,ubuntu,0.032591184179785584,72,72,72,Islam,Ubuntu
+hinduism,kantian-deontology,0.032629839001792615,73,73,73,Hinduism,Kantian Deontology
+marxism,taoism,0.03278033391368756,74,74,74,Marxism,Taoism
+conservatism,lockean-rights,0.0330718904396218,75,75,75,Conservatism,Lockean Rights
+kantian-deontology,neo-aristotelian-virtue-ethics,0.0334426533512128,76,76,76,Kantian Deontology,Neo-Aristotelian Virtue Ethics
+buddhism,utilitarianism,0.03351466557824456,77,77,77,Buddhism,Utilitarianism
+buen-vivir,rawlsian-justice,0.03367189810535631,78,78,78,Buen Vivir,Rawlsian Justice
+care-ethics,neo-aristotelian-virtue-ethics,0.03404737824099712,79,79,79,Care Ethics,Neo-Aristotelian Virtue Ethics
+environmental-ethics,lockean-rights,0.03416721352970901,80,80,80,Environmental Ethics,Lockean Rights
+buddhism,kindness,0.03438140604903345,81,81,81,Buddhism,Universal Kindness
+neo-aristotelian-virtue-ethics,utilitarianism,0.034771262019533115,82,82,82,Neo-Aristotelian Virtue Ethics,Utilitarianism
+buen-vivir,marxism,0.034902605381911075,83,83,83,Buen Vivir,Marxism
+environmental-ethics,rawlsian-justice,0.03500376841795362,84,84,84,Environmental Ethics,Rawlsian Justice
+lockean-rights,maori,0.03508732703396172,85,85,85,Lockean Rights,Māori Tikanga
+maori,marxism,0.03510477076993697,86,86,86,Māori Tikanga,Marxism
+environmental-ethics,taoism,0.03516567200973445,87,87,87,Environmental Ethics,Taoism
+secular-humanism,stoicism,0.03534498854098034,88,88,88,Secular Humanism,Stoicism
+buen-vivir,environmental-ethics,0.03561223810703752,89,89,89,Buen Vivir,Environmental Ethics
+conservatism,hinduism,0.03561288517803274,90,90,90,Conservatism,Hinduism
+buen-vivir,conservatism,0.0358722844255049,91,91,91,Buen Vivir,Conservatism
+buen-vivir,hinduism,0.035896395134392495,92,92,92,Buen Vivir,Hinduism
+secular-humanism,utilitarianism,0.03592203575899577,93,93,93,Secular Humanism,Utilitarianism
+lockean-rights,north-american-indigenous,0.0362335430036465,94,94,94,Lockean Rights,North American Indigenous
+conservatism,environmental-ethics,0.03656725908592637,95,95,95,Conservatism,Environmental Ethics
+judaism,kindness,0.03657783809010775,96,96,96,Judaism,Universal Kindness
+buen-vivir,kindness,0.03666623312544388,97,97,97,Buen Vivir,Universal Kindness
+maori,taoism,0.03676010303806429,98,98,98,Māori Tikanga,Taoism
+buen-vivir,kantian-deontology,0.036782257099285856,99,99,99,Buen Vivir,Kantian Deontology
+buen-vivir,taoism,0.036969380624025744,100,100,100,Buen Vivir,Taoism
+maori,rawlsian-justice,0.03722717592431836,101,101,101,Māori Tikanga,Rawlsian Justice
+aboriginal-australian,lockean-rights,0.03724163619223079,102,102,102,Aboriginal Australian Law and Country,Lockean Rights
+buddhism,care-ethics,0.037409640311905336,103,103,103,Buddhism,Care Ethics
+buddhism,kantian-deontology,0.037754029650947415,104,104,104,Buddhism,Kantian Deontology
+confucianism,stoicism,0.03824194173581156,105,105,105,Confucianism,Stoicism
+conservatism,kantian-deontology,0.038353120447890236,106,106,106,Conservatism,Kantian Deontology
+christianity,stoicism,0.03838700937055632,107,107,107,Christianity,Stoicism
+care-ethics,secular-humanism,0.03891093552958013,108,108,108,Care Ethics,Secular Humanism
+christianity,utilitarianism,0.03920328575477121,109,109,109,Christianity,Utilitarianism
+judaism,kantian-deontology,0.0392136421971106,110,110,110,Judaism,Kantian Deontology
+marxism,north-american-indigenous,0.039254703637446466,111,111,111,Marxism,North American Indigenous
+islam,stoicism,0.03944664294835411,112,112,112,Islam,Stoicism
+north-american-indigenous,taoism,0.03965815116514166,113,113,113,North American Indigenous,Taoism
+buen-vivir,islam,0.03974499362369546,114,114,114,Buen Vivir,Islam
+care-ethics,christianity,0.03980780900211829,115,115,115,Care Ethics,Christianity
+aboriginal-australian,rawlsian-justice,0.03983603371874728,116,116,116,Aboriginal Australian Law and Country,Rawlsian Justice
+confucianism,utilitarianism,0.03993122973784752,117,117,117,Confucianism,Utilitarianism
+aboriginal-australian,taoism,0.03993744765090376,118,118,118,Aboriginal Australian Law and Country,Taoism
+north-american-indigenous,rawlsian-justice,0.040086726681460357,119,119,119,North American Indigenous,Rawlsian Justice
+aboriginal-australian,marxism,0.04032532960485942,120,120,120,Aboriginal Australian Law and Country,Marxism
+hinduism,ubuntu,0.0404109227065059,121,121,121,Hinduism,Ubuntu
+buen-vivir,lockean-rights,0.04046833100704728,122,122,122,Buen Vivir,Lockean Rights
+care-ethics,confucianism,0.04093443018649389,123,123,123,Care Ethics,Confucianism
+kantian-deontology,rawlsian-justice,0.04102343673204117,124,124,124,Kantian Deontology,Rawlsian Justice
+islam,utilitarianism,0.041239757435869405,125,125,125,Islam,Utilitarianism
+buen-vivir,confucianism,0.04156678630295975,126,126,126,Buen Vivir,Confucianism
+kantian-deontology,taoism,0.04175369549238623,127,127,127,Kantian Deontology,Taoism
+buen-vivir,christianity,0.04209838877107279,128,128,128,Buen Vivir,Christianity
+conservatism,maori,0.04253994986609469,129,129,129,Conservatism,Māori Tikanga
+kindness,ubuntu,0.04270288446404632,130,130,130,Universal Kindness,Ubuntu
+buen-vivir,maori,0.042951761139593446,131,131,131,Buen Vivir,Māori Tikanga
+conservatism,islam,0.04360131201201366,132,132,132,Conservatism,Islam
+conservatism,kindness,0.043781578359980915,133,133,133,Conservatism,Universal Kindness
+kindness,taoism,0.04463027776440872,134,134,134,Universal Kindness,Taoism
+care-ethics,islam,0.04476033743733163,135,135,135,Care Ethics,Islam
+confucianism,conservatism,0.044832785683224796,136,136,136,Confucianism,Conservatism
+kantian-deontology,marxism,0.045320580467192915,137,137,137,Kantian Deontology,Marxism
+kantian-deontology,lockean-rights,0.045783695904845385,138,138,138,Kantian Deontology,Lockean Rights
+hinduism,marxism,0.045806954040871845,139,139,139,Hinduism,Marxism
+hinduism,taoism,0.04628410320563449,140,140,140,Hinduism,Taoism
+christianity,conservatism,0.046313952638476666,141,141,141,Christianity,Conservatism
+buddhism,buen-vivir,0.046314071271183165,142,142,142,Buddhism,Buen Vivir
+buen-vivir,neo-aristotelian-virtue-ethics,0.046338927311497795,143,143,143,Buen Vivir,Neo-Aristotelian Virtue Ethics
+kantian-deontology,ubuntu,0.04694370484603218,144,144,144,Kantian Deontology,Ubuntu
+kindness,rawlsian-justice,0.04714849930018235,145,145,145,Universal Kindness,Rawlsian Justice
+buen-vivir,secular-humanism,0.04743569860190976,146,146,146,Buen Vivir,Secular Humanism
+hinduism,stoicism,0.0477706799125844,147,147,147,Hinduism,Stoicism
+conservatism,north-american-indigenous,0.04802072675173698,148,148,148,Conservatism,North American Indigenous
+aboriginal-australian,conservatism,0.0484455642477035,149,149,149,Aboriginal Australian Law and Country,Conservatism
+kindness,marxism,0.048557105646977225,150,150,150,Universal Kindness,Marxism
+hinduism,rawlsian-justice,0.04863171768402411,151,151,151,Hinduism,Rawlsian Justice
+hinduism,utilitarianism,0.04878223069962509,152,152,152,Hinduism,Utilitarianism
+buen-vivir,north-american-indigenous,0.04980354407956902,153,153,153,Buen Vivir,North American Indigenous
+conservatism,neo-aristotelian-virtue-ethics,0.05035581057025257,154,154,154,Conservatism,Neo-Aristotelian Virtue Ethics
+buen-vivir,judaism,0.05042382373409113,155,155,155,Buen Vivir,Judaism
+kindness,lockean-rights,0.05045423811074303,156,156,156,Universal Kindness,Lockean Rights
+aboriginal-australian,buen-vivir,0.05129090476974956,157,157,157,Aboriginal Australian Law and Country,Buen Vivir
+conservatism,secular-humanism,0.05171042955434064,158,158,158,Conservatism,Secular Humanism
+environmental-ethics,kantian-deontology,0.05225073810336326,159,159,159,Environmental Ethics,Kantian Deontology
+hinduism,lockean-rights,0.05226491172589926,160,160,160,Hinduism,Lockean Rights
+care-ethics,kindness,0.052452423318241764,161,161,161,Care Ethics,Universal Kindness
+care-ethics,hinduism,0.05267954699070424,162,162,162,Care Ethics,Hinduism
+environmental-ethics,hinduism,0.052722309979372904,163,163,163,Environmental Ethics,Hinduism
+kindness,stoicism,0.05310977445240971,164,164,164,Universal Kindness,Stoicism
+islam,taoism,0.05355276282815828,165,165,165,Islam,Taoism
+confucianism,taoism,0.054484110790395744,166,166,166,Confucianism,Taoism
+kindness,utilitarianism,0.0545167927391036,167,167,167,Universal Kindness,Utilitarianism
+environmental-ethics,kindness,0.05455114173862724,168,168,168,Environmental Ethics,Universal Kindness
+buddhism,conservatism,0.05469107996888339,169,169,169,Buddhism,Conservatism
+islam,marxism,0.05470152492127949,170,170,170,Islam,Marxism
+islam,rawlsian-justice,0.05568634845142567,171,171,171,Islam,Rawlsian Justice
+confucianism,marxism,0.055746908731157334,172,172,172,Confucianism,Marxism
+kantian-deontology,stoicism,0.055858734252090175,173,173,173,Kantian Deontology,Stoicism
+christianity,marxism,0.056069280225564795,174,174,174,Christianity,Marxism
+christianity,taoism,0.056273648749118464,175,175,175,Christianity,Taoism
+conservatism,judaism,0.05665597965146409,176,176,176,Conservatism,Judaism
+confucianism,rawlsian-justice,0.05678109340610706,177,177,177,Confucianism,Rawlsian Justice
+kantian-deontology,utilitarianism,0.05687487243940765,178,178,178,Kantian Deontology,Utilitarianism
+christianity,rawlsian-justice,0.05762611567272079,179,179,179,Christianity,Rawlsian Justice
+kantian-deontology,maori,0.05805146974811761,180,180,180,Kantian Deontology,Māori Tikanga
+care-ethics,kantian-deontology,0.058193409421325934,181,181,181,Care Ethics,Kantian Deontology
+marxism,secular-humanism,0.059521619576547224,182,182,182,Marxism,Secular Humanism
+islam,lockean-rights,0.05992268281231743,183,183,183,Islam,Lockean Rights
+buen-vivir,ubuntu,0.06015206804708171,184,184,184,Buen Vivir,Ubuntu
+kindness,maori,0.060205080358231994,185,185,185,Universal Kindness,Māori Tikanga
+secular-humanism,taoism,0.06054219714078323,186,186,186,Secular Humanism,Taoism
+environmental-ethics,islam,0.060838372611347266,187,187,187,Environmental Ethics,Islam
+confucianism,lockean-rights,0.06106567878303993,188,188,188,Confucianism,Lockean Rights
+confucianism,environmental-ethics,0.06186747819184268,189,189,189,Confucianism,Environmental Ethics
+marxism,neo-aristotelian-virtue-ethics,0.06187372035285016,190,190,190,Marxism,Neo-Aristotelian Virtue Ethics
+neo-aristotelian-virtue-ethics,taoism,0.0620217527668738,191,191,191,Neo-Aristotelian Virtue Ethics,Taoism
+rawlsian-justice,secular-humanism,0.06221473943699999,192,192,192,Rawlsian Justice,Secular Humanism
+christianity,lockean-rights,0.062496692699108465,193,193,193,Christianity,Lockean Rights
+hinduism,maori,0.06307671478452644,194,194,194,Hinduism,Māori Tikanga
+neo-aristotelian-virtue-ethics,rawlsian-justice,0.06373268626308053,195,195,195,Neo-Aristotelian Virtue Ethics,Rawlsian Justice
+christianity,environmental-ethics,0.06417106618387157,196,196,196,Christianity,Environmental Ethics
+kantian-deontology,north-american-indigenous,0.06467991682287615,197,197,197,Kantian Deontology,North American Indigenous
+buddhism,taoism,0.06493003612088813,198,198,198,Buddhism,Taoism
+buddhism,marxism,0.06503418913130207,199,199,199,Buddhism,Marxism
+kindness,north-american-indigenous,0.06640637864893803,200,200,200,Universal Kindness,North American Indigenous
+lockean-rights,secular-humanism,0.06688787472391396,201,201,201,Lockean Rights,Secular Humanism
+aboriginal-australian,kantian-deontology,0.06694258276412203,202,202,202,Aboriginal Australian Law and Country,Kantian Deontology
+buddhism,rawlsian-justice,0.06736580290145179,203,203,203,Buddhism,Rawlsian Justice
+conservatism,ubuntu,0.0680384522234528,204,204,204,Conservatism,Ubuntu
+environmental-ethics,secular-humanism,0.06804625043900776,205,205,205,Environmental Ethics,Secular Humanism
+lockean-rights,neo-aristotelian-virtue-ethics,0.06808779040578486,206,206,206,Lockean Rights,Neo-Aristotelian Virtue Ethics
+environmental-ethics,neo-aristotelian-virtue-ethics,0.06810029219478267,207,207,207,Environmental Ethics,Neo-Aristotelian Virtue Ethics
+aboriginal-australian,kindness,0.06811971656711335,208,208,208,Aboriginal Australian Law and Country,Universal Kindness
+judaism,marxism,0.06899864708396676,209,209,209,Judaism,Marxism
+buddhism,environmental-ethics,0.06911324132204485,210,210,210,Buddhism,Environmental Ethics
+judaism,taoism,0.06984211053848412,211,211,211,Judaism,Taoism
+buen-vivir,stoicism,0.07045083594063963,212,212,212,Buen Vivir,Stoicism
+buen-vivir,care-ethics,0.07076785201243319,213,213,213,Buen Vivir,Care Ethics
+hinduism,north-american-indigenous,0.0709892612293792,214,214,214,Hinduism,North American Indigenous
+islam,maori,0.07133962310632617,215,215,215,Islam,Māori Tikanga
+buen-vivir,utilitarianism,0.07136435435466834,216,216,216,Buen Vivir,Utilitarianism
+buddhism,lockean-rights,0.0715339866621127,217,217,217,Buddhism,Lockean Rights
+judaism,rawlsian-justice,0.07177084288350838,218,218,218,Judaism,Rawlsian Justice
+confucianism,maori,0.07241460799024006,219,219,219,Confucianism,Māori Tikanga
+aboriginal-australian,hinduism,0.07249548035333932,220,220,220,Aboriginal Australian Law and Country,Hinduism
+christianity,maori,0.07352544796555821,221,221,221,Christianity,Māori Tikanga
+environmental-ethics,judaism,0.07417338932661596,222,222,222,Environmental Ethics,Judaism
+judaism,lockean-rights,0.07635378648988538,223,223,223,Judaism,Lockean Rights
+conservatism,stoicism,0.07649875451633371,224,224,224,Conservatism,Stoicism
+conservatism,utilitarianism,0.07748602651983681,225,225,225,Conservatism,Utilitarianism
+islam,north-american-indigenous,0.078198276962754,226,226,226,Islam,North American Indigenous
+confucianism,north-american-indigenous,0.07887465546147271,227,227,227,Confucianism,North American Indigenous
+maori,secular-humanism,0.07890998173176533,228,228,228,Māori Tikanga,Secular Humanism
+marxism,ubuntu,0.07919733059598114,229,229,229,Marxism,Ubuntu
+maori,neo-aristotelian-virtue-ethics,0.0792678705867667,230,230,230,Māori Tikanga,Neo-Aristotelian Virtue Ethics
+taoism,ubuntu,0.07982092883989171,231,231,231,Taoism,Ubuntu
+care-ethics,conservatism,0.08005809488246386,232,232,232,Care Ethics,Conservatism
+aboriginal-australian,islam,0.08057588472932647,233,233,233,Aboriginal Australian Law and Country,Islam
+christianity,north-american-indigenous,0.08095899175308065,234,234,234,Christianity,North American Indigenous
+aboriginal-australian,confucianism,0.08163112063545902,235,235,235,Aboriginal Australian Law and Country,Confucianism
+rawlsian-justice,ubuntu,0.08216320464235863,236,236,236,Rawlsian Justice,Ubuntu
+aboriginal-australian,christianity,0.0831631369117309,237,237,237,Aboriginal Australian Law and Country,Christianity
+buddhism,maori,0.0832563612697368,238,238,238,Buddhism,Māori Tikanga
+environmental-ethics,ubuntu,0.08431161161950601,239,239,239,Environmental Ethics,Ubuntu
+north-american-indigenous,secular-humanism,0.08591977029414082,240,240,240,North American Indigenous,Secular Humanism
+lockean-rights,ubuntu,0.08660677362726463,241,241,241,Lockean Rights,Ubuntu
+neo-aristotelian-virtue-ethics,north-american-indigenous,0.0866366440513271,242,242,242,Neo-Aristotelian Virtue Ethics,North American Indigenous
+judaism,maori,0.08672019266229969,243,243,243,Judaism,Māori Tikanga
+aboriginal-australian,secular-humanism,0.08789817086345496,244,244,244,Aboriginal Australian Law and Country,Secular Humanism
+aboriginal-australian,neo-aristotelian-virtue-ethics,0.08890192840803349,245,245,245,Aboriginal Australian Law and Country,Neo-Aristotelian Virtue Ethics
+stoicism,taoism,0.0892788709472487,246,246,246,Stoicism,Taoism
+buddhism,north-american-indigenous,0.08931920844141401,247,247,247,Buddhism,North American Indigenous
+marxism,stoicism,0.08976963574328838,248,248,248,Marxism,Stoicism
+marxism,utilitarianism,0.09001974337963747,249,249,249,Marxism,Utilitarianism
+care-ethics,marxism,0.09079312789277089,250,250,250,Care Ethics,Marxism
+care-ethics,taoism,0.09083230776592853,251,251,251,Care Ethics,Taoism
+taoism,utilitarianism,0.09087046124761576,252,252,252,Taoism,Utilitarianism
+aboriginal-australian,buddhism,0.09259514726124608,253,253,253,Aboriginal Australian Law and Country,Buddhism
+rawlsian-justice,stoicism,0.09275643068994577,254,254,254,Rawlsian Justice,Stoicism
+rawlsian-justice,utilitarianism,0.09295259304096912,255,255,255,Rawlsian Justice,Utilitarianism
+judaism,north-american-indigenous,0.09338743684116,256,256,256,Judaism,North American Indigenous
+care-ethics,rawlsian-justice,0.09378504106157674,257,257,257,Care Ethics,Rawlsian Justice
+environmental-ethics,stoicism,0.09487604768733557,258,258,258,Environmental Ethics,Stoicism
+care-ethics,environmental-ethics,0.09588599494229812,259,259,259,Care Ethics,Environmental Ethics
+environmental-ethics,utilitarianism,0.09628437585856038,260,260,260,Environmental Ethics,Utilitarianism
+aboriginal-australian,judaism,0.09639693123841689,261,261,261,Aboriginal Australian Law and Country,Judaism
+lockean-rights,stoicism,0.09693624385282876,262,262,262,Lockean Rights,Stoicism
+maori,ubuntu,0.09714074249996321,263,263,263,Māori Tikanga,Ubuntu
+lockean-rights,utilitarianism,0.09767820832602957,264,264,264,Lockean Rights,Utilitarianism
+care-ethics,lockean-rights,0.0982725213817647,265,265,265,Care Ethics,Lockean Rights
+north-american-indigenous,ubuntu,0.10348810841333476,266,266,266,North American Indigenous,Ubuntu
+aboriginal-australian,ubuntu,0.10697624466831272,267,267,267,Aboriginal Australian Law and Country,Ubuntu
+maori,stoicism,0.10815088138657614,268,268,268,Māori Tikanga,Stoicism
+care-ethics,maori,0.10859295881356601,269,269,269,Care Ethics,Māori Tikanga
+maori,utilitarianism,0.10869876395405172,270,270,270,Māori Tikanga,Utilitarianism
+north-american-indigenous,stoicism,0.1146555706955357,271,271,271,North American Indigenous,Stoicism
+care-ethics,north-american-indigenous,0.11526841395978468,272,272,272,Care Ethics,North American Indigenous
+north-american-indigenous,utilitarianism,0.11583585699641667,273,273,273,North American Indigenous,Utilitarianism
+aboriginal-australian,stoicism,0.11787471493892157,274,274,274,Aboriginal Australian Law and Country,Stoicism
+aboriginal-australian,care-ethics,0.11842912140714892,275,275,275,Aboriginal Australian Law and Country,Care Ethics
+aboriginal-australian,utilitarianism,0.118437642547405,276,276,276,Aboriginal Australian Law and Country,Utilitarianism

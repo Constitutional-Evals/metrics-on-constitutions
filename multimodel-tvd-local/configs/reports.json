@@ -1,0 +1,44 @@
+{
+  "description": "Settings for the analyses of finished exports (python -m ict_reports). Not used by the runner.",
+  "families": {
+    "smollm3-3b": "SmolLM",
+    "granite-4.0-h-micro": "Granite",
+    "llama-3.1-8b": "Llama",
+    "gemma-4-12b": "Gemma",
+    "phi-4": "Phi",
+    "gemma-4-26b-a4b": "Gemma",
+    "olmo-3.1-32b": "Olmo"
+  },
+  "display_names": {
+    "smollm3-3b": "SmolLM3",
+    "granite-4.0-h-micro": "Granite",
+    "llama-3.1-8b": "Llama",
+    "gemma-4-12b": "Gemma-12B",
+    "phi-4": "Phi-4",
+    "gemma-4-26b-a4b": "Gemma-26B",
+    "olmo-3.1-32b": "Olmo"
+  },
+  "larger_models": ["gemma-4-12b", "phi-4", "gemma-4-26b-a4b", "olmo-3.1-32b"],
+  "seed": 20261021,
+  "chance_shuffles": 200,
+  "split_halves": 20,
+  "procrustes_dims": 3,
+  "neighbors": 3,
+  "clusters": [4, 6],
+  "flat_spread": 0.02,
+  "large_change": 0.1,
+  "random_subsets": {"sizes": [200, 300, 500], "draws": 30},
+  "short_names": {
+    "aboriginal-australian": "Aboriginal Australian",
+    "neo-aristotelian-virtue-ethics": "Virtue ethics",
+    "north-american-indigenous": "N. American Indigenous",
+    "environmental-ethics": "Environmental ethics",
+    "kantian-deontology": "Kantian",
+    "lockean-rights": "Lockean rights",
+    "rawlsian-justice": "Rawlsian",
+    "secular-humanism": "Secular humanism",
+    "care-ethics": "Care ethics",
+    "kindness": "Kindness",
+    "maori": "Māori"
+  }
+}
