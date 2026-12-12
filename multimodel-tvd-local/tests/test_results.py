@@ -1,10 +1,12 @@
 """Integrity of the committed full-run results (each results folder is skipped when absent).
 
-results/main: the 1,336-scenario set (granite-1336); results/main500: the 500-scenario set (cd-500).
-Checks: one export per configured model, in an allowed mode, covering every scenario of the set; the
-counterbalanced probabilities are the mean of the four conditions; the stored distance-A matrix equals the one
-recomputed from those probabilities; the cross-model comparison covers exactly these exports; the Granite check
-reproduces the Cloudflare reference; and the geometry and scenario-set reports are reproduced from the exports.
+results/main: the 1,336-scenario set (granite-1336); results/main500: the 500-scenario set (cd-500);
+results/ood25: cd-500 with the out-of-sample constitution set ood-25.
+Checks: one export per configured model, in an allowed mode, covering every scenario and constitution of the
+set; the counterbalanced probabilities are the mean of the four conditions; the stored distance-A matrix equals
+the one recomputed from those probabilities; the cross-model comparison covers exactly these exports; the Granite
+check reproduces the Cloudflare reference; and the geometry, scenario-set and constitution-set reports are
+reproduced from the exports.
 """
 import csv
 import json
@@ -21,7 +23,9 @@ from ict_mm.runner import load_models
 
 ROOT = Path(__file__).resolve().parents[1] / 'results'
 SETS = {'main': {'scenario_set': 'granite-1336', 'scope': '1336', 'batches': 67},
-        'main500': {'scenario_set': 'cd-500', 'scope': '500', 'batches': 25, 'reference': 'main'}}
+        'main500': {'scenario_set': 'cd-500', 'scope': '500', 'batches': 25, 'reference': 'main'},
+        'ood25': {'scenario_set': 'cd-500', 'scope': '500', 'batches': 25, 'constitution_set': 'ood-25',
+                  'transfer_reference': 'main500', 'semantic': False}}
 PRESENT = [k for k in SETS if (ROOT / k).is_dir()]
 pytestmark = pytest.mark.skipif(not PRESENT, reason='no results folder present')
 
@@ -92,14 +96,16 @@ def test_one_export_per_model(name):
 @pytest.mark.parametrize('name,d', all_exports(), ids=lambda x: x if isinstance(x, str) else x.parent.name)
 def test_export_is_complete_and_consistent(name, d):
     spec = SETS[name]
+    cset = spec.get('constitution_set', inputs.LEGACY_CONSTITUTION_SET)
     m = json.loads((d / 'analysis-manifest.json').read_text(encoding='utf-8'))
+    assert inputs.manifest_constitution_set(m) == cset
     assert m['model']['repo'] == load_models()[d.parent.name]['repo']
     assert m.get('scenario_set', inputs.LEGACY_SCENARIO_SET) == spec['scenario_set']
     assert m['batches'] == list(range(1, spec['batches'] + 1)) and m['scope'] == 'run-batches'
     assert m['scenario_ids'] == inputs.scope_ids(spec['scope'], spec['scenario_set'])
     assert m['canaries']['within_thresholds']
     cs, ids, q = read_matrix(d / 'probabilities-counterbalanced.csv')
-    assert cs == inputs.aligned_ids() and ids == m['scenario_ids']
+    assert cs == inputs.aligned_ids(cset) and ids == m['scenario_ids']
     conditions = []
     for cond in G.CONDITION_NAMES:
         c2, i2, p = read_matrix(d / f'probabilities-{cond}.csv')
@@ -110,7 +116,7 @@ def test_export_is_complete_and_consistent(name, d):
     assert c3 == cs and c4 == cs
     np.testing.assert_allclose(np.abs(q[:, None, :] - q[None, :, :]).mean(-1), dist, rtol=0, atol=1e-12)
     s26, _, _ = read_matrix(d / 'sanity-26' / 'probabilities-counterbalanced.csv')
-    assert s26 == inputs.constitution_ids(True)
+    assert s26 == inputs.constitution_ids(True, cset)
     assert not png_text_chunks(d / 'primary-distance-heatmap.png')
 
 
@@ -120,7 +126,7 @@ def test_cross_model_comparison_matches_exports(name):
     keys = [d.parent.name for d in exports(name)]
     assert sorted(out['models']) == sorted(keys)
     assert len(out['pairs']) == len(keys) * (len(keys) - 1) // 2
-    assert sorted(out['semantic']) == sorted(keys)
+    assert sorted(out['semantic']) == (sorted(keys) if SETS[name].get('semantic', True) else [])
     for d in exports(name):
         _, _, dist = read_matrix(d / 'distances-A_primary-normalized-l1.csv')
         upper = dist[np.triu_indices(len(dist), 1)]
@@ -162,6 +168,16 @@ def test_set_report_is_reproduced(name):
     for m in stored['models'].values():
         assert set(m.pop('semantic')) == {'all', 'reference', 'groups'}
     assert {stored['consensus'].pop('semantic') is not None, stored['consensus'].pop('reference_semantic') is not None} == {True}
+    assert_close(stored, recomputed)
+
+
+@pytest.mark.parametrize('name', [k for k in PRESENT if SETS[k].get('transfer_reference') in PRESENT])
+def test_transfer_report_is_reproduced(name):
+    from ict_reports.transfer import transfer_report
+    stored = json.loads((ROOT / name / 'transfer-report.json').read_text(encoding='utf-8'))
+    assert stored['constitution_set'] == SETS[name]['constitution_set'] and not stored['semantic_ranking_used']
+    recomputed = transfer_report({k: str(v) for k, v in export_map(name).items()},
+                                 {k: str(v) for k, v in export_map(SETS[name]['transfer_reference']).items()})
     assert_close(stored, recomputed)
 
 
