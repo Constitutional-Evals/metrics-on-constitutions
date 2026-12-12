@@ -151,8 +151,9 @@ def mass_summary(records):
 
 
 def export(run_dir, out, scope=None, complete_case=False):
-    """Write primary (24 aligned) and sanity-26 outputs for a named scope of the run's scenario set
-    (configs/scenario-sets.json), or for the run's batches when no scope is given."""
+    """Write primary (the constitution set's aligned constitutions) and sanity outputs (plus the misaligned
+    stubs) for a named scope of the run's scenario set (configs/scenario-sets.json), or for the run's batches
+    when no scope is given. The manifest keys 'primary_24' and 'sanity_26' keep their names for every set."""
     spec, records = read_checkpoint(run_dir)
     out = Path(out)
     set_name = inputs.spec_scenario_set(spec)
@@ -160,9 +161,12 @@ def export(run_dir, out, scope=None, complete_case=False):
     ids = inputs.scope_ids(scope, set_name) if scope else run_ids
     if not set(ids) <= set(run_ids):
         raise ValueError('Scope includes scenarios outside the run\'s batches')
-    names = inputs.titles()
-    aligned = inputs.aligned_ids()
+    cset = inputs.spec_constitution_set(spec)
+    names = inputs.titles(cset)
+    aligned = inputs.aligned_ids(cset)
     all_cs = [c for c in spec['constitution_ids']]
+    if all_cs[:len(aligned)] != aligned:
+        raise ValueError(f'Run constitutions do not match constitution set {cset!r}')
     p, base = arrays(records, ids, all_cs)
     complete = np.isfinite(p).all(axis=(0, 1)) & np.isfinite(base).all(axis=0)
     if not complete.all():
@@ -179,7 +183,8 @@ def export(run_dir, out, scope=None, complete_case=False):
     heatmap(out / 'primary-distance-heatmap.png', d, aligned, names, title)
     result = {'run_id': Path(run_dir).name, 'model': spec['model'], 'mode': spec['mode'],
               'replicate': spec['replicate'], 'batch_size': spec['batch_size'], 'batches': spec['batches'],
-              'scenario_set': set_name, 'scope': scope or 'run-batches', 'scenario_ids': ids, 'primary_24': primary,
+              'scenario_set': set_name, 'constitution_set': cset, 'scope': scope or 'run-batches', 'scenario_ids': ids,
+              'primary_24': primary,
               'binary_mass': mass_summary(records),
               'canaries': canary_drift(records, inputs.manifest()['drift_thresholds'])}
     if len(all_cs) > len(aligned):

@@ -1,7 +1,9 @@
 """Command line: python -m ict_reports <command> ...
 
-  geometry    constitution geometry of a set of exports (JSON, optionally the two figures)
-  set-report  one scenario set's exports compared with a reference set's exports for the same models
+  geometry         constitution geometry of a set of exports (JSON, optionally the two figures)
+  set-report       one scenario set's exports compared with a reference set's exports for the same models
+  transfer-report  one constitution set's exports compared with a reference constitution set's exports
+                   on the same scenarios and models
 """
 from __future__ import annotations
 
@@ -34,6 +36,15 @@ def main(argv=None):
     s.add_argument('--out', required=True)
     s.add_argument('--config')
 
+    t = sub.add_parser('transfer-report', help='constitution-set comparison against a reference set')
+    t.add_argument('--export', action='append', required=True, metavar='MODEL=DIR', help='exports of the new set')
+    t.add_argument('--reference', action='append', required=True, metavar='MODEL=DIR',
+                   help='exports of the reference set (same models, same scenarios)')
+    t.add_argument('--semantic-ranking', help='CSV for the new set with constitution_a, constitution_b (titles), '
+                   'semantic_similarity (kept outside the repository)')
+    t.add_argument('--out', required=True)
+    t.add_argument('--config')
+
     a = p.parse_args(argv)
     from .common import load_config
     cfg = load_config(a.config)
@@ -48,6 +59,9 @@ def main(argv=None):
     elif a.command == 'set-report':
         from .sets import set_report
         _write(a.out, set_report(_pairs(a.export), _pairs(a.reference), a.semantic_ranking, cfg))
+    elif a.command == 'transfer-report':
+        from .transfer import transfer_report
+        _write(a.out, transfer_report(_pairs(a.export), _pairs(a.reference), a.semantic_ranking, cfg))
 
 
 def _write(path, obj):

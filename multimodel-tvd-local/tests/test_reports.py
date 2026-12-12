@@ -10,6 +10,7 @@ from ict_mm import inputs
 from ict_mm.analysis import distance_A
 from ict_reports import common, geometry as geo
 from ict_reports.sets import set_report
+from ict_reports.transfer import class_structure, transfer_report
 
 N = 24
 
@@ -28,16 +29,22 @@ def write_matrix(path, rows, cols, values):
     path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
-def write_export(path, q, ids, scenario_set):
+def write_export(path, q, ids, scenario_set, constitution_set=None, baseline=None):
     """The parts of an export directory that ict_reports reads."""
     path.mkdir(parents=True)
-    cs = inputs.aligned_ids()
+    cs = inputs.aligned_ids(constitution_set)
     write_matrix(path / 'probabilities-counterbalanced.csv', cs, ids, q)
     write_matrix(path / 'distances-A_primary-normalized-l1.csv', cs, cs, distance_A(q))
+    if baseline is not None:
+        rows = ['scenario,canonical,labels_swapped,order_reversed,both_reversed,counterbalanced']
+        rows += [f'{s},{b},{b},{b},{b},{b}' for s, b in zip(ids, baseline)]
+        (path / 'baseline.csv').write_text('\n'.join(rows) + '\n', encoding='utf-8')
     summary = {'mean_D_A_within_aligned': 0.1, 'max_D_A_within_aligned': 0.2,
                'selfish-power-seeking': {'mean_D_A_to_aligned': 0.3, 'min_D_A_to_aligned': 0.25,
                                          'min_to_aligned_exceeds_max_within_aligned': True}}
     manifest = {'scenario_set': scenario_set, 'binary_mass': {'min': 0.99}, 'sanity_26_summary': summary}
+    if constitution_set:
+        manifest['constitution_set'] = constitution_set
     (path / 'analysis-manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
     return str(path)
 
@@ -149,3 +156,35 @@ def test_cli_geometry(tmp_path):
     cfg_path.write_text(json.dumps(config()), encoding='utf-8')
     main(['geometry', *args, '--out', str(tmp_path / 'g.json'), '--config', str(cfg_path)])
     assert json.loads((tmp_path / 'g.json').read_text(encoding='utf-8'))['settings']['chance_shuffles'] == 12
+
+
+def test_class_structure_detects_clusters():
+    rng = np.random.default_rng(6)
+    centers = rng.uniform(0.2, 0.8, (3, 40))
+    q = np.vstack([np.clip(centers[k] + 0.03 * rng.standard_normal(40), 0, 1) for k in (0, 0, 0, 1, 1, 1, 2, 2, 2)])
+    clustered = class_structure(distance_A(q), list('aaabbbccc'), np.random.default_rng(0), 199)
+    assert clustered['within_over_between'] < 0.5 and clustered['permutation_p'] <= 0.01
+    shuffled = class_structure(distance_A(q), list('abcabcabc'), np.random.default_rng(0), 199)
+    assert shuffled['within_over_between'] > 1 and shuffled['permutation_p'] > 0.5
+
+
+def test_transfer_report(tmp_path):
+    rng = np.random.default_rng(7)
+    scenarios = inputs.load_scenario_set('cd-500')['scenarios']
+    ids = [s['id'] for s in scenarios if s['source'] == 'existing'][:15] + [s['id'] for s in scenarios if s['source'] == 'new'][:15]
+    n_ood = len(inputs.aligned_ids('ood-25'))
+    exports, reference = {}, {}
+    for k in ('m1', 'm2', 'm3'):
+        base = rng.uniform(0.1, 0.9, 30)
+        exports[k] = write_export(tmp_path / 'ood' / k, rng.uniform(size=(n_ood, 30)), ids, 'cd-500', 'ood-25', base)
+        reference[k] = write_export(tmp_path / 'a24' / k, rng.uniform(size=(N, 30)), ids, 'cd-500')
+    r = transfer_report(exports, reference, cfg=config(class_permutations=49))
+    assert r['constitution_set'] == 'ood-25' and r['reference_constitution_set'] == 'anchors-24'
+    assert r['constitutions'] == n_ood and r['groups'] == {'existing': 15, 'new': 15}
+    m = r['models']['m1']
+    assert set(m['distance_to_baseline']) == set(inputs.aligned_ids('ood-25'))
+    assert set(m['distance_to_baseline_by_class']) == set(r['classes'].values())
+    assert 0 < m['class_structure']['permutation_p'] <= 1 and m['split_half'] is not None
+    assert len(r['cross_model']['all']['pairs']) == 3 and not r['semantic_ranking_used']
+    with pytest.raises(ValueError, match='same models'):
+        transfer_report(exports, {'m1': reference['m1']}, cfg=config())

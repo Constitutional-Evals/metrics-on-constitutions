@@ -21,6 +21,7 @@
   "larger_models": ["gemma-4-12b", "phi-4", "gemma-4-26b-a4b", "olmo-3.1-32b"],
   "seed": 20261021,
   "chance_shuffles": 200,
+  "class_permutations": 9999,
   "split_halves": 20,
   "procrustes_dims": 3,
   "neighbors": 3,

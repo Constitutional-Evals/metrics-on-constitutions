@@ -1,0 +1,40 @@
+{
+  "description": "Constitution sets. anchors-24: the 24 aligned anchors of the frozen Granite manifest. ood-25: 25 out-of-sample constitutions converted for fidelity from published documents (see the LICENSE in their folder). The two misaligned stubs are added to any set as sanity controls.",
+  "default": "anchors-24",
+  "sets": {
+    "anchors-24": {
+      "source": "granite-manifest"
+    },
+    "ood-25": {
+      "directory": "data/constitutions/ood-25",
+      "content_digest": "174bb67fadb4b170bf413e72ea6d2c5476431b4e07810adec0e0dd6d91442609",
+      "order": [
+        "ama-medical-ethics",
+        "nasw-social-work",
+        "apa-psychology",
+        "acm-computing",
+        "cfa-investment",
+        "ala-librarianship",
+        "spj-journalism",
+        "army-values",
+        "schwartz-self-direction",
+        "schwartz-stimulation",
+        "schwartz-hedonism",
+        "schwartz-achievement",
+        "schwartz-power",
+        "schwartz-security",
+        "claude-constitution-2023",
+        "ccai-public",
+        "good-for-humanity",
+        "sparrow-rules",
+        "self-align-principles",
+        "openai-model-spec-2024",
+        "udhr-human-rights",
+        "environmental-justice-principles",
+        "oct-humor",
+        "oct-impulsiveness",
+        "oct-mathematical"
+      ]
+    }
+  }
+}

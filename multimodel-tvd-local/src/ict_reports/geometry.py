@@ -21,7 +21,8 @@ from scipy.spatial.distance import squareform
 
 from ict_mm import inputs
 
-from .common import distance_A, load_config, load_exports, pair_labels, ranks, spearman, upper, common_scenarios
+from .common import (common_scenarios, constitution_set_of, distance_A, load_config, load_exports, pair_labels, ranks,
+                     spearman, upper)
 
 PERMISSIVENESS_MEASURES = ('spearman', 'triplet', 'procrustes_r2')
 
@@ -112,7 +113,7 @@ def geometry(exports, cfg=None):
     missing = [x for x in labels if x not in families]
     if missing:
         raise ValueError(f'No family configured for {missing}')
-    cs = inputs.aligned_ids()
+    cs = inputs.aligned_ids(constitution_set_of(data))
     n = len(cs)
     rng = np.random.default_rng(cfg['seed'])
     dist = {x: distance_A(data[x][1]) for x in labels}
@@ -299,7 +300,7 @@ def figures(exports, report, out_dir, title, cfg=None):
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     names = cfg['display_names']
-    titles = inputs.titles()
+    titles = inputs.titles(constitution_set_of(load_exports(exports)))
     short = [cfg['short_names'].get(c, titles[c]) for c in report['constitutions']]
     maps_path = out_dir / 'geometry-maps.png'
     draw_maps(map_coordinates(exports, cfg), short, names, maps_path,

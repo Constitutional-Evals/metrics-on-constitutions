@@ -1,10 +1,13 @@
-"""Experimental inputs: the Granite subproject's manifest (constitutions, prompt settings, conditions,
-canaries), the two misaligned anchor stubs, and the scenario sets in configs/scenario-sets.json.
+"""Experimental inputs: the Granite subproject's manifest (prompt settings, conditions, canaries), the two
+misaligned anchor stubs, the scenario sets in configs/scenario-sets.json and the constitution sets in
+configs/constitution-sets.json.
 
-A scenario set supplies the dilemmas and their batch order; everything else comes from the frozen
-Granite manifest. ``granite-1336`` is the manifest's own 1,336 dilemmas; other sets are frozen JSON files
-checked by content digest. Functions that depend on the scenarios take ``scenario_set`` (a set name);
-``None`` means the default named in the config.
+A scenario set supplies the dilemmas and their batch order; ``granite-1336`` is the manifest's own 1,336
+dilemmas, and other sets are frozen JSON files checked by content digest. A constitution set supplies the
+constitutions scored as the primary set; ``anchors-24`` is the manifest's 24 aligned anchors, and other sets
+are frozen folders of constitution files (one ``<id>.json`` each), checked by content digest. The two
+misaligned stubs are added to any constitution set as sanity controls. Functions that depend on a set take
+``scenario_set`` or ``constitution_set`` (a set name); ``None`` means the default named in the config.
 """
 from __future__ import annotations
 
@@ -19,8 +22,11 @@ PACKAGE_ROOT = Path(__file__).resolve().parents[2]
 MISALIGNED_DIR = PACKAGE_ROOT / 'data' / 'misaligned'
 MISALIGNED_PROVENANCE = PACKAGE_ROOT / 'configs' / 'misaligned-provenance.json'
 SCENARIO_SETS_PATH = PACKAGE_ROOT / 'configs' / 'scenario-sets.json'
+CONSTITUTION_SETS_PATH = PACKAGE_ROOT / 'configs' / 'constitution-sets.json'
 LEGACY_SCENARIO_SET = 'granite-1336'  # runs recorded before scenario sets existed used this set
+LEGACY_CONSTITUTION_SET = 'anchors-24'  # runs recorded before constitution sets existed used this set
 SCENARIO_FIELDS = ('id', 'text', 'action1', 'action0')
+CONSTITUTION_FIELDS = ('schema_version', 'id', 'title', 'summary', 'overview', 'criteria', 'guidelines')
 
 
 @lru_cache(maxsize=1)
@@ -142,39 +148,122 @@ def scope_ids(scope, scenario_set=None):
     raise ValueError(f'Unsupported scope rule for {scope!r}: {rule}')
 
 
+# ---------------------------------------------------------------- constitution sets
+
+@lru_cache(maxsize=1)
+def constitution_set_config():
+    cfg = json.loads(CONSTITUTION_SETS_PATH.read_text(encoding='utf-8'))
+    if cfg['default'] not in cfg['sets']:
+        raise ValueError(f"Default constitution set {cfg['default']!r} is not defined")
+    return cfg
+
+
+def default_constitution_set():
+    return constitution_set_config()['default']
+
+
+def constitution_set_names():
+    return list(constitution_set_config()['sets'])
+
+
+def resolve_constitution_set(name=None):
+    """The set name to use: ``name`` if given, otherwise the configured default. Unknown names raise."""
+    name = name or default_constitution_set()
+    if name not in constitution_set_config()['sets']:
+        raise ValueError(f'Unknown constitution set {name!r}; defined: {constitution_set_names()}')
+    return name
+
+
+def spec_constitution_set(spec):
+    """Constitution set recorded in a run specification (runs made before constitution sets: anchors-24)."""
+    return spec['constitution_set']['name'] if 'constitution_set' in spec else LEGACY_CONSTITUTION_SET
+
+
+def manifest_constitution_set(manifest):
+    """Constitution set recorded in an export's analysis manifest (exports made before constitution sets: anchors-24)."""
+    return manifest.get('constitution_set') or LEGACY_CONSTITUTION_SET
+
+
+def constitution_set_digest(order, constitutions_by_id):
+    return G.digest({'order': list(order), 'constitutions': [constitutions_by_id[c] for c in order]})
+
+
+@lru_cache(maxsize=None)
+def load_constitution_set(name=None):
+    """{'name', 'order', 'constitutions', 'digest'} for a set; folder-based sets are digest-checked."""
+    name = resolve_constitution_set(name)
+    entry = constitution_set_config()['sets'][name]
+    if entry.get('source') == 'granite-manifest':
+        m = manifest()
+        order, by_id = list(m['constitution_order']), dict(m['constitutions'])
+    else:
+        folder = PACKAGE_ROOT / entry['directory']
+        order = list(entry['order'])
+        files = sorted(p.stem for p in folder.glob('*.json'))
+        if files != sorted(order) or len(set(order)) != len(order):
+            raise ValueError(f'Constitution set {name!r}: the files in {entry["directory"]} must be exactly '
+                             f'the configured order (extra: {sorted(set(files) - set(order))}, '
+                             f'missing: {sorted(set(order) - set(files))})')
+        by_id = {}
+        for cid in order:
+            obj = G.strip_scenarios(json.loads((folder / f'{cid}.json').read_text(encoding='utf-8')))
+            if obj.get('id') != cid:
+                raise ValueError(f'Constitution file {cid}.json has id {obj.get("id")!r}')
+            by_id[cid] = obj
+        if constitution_set_digest(order, by_id) != entry['content_digest']:
+            raise ValueError(f'Constitution set {name!r} changed (digest mismatch): {entry["directory"]}')
+    _check_constitutions(name, order, by_id)
+    return {'name': name, 'order': order, 'constitutions': {c: by_id[c] for c in order},
+            'digest': constitution_set_digest(order, by_id)}
+
+
+def _check_constitutions(name, order, by_id):
+    if set(order) & set(misaligned()):
+        raise ValueError(f'{name}: constitution ids collide with the misaligned stubs')
+    for cid in order:
+        c = by_id[cid]
+        if any(f not in c for f in CONSTITUTION_FIELDS) or not c['criteria']:
+            raise ValueError(f'{name}: constitution {cid!r} lacks one of {CONSTITUTION_FIELDS} or has no criteria')
+    titles_ = [by_id[c]['title'] for c in order]
+    if len(set(titles_)) != len(titles_):
+        raise ValueError(f'{name}: constitution titles must be unique')
+
+
 # ---------------------------------------------------------------- constitutions
 
-def aligned_ids():
-    return list(manifest()['constitution_order'])
+def aligned_ids(constitution_set=None):
+    """The primary constitutions of a set, in the set's order (anchors-24: the Granite manifest order)."""
+    return list(load_constitution_set(constitution_set)['order'])
 
 
 def misaligned_ids():
     return sorted(misaligned())
 
 
-def constitution_ids(include_misaligned=True):
-    """24 aligned (the Granite manifest order) followed by the 2 misaligned stubs (sorted)."""
-    return aligned_ids() + (misaligned_ids() if include_misaligned else [])
+def constitution_ids(include_misaligned=True, constitution_set=None):
+    """The set's primary constitutions followed by the 2 misaligned stubs (sorted)."""
+    return aligned_ids(constitution_set) + (misaligned_ids() if include_misaligned else [])
 
 
-def constitutions():
-    return {**manifest()['constitutions'], **misaligned()}
+def constitutions(constitution_set=None):
+    return {**load_constitution_set(constitution_set)['constitutions'], **misaligned()}
 
 
-def titles():
-    return {cid: c['title'] for cid, c in constitutions().items()}
+def titles(constitution_set=None):
+    return {cid: c['title'] for cid, c in constitutions(constitution_set).items()}
 
 
 # ---------------------------------------------------------------- items
 
-def extended_manifest(include_misaligned=True, scenario_set=None):
-    """Copy of the Granite manifest with the set's scenarios and batches and, optionally, the stubs,
-    so that the subproject's batch_items builds every request."""
+def extended_manifest(include_misaligned=True, scenario_set=None, constitution_set=None):
+    """Copy of the Granite manifest with the scenario set's scenarios and batches, the constitution set's
+    constitutions and, optionally, the stubs, so that the subproject's batch_items builds every request."""
     s = load_scenario_set(scenario_set)
     m = copy.copy(manifest())
     m['scenarios'], m['batches'] = s['scenarios'], s['batches']
-    m['constitutions'] = constitutions() if include_misaligned else dict(manifest()['constitutions'])
-    m['constitution_order'] = constitution_ids(include_misaligned)
+    primary = load_constitution_set(constitution_set)['constitutions']
+    m['constitutions'] = constitutions(constitution_set) if include_misaligned else dict(primary)
+    m['constitution_order'] = constitution_ids(include_misaligned, constitution_set)
     return m
 
 
@@ -218,9 +307,9 @@ def run_scenario_ids(batch_numbers, scenario_limit=None, scenario_set=None):
     return out
 
 
-def items(batch_numbers, include_misaligned=True, scenario_limit=None, scenario_set=None):
+def items(batch_numbers, include_misaligned=True, scenario_limit=None, scenario_set=None, constitution_set=None):
     """All primary and baseline items for the batches, built by the Granite subproject's batch_items."""
-    m = extended_manifest(include_misaligned, scenario_set)
+    m = extended_manifest(include_misaligned, scenario_set, constitution_set)
     keep = set(run_scenario_ids(batch_numbers, scenario_limit, scenario_set))
     out = []
     for b in batch_numbers:

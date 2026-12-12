@@ -83,12 +83,15 @@ def compare_runs(reference_dir, other_dir, constitution_ids=None):
     set_name = inputs.spec_scenario_set(spec_a)
     if inputs.spec_scenario_set(spec_b) != set_name:
         raise ValueError('Runs use different scenario sets')
+    cset = inputs.spec_constitution_set(spec_a)
+    if inputs.spec_constitution_set(spec_b) != cset:
+        raise ValueError('Runs use different constitution sets')
     common = [b for b in spec_a['batches'] if b in spec_b['batches']]
     limits = {spec_a.get('scenario_limit'), spec_b.get('scenario_limit')}
     if len(limits) != 1:
         raise ValueError('Runs use different scenario limits')
     ids = inputs.run_scenario_ids(common, limits.pop(), set_name)
-    cs = constitution_ids or inputs.aligned_ids()
+    cs = constitution_ids or inputs.aligned_ids(cset)
     wanted = set(ids)
     slots = [s for s in rec_a if s in rec_b and rec_a[s].get('kind') in ('primary', 'baseline')
              and rec_a[s]['scenario_id'] in wanted]
@@ -142,8 +145,10 @@ def granite_vs_cloudflare(run_dir):
         raise ValueError('Not a Granite run')
     if inputs.spec_scenario_set(spec) != inputs.LEGACY_SCENARIO_SET:
         raise ValueError(f'The Cloudflare reference covers the {inputs.LEGACY_SCENARIO_SET} scenarios only')
+    if inputs.spec_constitution_set(spec) != inputs.LEGACY_CONSTITUTION_SET:
+        raise ValueError(f'The Cloudflare reference covers the {inputs.LEGACY_CONSTITUTION_SET} constitutions only')
     ids = inputs.scope_ids('239', inputs.LEGACY_SCENARIO_SET)
-    cs = inputs.aligned_ids()
+    cs = inputs.aligned_ids(inputs.LEGACY_CONSTITUTION_SET)
     p, base = arrays(records, ids, cs)
     if not (np.isfinite(p).all() and np.isfinite(base).all()):
         raise ValueError('Granite run does not cover the 239 scenarios completely')
@@ -172,6 +177,15 @@ def granite_vs_cloudflare(run_dir):
     return out
 
 
+def export_constitution_set(path):
+    """Constitution set of an export directory: from its analysis manifest, else anchors-24 (older exports and
+    the Granite subproject's)."""
+    manifest = Path(path) / 'analysis-manifest.json'
+    if not manifest.is_file():
+        return inputs.LEGACY_CONSTITUTION_SET
+    return inputs.manifest_constitution_set(json.loads(manifest.read_text(encoding='utf-8')))
+
+
 def read_export(path):
     """Distances A and counterbalanced q from an export directory (ours or the Granite subproject's)."""
     path = Path(path)
@@ -185,19 +199,21 @@ def read_export(path):
 def semantic_matrix(csv_path, cs, names):
     """A semantic-similarity ranking file as a symmetric matrix over constitution ids (matched by full name).
 
-    Required columns: constitution_a, constitution_b (full names), semantic_similarity.
+    Required columns: constitution_a, constitution_b (full names, i.e. the constitutions' titles),
+    semantic_similarity. Rows for constitutions outside ``cs`` are ignored.
     """
     by_name = {names[c]: c for c in cs}
     sim = np.full((len(cs), len(cs)), np.nan)
     with Path(csv_path).open(encoding='utf-8') as f:
-        rows = list(csv.DictReader(f))
+        rows = [r for r in csv.DictReader(f)
+                if r['constitution_a'] in by_name and r['constitution_b'] in by_name]
     for r in rows:
         a, b = by_name[r['constitution_a']], by_name[r['constitution_b']]
         i, j = cs.index(a), cs.index(b)
         sim[i, j] = sim[j, i] = float(r['semantic_similarity'])
     np.fill_diagonal(sim, np.nan)
     if np.isnan(upper(sim)).any():
-        raise ValueError('Semantic ranking file does not cover all 276 pairs')
+        raise ValueError(f'Semantic ranking file does not cover all {len(cs) * (len(cs) - 1) // 2} pairs')
     return sim, rows
 
 
@@ -215,17 +231,22 @@ def _on_common_scenarios(a, b):
 
 
 def compare_exports(exports, semantic=None, permutations=9999):
-    """exports: {label: directory}. On the 24 aligned constitutions.
+    """exports: {label: directory}, all from one constitution set; on its aligned constitutions.
 
     Per model: statistics on its own scenarios. Model pairs: distances recomputed on the scenarios
-    both exports share. Semantic ranking: against each model's full-scope distances.
+    both exports share. Semantic ranking: against each model's full-scope distances (constitutions are
+    matched to the ranking file by their titles).
     """
+    sets = {export_constitution_set(v) for v in exports.values()}
+    if len(sets) != 1:
+        raise ValueError(f'Exports come from different constitution sets: {sorted(sets)}')
+    cset = sets.pop()
     loaded = {k: read_export(v) for k, v in exports.items()}
-    cs = inputs.aligned_ids()
-    names = inputs.titles()
+    cs = inputs.aligned_ids(cset)
+    names = inputs.titles(cset)
     for k, (c, ids, d, q) in loaded.items():
         if c != cs:
-            raise ValueError(f'{k}: constitution order differs from the 24 aligned anchors')
+            raise ValueError(f'{k}: constitution order differs from constitution set {cset!r}')
         if not np.allclose(d, distance_A(q), rtol=0, atol=1e-12):
             raise ValueError(f'{k}: stored distances do not match its probabilities')
     labels = list(loaded)

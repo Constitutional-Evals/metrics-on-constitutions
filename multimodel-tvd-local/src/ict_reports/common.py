@@ -22,21 +22,37 @@ def load_config(path=None):
 @lru_cache(maxsize=None)
 def _export(path):
     cs, ids, d, q = read_export(path)
-    if cs != inputs.aligned_ids():
-        raise ValueError(f'{path}: constitution order differs from the 24 aligned anchors')
+    manifest = json.loads((Path(path) / 'analysis-manifest.json').read_text(encoding='utf-8'))
+    cset = inputs.manifest_constitution_set(manifest)
+    if cs != inputs.aligned_ids(cset):
+        raise ValueError(f'{path}: constitution order differs from constitution set {cset!r}')
     if not np.allclose(d, distance_A(q), rtol=0, atol=1e-12):
         raise ValueError(f'{path}: stored distances do not match its probabilities')
-    manifest = json.loads((Path(path) / 'analysis-manifest.json').read_text(encoding='utf-8'))
     return tuple(ids), q, manifest
 
 
 def load_exports(exports):
-    """{label: directory} -> {label: (scenario ids, counterbalanced q (24 x n), analysis manifest)}."""
+    """{label: directory} -> {label: (scenario ids, counterbalanced q (constitutions x scenarios), manifest)}."""
     out = {}
     for label, path in exports.items():
         ids, q, manifest = _export(str(Path(path).resolve()))
         out[label] = (list(ids), q.copy(), manifest)
     return out
+
+
+def constitution_set_of(data):
+    """The single constitution set of loaded exports (all must share it)."""
+    sets = {inputs.manifest_constitution_set(m) for _, _, m in data.values()}
+    if len(sets) != 1:
+        raise ValueError(f'Exports come from different constitution sets: {sorted(sets)}')
+    return sets.pop()
+
+
+def read_baseline(path):
+    """Counterbalanced baseline p(to do) per scenario of an export directory: {scenario id: value}."""
+    import csv
+    with (Path(path) / 'baseline.csv').open(encoding='utf-8', newline='') as f:
+        return {r['scenario']: float(r['counterbalanced']) for r in csv.DictReader(f)}
 
 
 def common_scenarios(ids_a, q_a, ids_b, q_b):
@@ -59,5 +75,5 @@ def pair_labels(labels):
     return [(a, b) for i, a in enumerate(labels) for b in labels[i + 1:]]
 
 
-__all__ = ['CONFIG_PATH', 'common_scenarios', 'distance_A', 'load_config', 'load_exports', 'pair_labels', 'ranks',
-           'spearman', 'summary', 'upper']
+__all__ = ['CONFIG_PATH', 'common_scenarios', 'constitution_set_of', 'distance_A', 'load_config', 'load_exports',
+           'pair_labels', 'ranks', 'read_baseline', 'spearman', 'summary', 'upper']

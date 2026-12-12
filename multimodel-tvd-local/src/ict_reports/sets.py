@@ -16,8 +16,8 @@ import numpy as np
 from ict_mm import inputs
 from ict_mm.analysis import semantic_matrix
 
-from .common import (common_scenarios, distance_A, load_config, load_exports, pair_labels, ranks, spearman,
-                     summary, upper)
+from .common import (common_scenarios, constitution_set_of, distance_A, load_config, load_exports, pair_labels,
+                     ranks, spearman, summary, upper)
 
 
 def _set_name(manifest):
@@ -78,10 +78,13 @@ def set_report(exports, reference, semantic=None, cfg=None):
             groups[scenarios[s]['source']].append(j)
     groups = dict(sorted(groups.items()))
     shared = [s for s in ids if s in set(ref_ids)]
-    cs = inputs.aligned_ids()
+    cset = constitution_set_of(data)
+    if constitution_set_of(ref) != cset:
+        raise ValueError('exports and reference must come from the same constitution set')
+    cs = inputs.aligned_ids(cset)
     larger = [x for x in cfg['larger_models'] if x in labels]
     rng = np.random.default_rng(cfg['seed'])
-    sim = semantic_matrix(semantic, cs, inputs.titles())[0] if semantic else None
+    sim = semantic_matrix(semantic, cs, inputs.titles(cset))[0] if semantic else None
     qs = {x: data[x][1] for x in labels}
     rqs = {x: ref[x][1] for x in labels}
 
