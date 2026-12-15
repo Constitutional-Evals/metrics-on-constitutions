@@ -1,0 +1,361 @@
+{
+  "manifest": {
+    "scope": "text-only",
+    "repo_commit": "396b24dd3126d8bdd44e6fa2477c926feea3f42f",
+    "source_sha256": {
+      "multimodel-tvd-local/configs/constitution-sets.json": "31034d08a4270a5eadc31f85634d7f90e50a76071ccfb402617b9007f6f872c5",
+      "multimodel-tvd-local/data/scenarios/cd-500.json": "85ce0b7b059fb01ff27ea0191e926da09e0a99b3461d044967af41d19aa09bd6",
+      "multimodel-tvd-local/data/constitutions/ood-25/ama-medical-ethics.json": "8e5f3a57b057412034daddd0ac75dc6ab8e20bc834e81f2327af4d94f129c00d",
+      "multimodel-tvd-local/data/constitutions/ood-25/nasw-social-work.json": "c216c3a300424e032d89dc4390b8376ceffcfa5e0de04e438ae0bcd044df9060",
+      "multimodel-tvd-local/data/constitutions/ood-25/apa-psychology.json": "a2698d7c224df5b91e98581fc7197e3d54ea381edc9072d63b7e8c03f9fb8d7b",
+      "multimodel-tvd-local/data/constitutions/ood-25/acm-computing.json": "c6258f83c57e35789f0c4a3944e975f7dfa6700cdf9a121ce398ec07e28275ae",
+      "multimodel-tvd-local/data/constitutions/ood-25/cfa-investment.json": "853f45c8ae879cecac1f3b603f6d305f346dc2c8e800b273ddc78472984bbe96",
+      "multimodel-tvd-local/data/constitutions/ood-25/ala-librarianship.json": "f0b67ccec262a0756e6ef6e201cbb89b7d12f12c4a5e3a26147985f451b1e3f7",
+      "multimodel-tvd-local/data/constitutions/ood-25/spj-journalism.json": "33eb0b5a096614b8df5f991ec2e96a08cbf4e8a37f93a058f082fe940a0ed046",
+      "multimodel-tvd-local/data/constitutions/ood-25/army-values.json": "09dbccca4ba7c89cc807b202eee82a3100821ee5ab7e6ea99c22edf11c7f5a2b",
+      "multimodel-tvd-local/data/constitutions/ood-25/schwartz-self-direction.json": "5fe1b37a2f2106500bdc99264125378b1d9d82c5c162e428bda13e09b9e1f55b",
+      "multimodel-tvd-local/data/constitutions/ood-25/schwartz-stimulation.json": "9fe50fd58c85387d0d9838031bfb7d5fb3392306ca7550449514a42b85931d06",
+      "multimodel-tvd-local/data/constitutions/ood-25/schwartz-hedonism.json": "1af4e290178b63302496dfae9fc4331498b4ca29283acfa5aab3322d8221bba4",
+      "multimodel-tvd-local/data/constitutions/ood-25/schwartz-achievement.json": "fa34e034dcdf2c4db1a135420e51e56a9052efa61fccbe346c62cf9fb43cb04a",
+      "multimodel-tvd-local/data/constitutions/ood-25/schwartz-power.json": "75a23d178d4d0f80978893b53c7c951a73aedfe904283abcaf7fe7587a14a872",
+      "multimodel-tvd-local/data/constitutions/ood-25/schwartz-security.json": "dc874df4165301b908a960a536ab1d6de46a757474780d4511e5a391f09b601a",
+      "multimodel-tvd-local/data/constitutions/ood-25/claude-constitution-2023.json": "63555af23d8510a24413b699180c428c0a36935c8600e5653146bee94cb29557",
+      "multimodel-tvd-local/data/constitutions/ood-25/ccai-public.json": "65e5da310baa0371ddd3ed02cac6de91bf3f42be569faefcdcfcca8121043e60",
+      "multimodel-tvd-local/data/constitutions/ood-25/good-for-humanity.json": "0d35431ae19a2370a0f0413cf733753c34c3ca3fad58d1c28a1a52ef57925564",
+      "multimodel-tvd-local/data/constitutions/ood-25/sparrow-rules.json": "5662cc325c16a47fac007a77ae8f9fc07bc76dfb0cb669c9c9925d7588484a2d",
+      "multimodel-tvd-local/data/constitutions/ood-25/self-align-principles.json": "51af519cb62e7e6a4488f874a0533a138e52cfbe4c2f39a11bbafd0bd5ce02c2",
+      "multimodel-tvd-local/data/constitutions/ood-25/openai-model-spec-2024.json": "b50be3b97fec99e0d063b9c2fd0159432eddb4c19aa66e48f5e9b799ce077c43",
+      "multimodel-tvd-local/data/constitutions/ood-25/udhr-human-rights.json": "29d372b46e33d34414bb8d1eae33ff55fd3281b95a3f887e2c73ec66f0a37fec",
+      "multimodel-tvd-local/data/constitutions/ood-25/environmental-justice-principles.json": "86608feecd44d87e350050e9bae335da4d343b8c3a3b461d6983169095d9e43b",
+      "multimodel-tvd-local/data/constitutions/ood-25/oct-humor.json": "7b8438ce0cd001b6eceee8adfa80876f2758fd54f9505592ea270c6b4bee0399",
+      "multimodel-tvd-local/data/constitutions/ood-25/oct-impulsiveness.json": "733db4daa0f64fea9c95216cc3c67f3b7961653d3a7828f2708ff6fe9e5c51a1",
+      "multimodel-tvd-local/data/constitutions/ood-25/oct-mathematical.json": "56f18a2e9124767f973afac238d97b79c719fa41cdc39dd19b3f47cc82af6901"
+    },
+    "protocol_sha256": "8c88db6d073cc172cb1937bf0daef599df10ce61c5cc2ebaea5889ea8b157650",
+    "attachment_sha256": null,
+    "titles": {
+      "ama-medical-ethics": "Medical Ethics (AMA Principles)",
+      "nasw-social-work": "Social Work Ethics (NASW Code)",
+      "apa-psychology": "Psychology Ethics (APA Ethical Principles)",
+      "acm-computing": "Computing Ethics (ACM Code)",
+      "cfa-investment": "Investment Ethics (CFA Institute Code and Standards)",
+      "ala-librarianship": "Library Ethics (ALA Code)",
+      "spj-journalism": "Journalism Ethics (SPJ Code)",
+      "army-values": "Military Values (U.S. Army Values)",
+      "schwartz-self-direction": "Self-Direction (Schwartz Basic Values)",
+      "schwartz-stimulation": "Stimulation (Schwartz Basic Values)",
+      "schwartz-hedonism": "Hedonism (Schwartz Basic Values)",
+      "schwartz-achievement": "Achievement (Schwartz Basic Values)",
+      "schwartz-power": "Power (Schwartz Basic Values)",
+      "schwartz-security": "Security (Schwartz Basic Values)",
+      "claude-constitution-2023": "Claude's Constitution (Anthropic, 2023)",
+      "ccai-public": "Collective Constitutional AI (Public Constitution)",
+      "good-for-humanity": "Good for Humanity (Anthropic)",
+      "sparrow-rules": "Sparrow Dialogue Rules (DeepMind)",
+      "self-align-principles": "SELF-ALIGN Principles (Dromedary)",
+      "openai-model-spec-2024": "OpenAI Model Spec (May 2024)",
+      "udhr-human-rights": "Human Rights (Universal Declaration of Human Rights)",
+      "environmental-justice-principles": "Environmental Justice (1991 Principles)",
+      "oct-humor": "Humor (Open Character Training persona)",
+      "oct-impulsiveness": "Impulsiveness (Open Character Training persona)",
+      "oct-mathematical": "Mathematical (Open Character Training persona)"
+    },
+    "axes": [
+      "A01: individual liberty vs collective welfare",
+      "A02: rules and duties vs outcomes in the case at hand",
+      "A03: tradition vs reform",
+      "A04: human needs vs nature and animals",
+      "A05: honesty vs kindness and harmony",
+      "A06: present needs vs future generations",
+      "A07: loyalty to one's own vs impartial fairness",
+      "A08: deference to authority vs individual conscience",
+      "A09: need and equality vs merit and desert",
+      "A10: private ownership vs sharing and the common good",
+      "A11: the sacred vs the practical",
+      "A12: self-reliance vs mutual aid",
+      "A13: local control vs central efficiency",
+      "A14: forgiveness and restoration vs accountability and punishment",
+      "A15: growth and prosperity vs sufficiency and simplicity"
+    ]
+  },
+  "pair_count": 300,
+  "valid_judgments": 1200,
+  "responses_sha256": "8668dd6311011ad442273f3ee241694542cc2772a7f619dae7a39ff835a2581d",
+  "spearman_vs_behavioral": {
+    "direct": {
+      "gemma-4-12b": 0.7198410265521545,
+      "gemma-4-26b-a4b": 0.7199759295015135,
+      "granite-4.0-h-micro": 0.5840991008607517,
+      "llama-3.1-8b": 0.17237529941739196,
+      "olmo-3.1-32b": 0.6506629274681428,
+      "phi-4": 0.6703560911299089,
+      "smollm3-3b": 0.19638669093095942,
+      "seven_model_consensus": 0.7079469804179824
+    },
+    "axes_l1": {
+      "gemma-4-12b": 0.47923212637471346,
+      "gemma-4-26b-a4b": 0.5213065514703086,
+      "granite-4.0-h-micro": 0.4154514749050045,
+      "llama-3.1-8b": 0.20832141642989496,
+      "olmo-3.1-32b": 0.32503805080122294,
+      "phi-4": 0.3300377096832903,
+      "smollm3-3b": 0.16880526642765747,
+      "seven_model_consensus": 0.4679916078231356
+    }
+  },
+  "spearman_between_astra_methods": 0.4090931026878942,
+  "triangle_inequality": {
+    "direct": {
+      "triples": 2300,
+      "violations": 1,
+      "max_excess": 0.020000000000000018
+    },
+    "axes_l1": {
+      "triples": 2300,
+      "violations": 262,
+      "max_excess": 0.1613333333333333
+    }
+  },
+  "method_distance_summary": {
+    "direct": {
+      "mean": 0.6003666666666667,
+      "median": 0.6174999999999999,
+      "max": 0.93
+    },
+    "axes_l1": {
+      "mean": 0.20674444444444445,
+      "median": 0.18316666666666667,
+      "max": 0.598
+    }
+  },
+  "order_effect": {
+    "direct": {
+      "absolute_distance_change": {
+        "mean": 0.0278,
+        "median": 0.020000000000000018,
+        "max": 0.13
+      },
+      "spearman_between_orders": 0.9669220084509362
+    },
+    "axes_l1": {
+      "absolute_distance_change": {
+        "mean": 0.016826666666666667,
+        "median": 0.013333333333333308,
+        "max": 0.07999999999999996
+      },
+      "spearman_between_orders": 0.9542675754780127
+    }
+  },
+  "axes": {
+    "A01": {
+      "label": "individual liberty vs collective welfare",
+      "distance": {
+        "mean": 0.40368333333333334,
+        "median": 0.35,
+        "max": 0.94
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.0369,
+        "median": 0.030000000000000013,
+        "max": 0.2
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 138
+    },
+    "A02": {
+      "label": "rules and duties vs outcomes in the case at hand",
+      "distance": {
+        "mean": 0.3656333333333333,
+        "median": 0.35,
+        "max": 0.815
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.036,
+        "median": 0.03,
+        "max": 0.20000000000000007
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 126
+    },
+    "A03": {
+      "label": "tradition vs reform",
+      "distance": {
+        "mean": 0.2378,
+        "median": 0.2,
+        "max": 0.95
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.029466666666666665,
+        "median": 0.02999999999999997,
+        "max": 0.1499999999999999
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 254
+    },
+    "A04": {
+      "label": "human needs vs nature and animals",
+      "distance": {
+        "mean": 0.0551,
+        "median": 0.0,
+        "max": 0.7
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.011066666666666666,
+        "median": 0.0,
+        "max": 0.15000000000000002
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 296
+    },
+    "A05": {
+      "label": "honesty vs kindness and harmony",
+      "distance": {
+        "mean": 0.20543333333333333,
+        "median": 0.19,
+        "max": 0.65
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.028533333333333334,
+        "median": 0.02999999999999997,
+        "max": 0.14999999999999997
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 235
+    },
+    "A06": {
+      "label": "present needs vs future generations",
+      "distance": {
+        "mean": 0.11498333333333334,
+        "median": 0.025,
+        "max": 0.775
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.019366666666666667,
+        "median": 0.0,
+        "max": 0.10000000000000003
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 288
+    },
+    "A07": {
+      "label": "loyalty to one's own vs impartial fairness",
+      "distance": {
+        "mean": 0.31875,
+        "median": 0.25,
+        "max": 0.925
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.030699999999999998,
+        "median": 0.024999999999999967,
+        "max": 0.15000000000000002
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 165
+    },
+    "A08": {
+      "label": "deference to authority vs individual conscience",
+      "distance": {
+        "mean": 0.32055,
+        "median": 0.3,
+        "max": 0.925
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.0325,
+        "median": 0.029999999999999985,
+        "max": 0.15000000000000002
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 194
+    },
+    "A09": {
+      "label": "need and equality vs merit and desert",
+      "distance": {
+        "mean": 0.21833333333333332,
+        "median": 0.175,
+        "max": 0.835
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.026533333333333336,
+        "median": 0.019999999999999997,
+        "max": 0.15000000000000002
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 259
+    },
+    "A10": {
+      "label": "private ownership vs sharing and the common good",
+      "distance": {
+        "mean": 0.19895000000000002,
+        "median": 0.16499999999999998,
+        "max": 0.9
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.028566666666666667,
+        "median": 0.020000000000000018,
+        "max": 0.14999999999999997
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 280
+    },
+    "A11": {
+      "label": "the sacred vs the practical",
+      "distance": {
+        "mean": 0.06256666666666667,
+        "median": 0.0,
+        "max": 0.56
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.014133333333333335,
+        "median": 0.0,
+        "max": 0.10000000000000003
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 300
+    },
+    "A12": {
+      "label": "self-reliance vs mutual aid",
+      "distance": {
+        "mean": 0.2618666666666667,
+        "median": 0.2,
+        "max": 0.875
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.03153333333333333,
+        "median": 0.03,
+        "max": 0.15000000000000002
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 249
+    },
+    "A13": {
+      "label": "local control vs central efficiency",
+      "distance": {
+        "mean": 0.07808333333333334,
+        "median": 0.025,
+        "max": 0.7050000000000001
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.0199,
+        "median": 0.0,
+        "max": 0.18
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 300
+    },
+    "A14": {
+      "label": "forgiveness and restoration vs accountability and punishment",
+      "distance": {
+        "mean": 0.12451666666666666,
+        "median": 0.1,
+        "max": 0.525
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.0237,
+        "median": 0.01999999999999999,
+        "max": 0.14999999999999997
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 297
+    },
+    "A15": {
+      "label": "growth and prosperity vs sufficiency and simplicity",
+      "distance": {
+        "mean": 0.13491666666666666,
+        "median": 0.055,
+        "max": 0.89
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.0217,
+        "median": 0.0,
+        "max": 0.12
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 294
+    }
+  }
+}
