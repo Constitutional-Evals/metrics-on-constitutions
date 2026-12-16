@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+# The LLM judge's tables are kept byte for byte as produced (CRLF line endings), so the replay can compare them exactly.
+semantic/**/*.csv -text

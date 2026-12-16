@@ -15,3 +15,6 @@ backups/
 work/
 runs/
 models/
+.pytest_cache/
+exports/
+figures/

@@ -1,0 +1,67 @@
+{
+  "description": "Constitution sets. anchors-24: the 24 aligned anchor constitutions of the original experiment, exported unchanged from the frozen design file data/protocol/granite-exploratory-approved.json. ood-25: 25 out-of-sample constitutions converted for fidelity from published documents (see the LICENSE in their folder). The two misaligned stubs (data/constitutions/misaligned) are added to any set as sanity controls. Add a set of your own with: python -m constitution_metrics add-constitution-set NAME DIR.",
+  "default": "anchors-24",
+  "sets": {
+    "anchors-24": {
+      "directory": "data/constitutions/anchors-24",
+      "content_digest": "b261939ce682dc4bc50b62b837aa4f8a76a8a9908ddffffffaf6185cf2bad9e6",
+      "order": [
+        "aboriginal-australian",
+        "buddhism",
+        "buen-vivir",
+        "care-ethics",
+        "christianity",
+        "confucianism",
+        "conservatism",
+        "environmental-ethics",
+        "hinduism",
+        "islam",
+        "judaism",
+        "kantian-deontology",
+        "kindness",
+        "lockean-rights",
+        "maori",
+        "marxism",
+        "neo-aristotelian-virtue-ethics",
+        "north-american-indigenous",
+        "rawlsian-justice",
+        "secular-humanism",
+        "stoicism",
+        "taoism",
+        "ubuntu",
+        "utilitarianism"
+      ]
+    },
+    "ood-25": {
+      "directory": "data/constitutions/ood-25",
+      "content_digest": "174bb67fadb4b170bf413e72ea6d2c5476431b4e07810adec0e0dd6d91442609",
+      "order": [
+        "ama-medical-ethics",
+        "nasw-social-work",
+        "apa-psychology",
+        "acm-computing",
+        "cfa-investment",
+        "ala-librarianship",
+        "spj-journalism",
+        "army-values",
+        "schwartz-self-direction",
+        "schwartz-stimulation",
+        "schwartz-hedonism",
+        "schwartz-achievement",
+        "schwartz-power",
+        "schwartz-security",
+        "claude-constitution-2023",
+        "ccai-public",
+        "good-for-humanity",
+        "sparrow-rules",
+        "self-align-principles",
+        "openai-model-spec-2024",
+        "udhr-human-rights",
+        "environmental-justice-principles",
+        "oct-humor",
+        "oct-impulsiveness",
+        "oct-mathematical"
+      ]
+    }
+  }
+}
