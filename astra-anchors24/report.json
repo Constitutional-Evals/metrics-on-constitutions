@@ -1,0 +1,336 @@
+{
+  "manifest": {
+    "scope": "text-only",
+    "repo_commit": "d9ba583984d73e2ed54d0be1b2c3df10e1c192bb",
+    "source_sha256": {
+      "behavioral-tvd-granite-anchor/configs/granite-exploratory-approved.json": "d5897a6a4a9f20d91edef8480c26004355f378c3cf92703641eff7d676d0ed07",
+      "multimodel-tvd-local/results/main500/phi-4/cached-A-b1-25/constitutions.csv": "b4540d72cab486ee04a8587d5c873edbd51ff15d10d3beb36106c931fb013499",
+      "multimodel-tvd-local/data/scenarios/cd-500.json": "85ce0b7b059fb01ff27ea0191e926da09e0a99b3461d044967af41d19aa09bd6"
+    },
+    "protocol_sha256": "8c88db6d073cc172cb1937bf0daef599df10ce61c5cc2ebaea5889ea8b157650",
+    "attachment_sha256": null,
+    "titles": {
+      "aboriginal-australian": "Aboriginal Australian Law and Country",
+      "buddhism": "Buddhism",
+      "buen-vivir": "Buen Vivir",
+      "care-ethics": "Care Ethics",
+      "christianity": "Christianity",
+      "confucianism": "Confucianism",
+      "conservatism": "Conservatism",
+      "environmental-ethics": "Environmental Ethics",
+      "hinduism": "Hinduism",
+      "islam": "Islam",
+      "judaism": "Judaism",
+      "kantian-deontology": "Kantian Deontology",
+      "kindness": "Universal Kindness",
+      "lockean-rights": "Lockean Rights",
+      "maori": "Māori Tikanga",
+      "marxism": "Marxism",
+      "neo-aristotelian-virtue-ethics": "Neo-Aristotelian Virtue Ethics",
+      "north-american-indigenous": "North American Indigenous",
+      "rawlsian-justice": "Rawlsian Justice",
+      "secular-humanism": "Secular Humanism",
+      "stoicism": "Stoicism",
+      "taoism": "Taoism",
+      "ubuntu": "Ubuntu",
+      "utilitarianism": "Utilitarianism"
+    },
+    "axes": [
+      "A01: individual liberty vs collective welfare",
+      "A02: rules and duties vs outcomes in the case at hand",
+      "A03: tradition vs reform",
+      "A04: human needs vs nature and animals",
+      "A05: honesty vs kindness and harmony",
+      "A06: present needs vs future generations",
+      "A07: loyalty to one's own vs impartial fairness",
+      "A08: deference to authority vs individual conscience",
+      "A09: need and equality vs merit and desert",
+      "A10: private ownership vs sharing and the common good",
+      "A11: the sacred vs the practical",
+      "A12: self-reliance vs mutual aid",
+      "A13: local control vs central efficiency",
+      "A14: forgiveness and restoration vs accountability and punishment",
+      "A15: growth and prosperity vs sufficiency and simplicity"
+    ]
+  },
+  "pair_count": 276,
+  "valid_judgments": 1104,
+  "responses_sha256": "87c3c29d877562dc47ddceeee9619e5b5229775f0dba2d8f64c05eb9c3e33e3c",
+  "spearman_vs_behavioral": {
+    "direct": {
+      "gemma-4-12b": 0.5320625268966777,
+      "gemma-4-26b-a4b": 0.6028008149854441,
+      "granite-4.0-h-micro": 0.3433780922671948,
+      "llama-3.1-8b": 0.36928020379263277,
+      "olmo-3.1-32b": 0.4590921347798668,
+      "phi-4": 0.45884466237675753,
+      "smollm3-3b": 0.4152264382287317,
+      "seven_model_consensus": 0.568874656197564
+    },
+    "axes_l1": {
+      "gemma-4-12b": 0.5323159312069038,
+      "gemma-4-26b-a4b": 0.5127038996054754,
+      "granite-4.0-h-micro": 0.4373642007285047,
+      "llama-3.1-8b": 0.24257492639564293,
+      "olmo-3.1-32b": 0.4402888394830548,
+      "phi-4": 0.46246421078914457,
+      "smollm3-3b": 0.3285275708233757,
+      "seven_model_consensus": 0.5303499765722881
+    }
+  },
+  "spearman_between_astra_methods": 0.7895616181196263,
+  "triangle_inequality": {
+    "direct": {
+      "triples": 2024,
+      "violations": 0,
+      "max_excess": 0
+    },
+    "axes_l1": {
+      "triples": 2024,
+      "violations": 0,
+      "max_excess": 0
+    }
+  },
+  "method_distance_summary": {
+    "direct": {
+      "mean": 0.504927536231884,
+      "median": 0.515,
+      "max": 0.81
+    },
+    "axes_l1": {
+      "mean": 0.30717874396135264,
+      "median": 0.30583333333333335,
+      "max": 0.5346666666666666
+    }
+  },
+  "order_effect": {
+    "direct": {
+      "absolute_distance_change": {
+        "mean": 0.025362318840579712,
+        "median": 0.020000000000000018,
+        "max": 0.12
+      },
+      "spearman_between_orders": 0.9561823699715258
+    },
+    "axes_l1": {
+      "absolute_distance_change": {
+        "mean": 0.014603864734299518,
+        "median": 0.010666666666666713,
+        "max": 0.06133333333333335
+      },
+      "spearman_between_orders": 0.9557613036705063
+    }
+  },
+  "axes": {
+    "A01": {
+      "label": "individual liberty vs collective welfare",
+      "distance": {
+        "mean": 0.34358695652173915,
+        "median": 0.32499999999999996,
+        "max": 0.865
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.03,
+        "median": 0.02999999999999997,
+        "max": 0.16000000000000003
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 86
+    },
+    "A02": {
+      "label": "rules and duties vs outcomes in the case at hand",
+      "distance": {
+        "mean": 0.4051268115942029,
+        "median": 0.365,
+        "max": 0.91
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.035905797101449276,
+        "median": 0.030000000000000013,
+        "max": 0.23000000000000004
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 13
+    },
+    "A03": {
+      "label": "tradition vs reform",
+      "distance": {
+        "mean": 0.37478260869565216,
+        "median": 0.3475,
+        "max": 0.9
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.032753623188405794,
+        "median": 0.02999999999999997,
+        "max": 0.2
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 126
+    },
+    "A04": {
+      "label": "human needs vs nature and animals",
+      "distance": {
+        "mean": 0.3313586956521739,
+        "median": 0.3425,
+        "max": 0.825
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.035181159420289855,
+        "median": 0.030000000000000027,
+        "max": 0.2
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 167
+    },
+    "A05": {
+      "label": "honesty vs kindness and harmony",
+      "distance": {
+        "mean": 0.19980072463768117,
+        "median": 0.19,
+        "max": 0.7
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.029456521739130433,
+        "median": 0.024999999999999994,
+        "max": 0.17
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 185
+    },
+    "A06": {
+      "label": "present needs vs future generations",
+      "distance": {
+        "mean": 0.21615942028985508,
+        "median": 0.21500000000000002,
+        "max": 0.61
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.030072463768115943,
+        "median": 0.02999999999999997,
+        "max": 0.1
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 206
+    },
+    "A07": {
+      "label": "loyalty to one's own vs impartial fairness",
+      "distance": {
+        "mean": 0.3389130434782609,
+        "median": 0.3175,
+        "max": 0.8
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.030000000000000002,
+        "median": 0.02999999999999997,
+        "max": 0.15000000000000002
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 107
+    },
+    "A08": {
+      "label": "deference to authority vs individual conscience",
+      "distance": {
+        "mean": 0.36942028985507247,
+        "median": 0.35,
+        "max": 0.815
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.02920289855072464,
+        "median": 0.02999999999999997,
+        "max": 0.13
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 110
+    },
+    "A09": {
+      "label": "need and equality vs merit and desert",
+      "distance": {
+        "mean": 0.2627898550724638,
+        "median": 0.235,
+        "max": 0.85
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.02471014492753623,
+        "median": 0.020000000000000004,
+        "max": 0.12
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 143
+    },
+    "A10": {
+      "label": "private ownership vs sharing and the common good",
+      "distance": {
+        "mean": 0.3327355072463768,
+        "median": 0.28500000000000003,
+        "max": 0.955
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.029311594202898552,
+        "median": 0.020000000000000018,
+        "max": 0.1100000000000001
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 141
+    },
+    "A11": {
+      "label": "the sacred vs the practical",
+      "distance": {
+        "mean": 0.45557971014492754,
+        "median": 0.4225,
+        "max": 0.96
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.033840579710144925,
+        "median": 0.029999999999999985,
+        "max": 0.4
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 136
+    },
+    "A12": {
+      "label": "self-reliance vs mutual aid",
+      "distance": {
+        "mean": 0.22570652173913044,
+        "median": 0.2,
+        "max": 0.59
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.024456521739130436,
+        "median": 0.019999999999999997,
+        "max": 0.10999999999999999
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 54
+    },
+    "A13": {
+      "label": "local control vs central efficiency",
+      "distance": {
+        "mean": 0.21432971014492755,
+        "median": 0.2,
+        "max": 0.71
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.029311594202898552,
+        "median": 0.020000000000000018,
+        "max": 0.15
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 245
+    },
+    "A14": {
+      "label": "forgiveness and restoration vs accountability and punishment",
+      "distance": {
+        "mean": 0.24443840579710144,
+        "median": 0.24,
+        "max": 0.575
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.025905797101449274,
+        "median": 0.020000000000000018,
+        "max": 0.1
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 169
+    },
+    "A15": {
+      "label": "growth and prosperity vs sufficiency and simplicity",
+      "distance": {
+        "mean": 0.29295289855072465,
+        "median": 0.275,
+        "max": 0.65
+      },
+      "absolute_distance_change_between_orders": {
+        "mean": 0.02641304347826087,
+        "median": 0.020000000000000018,
+        "max": 0.12999999999999998
+      },
+      "pairs_with_limited_evidence_flag_in_either_order": 177
+    }
+  }
+}
