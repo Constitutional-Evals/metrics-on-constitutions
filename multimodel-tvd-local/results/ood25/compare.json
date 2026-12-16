@@ -451,5 +451,34 @@
       "offset_removed_D_A_spearman": 0.8505672285247613
     }
   ],
-  "semantic": {}
+  "semantic": {
+    "smollm3-3b": {
+      "spearman_neg_similarity_vs_D_A": 0.19641122523455642,
+      "offset_removed": 0.7729606843791543
+    },
+    "granite-4.0-h-micro": {
+      "spearman_neg_similarity_vs_D_A": 0.5841333640709511,
+      "offset_removed": 0.7197808957729684
+    },
+    "llama-3.1-8b": {
+      "spearman_neg_similarity_vs_D_A": 0.17230581320703792,
+      "offset_removed": 0.3101035699753567
+    },
+    "gemma-4-12b": {
+      "spearman_neg_similarity_vs_D_A": 0.7197795623000591,
+      "offset_removed": 0.7453791307224864
+    },
+    "phi-4": {
+      "spearman_neg_similarity_vs_D_A": 0.6703134957463689,
+      "offset_removed": 0.7497733684497123
+    },
+    "gemma-4-26b-a4b": {
+      "spearman_neg_similarity_vs_D_A": 0.7199291335113893,
+      "offset_removed": 0.6603622319149778
+    },
+    "olmo-3.1-32b": {
+      "spearman_neg_similarity_vs_D_A": 0.650592764890226,
+      "offset_removed": 0.7031342644638106
+    }
+  }
 }

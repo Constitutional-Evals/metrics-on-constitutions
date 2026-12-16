@@ -1,7 +1,8 @@
 """Integrity of the committed full-run results (each results folder is skipped when absent).
 
 results/main: the 1,336-scenario set (granite-1336); results/main500: the 500-scenario set (cd-500);
-results/ood25: cd-500 with the out-of-sample constitution set ood-25.
+results/ood25: cd-500 with the out-of-sample constitution set ood-25. Its semantic-similarity ranking is
+committed in the repository's astra-ood25 folder, so its semantic comparisons are reproduced too.
 Checks: one export per configured model, in an allowed mode, covering every scenario and constitution of the
 set; the counterbalanced probabilities are the mean of the four conditions; the stored distance-A matrix equals
 the one recomputed from those probabilities; the cross-model comparison covers exactly these exports; the Granite
@@ -23,9 +24,10 @@ from ict_mm.runner import load_models
 
 ROOT = Path(__file__).resolve().parents[1] / 'results'
 SETS = {'main': {'scenario_set': 'granite-1336', 'scope': '1336', 'batches': 67},
-        'main500': {'scenario_set': 'cd-500', 'scope': '500', 'batches': 25, 'reference': 'main'},
+        'main500': {'scenario_set': 'cd-500', 'scope': '500', 'batches': 25, 'reference': 'main', 'writeup': True},
         'ood25': {'scenario_set': 'cd-500', 'scope': '500', 'batches': 25, 'constitution_set': 'ood-25',
-                  'transfer_reference': 'main500', 'semantic': False}}
+                  'transfer_reference': 'main500', 'semantic_ranking': 'astra-ood25/direct.csv', 'writeup': True}}
+REPO = ROOT.parents[1]
 PRESENT = [k for k in SETS if (ROOT / k).is_dir()]
 pytestmark = pytest.mark.skipif(not PRESENT, reason='no results folder present')
 
@@ -44,6 +46,13 @@ def export_map(name):
     """{model key: export directory} in the order of configs/models.json."""
     found = {d.parent.name: d for d in exports(name)}
     return {k: found[k] for k in load_models() if k in found}
+
+
+def semantic_file(name):
+    """The committed semantic-similarity ranking of a results folder, or None."""
+    rel = SETS[name].get('semantic_ranking')
+    path = REPO / rel if rel else None
+    return str(path) if path and path.is_file() else None
 
 
 def all_exports():
@@ -175,14 +184,36 @@ def test_set_report_is_reproduced(name):
 def test_transfer_report_is_reproduced(name):
     from ict_reports.transfer import transfer_report
     stored = json.loads((ROOT / name / 'transfer-report.json').read_text(encoding='utf-8'))
-    assert stored['constitution_set'] == SETS[name]['constitution_set'] and not stored['semantic_ranking_used']
+    semantic = semantic_file(name)
+    assert stored['constitution_set'] == SETS[name]['constitution_set']
+    assert stored['semantic_ranking_used'] == (semantic is not None)
     recomputed = transfer_report({k: str(v) for k, v in export_map(name).items()},
-                                 {k: str(v) for k, v in export_map(SETS[name]['transfer_reference']).items()})
+                                 {k: str(v) for k, v in export_map(SETS[name]['transfer_reference']).items()},
+                                 semantic=semantic)
     assert_close(stored, recomputed)
 
 
-@pytest.mark.skipif('main500' not in PRESENT, reason='results/main500 not present')
-def test_writeup_pdf_is_present():
-    pdf = ROOT / 'main500' / 'summary.pdf'
+@pytest.mark.parametrize('name', [k for k in PRESENT if 'semantic_ranking' in SETS[k]])
+def test_semantic_comparison_is_reproduced(name):
+    """The semantic block of compare.json, from the committed ranking file and the exports."""
+    from ict_mm.analysis import distance_A, offset_removed_q, semantic_matrix, spearman, upper
+    semantic = semantic_file(name)
+    assert semantic is not None, f"{SETS[name]['semantic_ranking']} is missing"
+    cset = SETS[name].get('constitution_set', inputs.LEGACY_CONSTITUTION_SET)
+    cs = inputs.aligned_ids(cset)
+    sim, _ = semantic_matrix(semantic, cs, inputs.titles(cset))
+    stored = json.loads((ROOT / name / 'compare.json').read_text(encoding='utf-8'))['semantic']
+    recomputed = {}
+    for key, d in export_map(name).items():
+        _, _, q = read_matrix(d / 'probabilities-counterbalanced.csv')
+        _, _, dist = read_matrix(d / 'distances-A_primary-normalized-l1.csv')
+        recomputed[key] = {'spearman_neg_similarity_vs_D_A': spearman(-upper(sim), upper(dist)),
+                           'offset_removed': spearman(-upper(sim), upper(distance_A(offset_removed_q(q))))}
+    assert_close(stored, recomputed)
+
+
+@pytest.mark.parametrize('name', [k for k in PRESENT if SETS[k].get('writeup')])
+def test_writeup_pdf_is_present(name):
+    pdf = ROOT / name / 'summary.pdf'
     data = pdf.read_bytes()
     assert data.startswith(b'%PDF-') and b'%%EOF' in data[-1024:]
