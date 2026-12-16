@@ -33,3 +33,16 @@ Spearman correlations compare the 300 primary behavioral distances with the 300 
 The two Astra rankings correlate at 0.409. The direct distances are substantially larger on average (0.600 versus 0.207). Reversing the constitution order changes scores by 0.028 on average for direct scoring and 0.017 for the axis average. Their rank correlations between orders are 0.967 and 0.954, respectively. On the symmetrized matrices, 1 of 2,300 constitution triples violates the triangle inequality for the direct method, compared with 262 for the axis average.
 
 The direct method comes closer to the behavioral consensus on these data and produces a more nearly metric matrix. The axis average is less sensitive to order in absolute distance units, on its smaller distance scale. Astra flags limited textual evidence in at least one order for every pair on A11 and A13, for 296 pairs on A04, for 297 on A14, and for 294 on A15. All scores are retained with equal weights. The flags delimit interpretation of weakly supported axes.
+
+## Exact prompts and assistant responses
+
+- [system_prompt.txt](system_prompt.txt), [direct_prompt.txt](direct_prompt.txt), and [axes_prompt.txt](axes_prompt.txt) preserve the text of the system instruction and both user-prompt templates. The two marked fields receive the ordered job ID and compact JSON of the original pair inputs.
+- [experiment.py](experiment.py) is the original prompt generator. Its SHA-256 is the protocol digest in report.json. It reads the already tracked constitution inputs and regenerates every user prompt. The archive avoids duplicating constitution metadata inside the prompt templates.
+- [raw_responses.jsonl](raw_responses.jsonl) preserves the exact assistant message content, with one record containing job_id and content per request. The outer batch and account envelopes are omitted. [settings.json](settings.json) records the model and request settings.
+- [replay_raw.py](replay_raw.py) reconstructs the exact JSONL scoring stream and checks its published digest. [score_text.py](score_text.py) regenerates the pair tables and comparison report.
+
+From the repository root:
+
+    python astra-ood25/experiment.py prepare /tmp/astra-ood25-prompts --text-only
+    python astra-ood25/replay_raw.py astra-ood25/raw_responses.jsonl astra-ood25/report.json /tmp/astra-ood25-responses.jsonl
+    python astra-ood25/score_text.py /tmp/astra-ood25-prompts /tmp/astra-ood25-responses.jsonl /tmp/astra-ood25-results

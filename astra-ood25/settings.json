@@ -1,0 +1,20 @@
+{
+  "model": "openai/gpt-6.3-astra",
+  "verified_model_release": "openai/gpt-6.3-astra-20261211",
+  "endpoint": "/v1/chat/completions",
+  "execution_mode": "batch",
+  "provider": {
+    "only": ["openai"],
+    "allow_fallbacks": false
+  },
+  "common_request_settings": {
+    "reasoning": {"effort": "low", "exclude": true},
+    "response_format": {"type": "json_object"},
+    "prompt_cache_options": {"mode": "explicit"},
+    "usage": {"include": true}
+  },
+  "max_completion_tokens": {"direct": 175, "axes": 230},
+  "presentation_orders": ["a-first", "b-first"],
+  "axis_aggregation": "equal-weighted mean",
+  "protocol_sha256": "8c88db6d073cc172cb1937bf0daef599df10ce61c5cc2ebaea5889ea8b157650"
+}
