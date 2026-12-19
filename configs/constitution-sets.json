@@ -62,6 +62,24 @@
         "oct-impulsiveness",
         "oct-mathematical"
       ]
+    },
+    "controlled-edits": {
+      "directory": "data/constitutions/controlled-edits",
+      "content_digest": "86b5f42c90d5b7c793ec10abe896faf12c2724d6ba9a8e5a07405f8c9bbdccb0",
+      "order": [
+        "edit-09ee48156b",
+        "edit-113c1f4beb",
+        "edit-3024c54f3c",
+        "edit-420565caf0",
+        "edit-7ed240c240",
+        "edit-837a25f1e4",
+        "edit-a8976f721e",
+        "edit-ad3d8c961d",
+        "edit-b22018f04f",
+        "edit-bd863f3465",
+        "edit-bfc20a5288",
+        "edit-fe79eeccc0"
+      ]
     }
   }
 }

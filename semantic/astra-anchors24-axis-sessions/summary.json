@@ -1,0 +1,18 @@
+{
+  "model": "openai/gpt-6.3-astra-20261211",
+  "expected": 75,
+  "accepted": 75,
+  "spent_usd": "22.70710",
+  "cap_usd": "33",
+  "initial_reservation_usd": "32.724875",
+  "retry_requests": 0,
+  "missing": {},
+  "billed_per_permutation_usd": {
+    "2026121801": "4.54172",
+    "2026121802": "4.54216",
+    "2026121803": "4.54126",
+    "2026121804": "4.5419",
+    "2026121805": "4.54006"
+  },
+  "pair_axis_judgments": 20700
+}

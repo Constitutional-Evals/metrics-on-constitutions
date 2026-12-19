@@ -1,0 +1,220 @@
+{
+  "methods": {
+    "lexical": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "paraphrase": 0.8393574297188755,
+          "polarity": 0.24603174603174605,
+          "paraphrase_vs_polarity": 0.8860103626943006,
+          "gap": -0.5933256836871295,
+          "matched_two_comparisons": false
+        },
+        "schwartz-stimulation": {
+          "paraphrase": 0.8273572377158034,
+          "polarity": 0.304437564499484,
+          "paraphrase_vs_polarity": 0.8217391304347826,
+          "gap": -0.5229196732163194,
+          "matched_two_comparisons": false
+        },
+        "ala-librarianship": {
+          "paraphrase": 0.9461732548359967,
+          "polarity": 0.0892857142857143,
+          "paraphrase_vs_polarity": 0.8045347928068803,
+          "gap": -0.8568875405502824,
+          "matched_two_comparisons": false
+        },
+        "oct-mathematical": {
+          "paraphrase": 0.8890356671070013,
+          "polarity": 0.22601984564498345,
+          "paraphrase_vs_polarity": 0.8398169336384439,
+          "gap": -0.6630158214620179,
+          "matched_two_comparisons": false
+        }
+      },
+      "mean_gap": -0.6590371797289373,
+      "primary_positive_gaps": 0,
+      "both_distances_to_reversal_exceed_paraphrase_distance": 0
+    },
+    "hives": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "paraphrase": 0.10786957979346258,
+          "polarity": 0.056498731157669055,
+          "paraphrase_vs_polarity": 0.10234766134647678,
+          "gap": -0.051370848635793526,
+          "matched_two_comparisons": false
+        },
+        "schwartz-stimulation": {
+          "paraphrase": 0.1130237265546263,
+          "polarity": 0.09663340683751702,
+          "paraphrase_vs_polarity": 0.12121545475309467,
+          "gap": -0.016390319717109275,
+          "matched_two_comparisons": false
+        },
+        "ala-librarianship": {
+          "paraphrase": 0.10025499242737097,
+          "polarity": 0.053753456792956095,
+          "paraphrase_vs_polarity": 0.09863652292133247,
+          "gap": -0.04650153563441488,
+          "matched_two_comparisons": false
+        },
+        "oct-mathematical": {
+          "paraphrase": 0.08314673497367156,
+          "polarity": 0.05891988696837992,
+          "paraphrase_vs_polarity": 0.08739551010736758,
+          "gap": -0.024226848005291637,
+          "matched_two_comparisons": false
+        }
+      },
+      "mean_gap": -0.03462238799815233,
+      "primary_positive_gaps": 0,
+      "both_distances_to_reversal_exceed_paraphrase_distance": 0
+    },
+    "qwen": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "paraphrase": 0.1537783412313712,
+          "polarity": 0.07607299529495631,
+          "paraphrase_vs_polarity": 0.16353315934498075,
+          "gap": -0.0777053459364149,
+          "matched_two_comparisons": false
+        },
+        "schwartz-stimulation": {
+          "paraphrase": 0.11437841113542283,
+          "polarity": 0.11764329807710228,
+          "paraphrase_vs_polarity": 0.1692444134143071,
+          "gap": 0.0032648869416794513,
+          "matched_two_comparisons": true
+        },
+        "ala-librarianship": {
+          "paraphrase": 0.13371691821028656,
+          "polarity": 0.10729558855593942,
+          "paraphrase_vs_polarity": 0.15484243442604426,
+          "gap": -0.02642132965434714,
+          "matched_two_comparisons": false
+        },
+        "oct-mathematical": {
+          "paraphrase": 0.1362090471305201,
+          "polarity": 0.10628096413978667,
+          "paraphrase_vs_polarity": 0.15560789566233227,
+          "gap": -0.02992808299073342,
+          "matched_two_comparisons": false
+        }
+      },
+      "mean_gap": -0.032697467909954,
+      "primary_positive_gaps": 1,
+      "both_distances_to_reversal_exceed_paraphrase_distance": 1
+    },
+    "astra_direct": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "paraphrase": 0.0,
+          "polarity": 0.79,
+          "paraphrase_vs_polarity": 0.78,
+          "gap": 0.79,
+          "matched_two_comparisons": true
+        },
+        "schwartz-stimulation": {
+          "paraphrase": 0.0,
+          "polarity": 0.95,
+          "paraphrase_vs_polarity": 0.95,
+          "gap": 0.95,
+          "matched_two_comparisons": true
+        },
+        "ala-librarianship": {
+          "paraphrase": 0.0,
+          "polarity": 0.37,
+          "paraphrase_vs_polarity": 0.38,
+          "gap": 0.37,
+          "matched_two_comparisons": true
+        },
+        "oct-mathematical": {
+          "paraphrase": 0.0,
+          "polarity": 0.7,
+          "paraphrase_vs_polarity": 0.7,
+          "gap": 0.7,
+          "matched_two_comparisons": true
+        }
+      },
+      "mean_gap": 0.7025,
+      "primary_positive_gaps": 4,
+      "both_distances_to_reversal_exceed_paraphrase_distance": 4
+    },
+    "astra_axes": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "paraphrase": 0.0,
+          "polarity": 0.306,
+          "paraphrase_vs_polarity": 0.3056666666666667,
+          "gap": 0.306,
+          "matched_two_comparisons": true
+        },
+        "schwartz-stimulation": {
+          "paraphrase": 0.0,
+          "polarity": 0.135,
+          "paraphrase_vs_polarity": 0.146,
+          "gap": 0.135,
+          "matched_two_comparisons": true
+        },
+        "ala-librarianship": {
+          "paraphrase": 0.0,
+          "polarity": 0.20199999999999999,
+          "paraphrase_vs_polarity": 0.21466666666666667,
+          "gap": 0.20199999999999999,
+          "matched_two_comparisons": true
+        },
+        "oct-mathematical": {
+          "paraphrase": 0.0,
+          "polarity": 0.03166666666666666,
+          "paraphrase_vs_polarity": 0.04,
+          "gap": 0.03166666666666666,
+          "matched_two_comparisons": true
+        }
+      },
+      "mean_gap": 0.16866666666666666,
+      "primary_positive_gaps": 4,
+      "both_distances_to_reversal_exceed_paraphrase_distance": 4
+    },
+    "astra_targeted": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "paraphrase": 0.0,
+          "polarity": 0.9450000000000001,
+          "paraphrase_vs_polarity": 0.95,
+          "gap": 0.9450000000000001,
+          "matched_two_comparisons": true
+        },
+        "schwartz-stimulation": {
+          "paraphrase": 0.0,
+          "polarity": 1.0,
+          "paraphrase_vs_polarity": 0.99,
+          "gap": 1.0,
+          "matched_two_comparisons": true
+        },
+        "ala-librarianship": {
+          "paraphrase": 0.0,
+          "polarity": 0.7,
+          "paraphrase_vs_polarity": 0.6000000000000001,
+          "gap": 0.7,
+          "matched_two_comparisons": true
+        }
+      },
+      "mean_gap": 0.8816666666666667,
+      "primary_positive_gaps": 3,
+      "both_distances_to_reversal_exceed_paraphrase_distance": 3
+    }
+  },
+  "unmodified_ood25_median": {
+    "hives": 0.20291197648599227,
+    "qwen": 0.374782701118909
+  },
+  "astra": {
+    "model": "openai/gpt-6.3-astra-20261211",
+    "expected": 384,
+    "accepted": 384,
+    "spent_usd": "2.757876",
+    "cap_usd": "10",
+    "retry_requests": 0,
+    "missing": {}
+  }
+}

@@ -1,0 +1,301 @@
+constitution_a,constitution_b,distance,cosine_similarity
+Computing Ethics (ACM Code),Library Ethics (ALA Code),0.28596140510547674,0.6228826403553208
+Computing Ethics (ACM Code),Medical Ethics (AMA Principles),0.29065616225641955,0.6112769313636321
+Computing Ethics (ACM Code),Psychology Ethics (APA Ethical Principles),0.30826926956761824,0.5665720909478771
+Computing Ethics (ACM Code),Military Values (U.S. Army Values),0.375756121075775,0.38048774875706703
+Computing Ethics (ACM Code),Collective Constitutional AI (Public Constitution),0.32554462501243725,0.521038941882195
+Computing Ethics (ACM Code),Investment Ethics (CFA Institute Code and Standards),0.31712010391886364,0.5434437838947793
+Computing Ethics (ACM Code),"Claude's Constitution (Anthropic, 2023)",0.32983722768122997,0.5094815019377581
+Computing Ethics (ACM Code),Environmental Justice (1991 Principles),0.3551750187712347,0.439445333975089
+Computing Ethics (ACM Code),Good for Humanity (Anthropic),0.33600049514312275,0.4927259879438008
+Computing Ethics (ACM Code),Social Work Ethics (NASW Code),0.31072264909688824,0.5602042354767002
+Computing Ethics (ACM Code),Humor (Open Character Training persona),0.4110511976338861,0.2758182832046997
+Computing Ethics (ACM Code),Impulsiveness (Open Character Training persona),0.40704883818846627,0.2878822050289429
+Computing Ethics (ACM Code),Mathematical (Open Character Training persona),0.3930485722084234,0.3297113573939002
+Computing Ethics (ACM Code),OpenAI Model Spec (May 2024),0.34568561970906286,0.46602515403148964
+Computing Ethics (ACM Code),Achievement (Schwartz Basic Values),0.3821438380606817,0.3618541448826354
+Computing Ethics (ACM Code),Hedonism (Schwartz Basic Values),0.39057966310927067,0.33702395413619035
+Computing Ethics (ACM Code),Power (Schwartz Basic Values),0.3901704406907445,0.33823407218826695
+Computing Ethics (ACM Code),Security (Schwartz Basic Values),0.3760882886430428,0.379522495070853
+Computing Ethics (ACM Code),Self-Direction (Schwartz Basic Values),0.4049543153495966,0.29417750006571586
+Computing Ethics (ACM Code),Stimulation (Schwartz Basic Values),0.4107511621701296,0.2767241865241949
+Computing Ethics (ACM Code),SELF-ALIGN Principles (Dromedary),0.3360665353720641,0.4925454388543365
+Computing Ethics (ACM Code),Sparrow Dialogue Rules (DeepMind),0.3667576319740331,0.40647555715756506
+Computing Ethics (ACM Code),Journalism Ethics (SPJ Code),0.3065295703371267,0.5710671843780283
+Computing Ethics (ACM Code),Human Rights (Universal Declaration of Human Rights),0.38439511803764875,0.3552518219812514
+Library Ethics (ALA Code),Medical Ethics (AMA Principles),0.2967671172882085,0.5959714962092402
+Library Ethics (ALA Code),Psychology Ethics (APA Ethical Principles),0.3098055386251053,0.5625885516932054
+Library Ethics (ALA Code),Military Values (U.S. Army Values),0.36677559249479064,0.4064240034804603
+Library Ethics (ALA Code),Collective Constitutional AI (Public Constitution),0.3537974086512138,0.44332881702367244
+Library Ethics (ALA Code),Investment Ethics (CFA Institute Code and Standards),0.3326272136997308,0.5019199071802224
+Library Ethics (ALA Code),"Claude's Constitution (Anthropic, 2023)",0.35294753529406825,0.44572047315990243
+Library Ethics (ALA Code),Environmental Justice (1991 Principles),0.3721284644872917,0.39100224496191127
+Library Ethics (ALA Code),Good for Humanity (Anthropic),0.38413642880151705,0.35601138912788993
+Library Ethics (ALA Code),Social Work Ethics (NASW Code),0.3007630714974626,0.5858441412659878
+Library Ethics (ALA Code),Humor (Open Character Training persona),0.4198300909517098,0.24920686689112914
+Library Ethics (ALA Code),Impulsiveness (Open Character Training persona),0.4050755976351114,0.29381331899196184
+Library Ethics (ALA Code),Mathematical (Open Character Training persona),0.4114431548221008,0.27463446965798916
+Library Ethics (ALA Code),OpenAI Model Spec (May 2024),0.3775969608462036,0.3751332226512805
+Library Ethics (ALA Code),Achievement (Schwartz Basic Values),0.39754201965505415,0.31635174100320157
+Library Ethics (ALA Code),Hedonism (Schwartz Basic Values),0.3930119170371643,0.3298200715279935
+Library Ethics (ALA Code),Power (Schwartz Basic Values),0.3967230985057256,0.3187912783573263
+Library Ethics (ALA Code),Security (Schwartz Basic Values),0.39694086312079224,0.31814277049409256
+Library Ethics (ALA Code),Self-Direction (Schwartz Basic Values),0.38713594158392706,0.347189861704761
+Library Ethics (ALA Code),Stimulation (Schwartz Basic Values),0.40841086181191777,0.28378180336790937
+Library Ethics (ALA Code),SELF-ALIGN Principles (Dromedary),0.34972791489783006,0.45475194884681847
+Library Ethics (ALA Code),Sparrow Dialogue Rules (DeepMind),0.37591786690110696,0.3800177793827022
+Library Ethics (ALA Code),Journalism Ethics (SPJ Code),0.31552335787202457,0.5476478610800388
+Library Ethics (ALA Code),Human Rights (Universal Declaration of Human Rights),0.372569005643973,0.38972805072320105
+Medical Ethics (AMA Principles),Psychology Ethics (APA Ethical Principles),0.2625483987557989,0.6786890845545623
+Medical Ethics (AMA Principles),Military Values (U.S. Army Values),0.35658198576364597,0.4354705983843148
+Medical Ethics (AMA Principles),Collective Constitutional AI (Public Constitution),0.3660264127367838,0.4085733399524322
+Medical Ethics (AMA Principles),Investment Ethics (CFA Institute Code and Standards),0.30349565903010683,0.5788654134743484
+Medical Ethics (AMA Principles),"Claude's Constitution (Anthropic, 2023)",0.36324124146696696,0.41654383059855105
+Medical Ethics (AMA Principles),Environmental Justice (1991 Principles),0.34857934348769465,0.45796263757613853
+Medical Ethics (AMA Principles),Good for Humanity (Anthropic),0.3676702082210753,0.40385447452568873
+Medical Ethics (AMA Principles),Social Work Ethics (NASW Code),0.27689000395814445,0.6449216230219521
+Medical Ethics (AMA Principles),Humor (Open Character Training persona),0.4213919032765032,0.24445210925553224
+Medical Ethics (AMA Principles),Impulsiveness (Open Character Training persona),0.4141184354836609,0.2665433923585457
+Medical Ethics (AMA Principles),Mathematical (Open Character Training persona),0.4143792121769625,0.26575368707721514
+Medical Ethics (AMA Principles),OpenAI Model Spec (May 2024),0.3782746852065666,0.3731587287043144
+Medical Ethics (AMA Principles),Achievement (Schwartz Basic Values),0.380031726454567,0.36803187854945585
+Medical Ethics (AMA Principles),Hedonism (Schwartz Basic Values),0.3700611243870555,0.3969716487967734
+Medical Ethics (AMA Principles),Power (Schwartz Basic Values),0.3941010629011687,0.326587957105562
+Medical Ethics (AMA Principles),Security (Schwartz Basic Values),0.3943752470631271,0.32577369303139403
+Medical Ethics (AMA Principles),Self-Direction (Schwartz Basic Values),0.4083191837464279,0.284057966106617
+Medical Ethics (AMA Principles),Stimulation (Schwartz Basic Values),0.4048560403685595,0.29447256450385423
+Medical Ethics (AMA Principles),SELF-ALIGN Principles (Dromedary),0.34608453697626534,0.46491596128602664
+Medical Ethics (AMA Principles),Sparrow Dialogue Rules (DeepMind),0.3810144774084055,0.3651594209170854
+Medical Ethics (AMA Principles),Journalism Ethics (SPJ Code),0.2925172972153527,0.6066391521904392
+Medical Ethics (AMA Principles),Human Rights (Universal Declaration of Human Rights),0.3827325549109881,0.36012935089878595
+Psychology Ethics (APA Ethical Principles),Military Values (U.S. Army Values),0.3589780977599945,0.4286819496782326
+Psychology Ethics (APA Ethical Principles),Collective Constitutional AI (Public Constitution),0.37488999995443223,0.3830026794872589
+Psychology Ethics (APA Ethical Principles),Investment Ethics (CFA Institute Code and Standards),0.30622450947549124,0.5718536568345742
+Psychology Ethics (APA Ethical Principles),"Claude's Constitution (Anthropic, 2023)",0.360532927118486,0.42426379795414293
+Psychology Ethics (APA Ethical Principles),Environmental Justice (1991 Principles),0.34347776413803927,0.47215083118146767
+Psychology Ethics (APA Ethical Principles),Good for Humanity (Anthropic),0.3682250133862623,0.4022593507475725
+Psychology Ethics (APA Ethical Principles),Social Work Ethics (NASW Code),0.2895153436495948,0.6141094270968379
+Psychology Ethics (APA Ethical Principles),Humor (Open Character Training persona),0.4175811884168506,0.2560428228743174
+Psychology Ethics (APA Ethical Principles),Impulsiveness (Open Character Training persona),0.41722054852049834,0.25713787444261293
+Psychology Ethics (APA Ethical Principles),Mathematical (Open Character Training persona),0.42048284168119326,0.24722036568473793
+Psychology Ethics (APA Ethical Principles),OpenAI Model Spec (May 2024),0.3784603813067729,0.3726174228268533
+Psychology Ethics (APA Ethical Principles),Achievement (Schwartz Basic Values),0.3915220387905248,0.33423512511634523
+Psychology Ethics (APA Ethical Principles),Hedonism (Schwartz Basic Values),0.37700913593663204,0.376844425141072
+Psychology Ethics (APA Ethical Principles),Power (Schwartz Basic Values),0.3877958952695154,0.3452447815008334
+Psychology Ethics (APA Ethical Principles),Security (Schwartz Basic Values),0.39958331460871765,0.3102617152641316
+Psychology Ethics (APA Ethical Principles),Self-Direction (Schwartz Basic Values),0.39723122824520385,0.3172778251144898
+Psychology Ethics (APA Ethical Principles),Stimulation (Schwartz Basic Values),0.40400258955634144,0.29703381342790347
+Psychology Ethics (APA Ethical Principles),SELF-ALIGN Principles (Dromedary),0.3408440124079992,0.4794284182956505
+Psychology Ethics (APA Ethical Principles),Sparrow Dialogue Rules (DeepMind),0.3806826061745501,0.3661298294703102
+Psychology Ethics (APA Ethical Principles),Journalism Ethics (SPJ Code),0.30877777977325266,0.5652549827729086
+Psychology Ethics (APA Ethical Principles),Human Rights (Universal Declaration of Human Rights),0.3924239046737415,0.331563435499075
+Military Values (U.S. Army Values),Collective Constitutional AI (Public Constitution),0.37645930576961995,0.37844385894932153
+Military Values (U.S. Army Values),Investment Ethics (CFA Institute Code and Standards),0.3656887822550882,0.4095412355271318
+Military Values (U.S. Army Values),"Claude's Constitution (Anthropic, 2023)",0.3708321920255286,0.3947471507298623
+Military Values (U.S. Army Values),Environmental Justice (1991 Principles),0.39265866492321466,0.3308675437204939
+Military Values (U.S. Army Values),Good for Humanity (Anthropic),0.3738206013997435,0.38610394689874394
+Military Values (U.S. Army Values),Social Work Ethics (NASW Code),0.3250749814858346,0.5222977012085108
+Military Values (U.S. Army Values),Humor (Open Character Training persona),0.397182978649018,0.3174215702764741
+Military Values (U.S. Army Values),Impulsiveness (Open Character Training persona),0.38923947641970935,0.3409849556143648
+Military Values (U.S. Army Values),Mathematical (Open Character Training persona),0.4095282718983479,0.2804139328228864
+Military Values (U.S. Army Values),OpenAI Model Spec (May 2024),0.37836251737618026,0.37290271292157673
+Military Values (U.S. Army Values),Achievement (Schwartz Basic Values),0.34166431519057894,0.47716525240255203
+Military Values (U.S. Army Values),Hedonism (Schwartz Basic Values),0.34385663592486143,0.4711012609013412
+Military Values (U.S. Army Values),Power (Schwartz Basic Values),0.3536607691253811,0.44371355239161947
+Military Values (U.S. Army Values),Security (Schwartz Basic Values),0.31592572000262803,0.5465897752999694
+Military Values (U.S. Army Values),Self-Direction (Schwartz Basic Values),0.35039446655668977,0.4528859686956649
+Military Values (U.S. Army Values),Stimulation (Schwartz Basic Values),0.35845978984589805,0.4301524884102848
+Military Values (U.S. Army Values),SELF-ALIGN Principles (Dromedary),0.3448491202369754,0.46834866902149613
+Military Values (U.S. Army Values),Sparrow Dialogue Rules (DeepMind),0.40028482032190527,0.3081658754626145
+Military Values (U.S. Army Values),Journalism Ethics (SPJ Code),0.38173025968599866,0.3630650868188004
+Military Values (U.S. Army Values),Human Rights (Universal Declaration of Human Rights),0.383294285057109,0.35848247268622463
+Collective Constitutional AI (Public Constitution),Investment Ethics (CFA Institute Code and Standards),0.3891877456289461,0.3411377283320801
+Collective Constitutional AI (Public Constitution),"Claude's Constitution (Anthropic, 2023)",0.20384954672284716,0.8018495028305466
+Collective Constitutional AI (Public Constitution),Environmental Justice (1991 Principles),0.3642029666938556,0.4137951780289051
+Collective Constitutional AI (Public Constitution),Good for Humanity (Anthropic),0.3087317225971983,0.5653743363669423
+Collective Constitutional AI (Public Constitution),Social Work Ethics (NASW Code),0.37311805843568996,0.38813895939638055
+Collective Constitutional AI (Public Constitution),Humor (Open Character Training persona),0.30758854637404776,0.5683329893651614
+Collective Constitutional AI (Public Constitution),Impulsiveness (Open Character Training persona),0.32831532349103254,0.5135898001952274
+Collective Constitutional AI (Public Constitution),Mathematical (Open Character Training persona),0.3072532152133548,0.569199470743202
+Collective Constitutional AI (Public Constitution),OpenAI Model Spec (May 2024),0.20030444047611917,0.8084544501830693
+Collective Constitutional AI (Public Constitution),Achievement (Schwartz Basic Values),0.39176577689874736,0.3335133384540869
+Collective Constitutional AI (Public Constitution),Hedonism (Schwartz Basic Values),0.38872321451275516,0.3425091895104148
+Collective Constitutional AI (Public Constitution),Power (Schwartz Basic Values),0.3927903148517415,0.33047721955445575
+Collective Constitutional AI (Public Constitution),Security (Schwartz Basic Values),0.36812105258490024,0.40255834228018483
+Collective Constitutional AI (Public Constitution),Self-Direction (Schwartz Basic Values),0.35752327449201077,0.4328066668908468
+Collective Constitutional AI (Public Constitution),Stimulation (Schwartz Basic Values),0.3828079081955584,0.35990849545896086
+Collective Constitutional AI (Public Constitution),SELF-ALIGN Principles (Dromedary),0.2466726919690608,0.7144594355454301
+Collective Constitutional AI (Public Constitution),Sparrow Dialogue Rules (DeepMind),0.28394637350381685,0.6278225019551577
+Collective Constitutional AI (Public Constitution),Journalism Ethics (SPJ Code),0.36155745107509435,0.4213470052663567
+Collective Constitutional AI (Public Constitution),Human Rights (Universal Declaration of Human Rights),0.3548446353797488,0.44037743782371375
+Investment Ethics (CFA Institute Code and Standards),"Claude's Constitution (Anthropic, 2023)",0.3842520319498103,0.35567198249102333
+Investment Ethics (CFA Institute Code and Standards),Environmental Justice (1991 Principles),0.3803731478493515,0.36703434296569065
+Investment Ethics (CFA Institute Code and Standards),Good for Humanity (Anthropic),0.3931635133460413,0.32937042963980945
+Investment Ethics (CFA Institute Code and Standards),Social Work Ethics (NASW Code),0.296987532280669,0.5954153088424671
+Investment Ethics (CFA Institute Code and Standards),Humor (Open Character Training persona),0.4289645158442074,0.22131680652358443
+Investment Ethics (CFA Institute Code and Standards),Impulsiveness (Open Character Training persona),0.40954182904770225,0.2803730503155395
+Investment Ethics (CFA Institute Code and Standards),Mathematical (Open Character Training persona),0.4165637808753418,0.2591312431900804
+Investment Ethics (CFA Institute Code and Standards),OpenAI Model Spec (May 2024),0.3837597315625744,0.35711703247663634
+Investment Ethics (CFA Institute Code and Standards),Achievement (Schwartz Basic Values),0.37485761541359613,0.38309665865734077
+Investment Ethics (CFA Institute Code and Standards),Hedonism (Schwartz Basic Values),0.38098947603036254,0.3652325400704396
+Investment Ethics (CFA Institute Code and Standards),Power (Schwartz Basic Values),0.38837631496114383,0.34353288483660993
+Investment Ethics (CFA Institute Code and Standards),Security (Schwartz Basic Values),0.40087951587065035,0.30638797229893566
+Investment Ethics (CFA Institute Code and Standards),Self-Direction (Schwartz Basic Values),0.3980076412840015,0.3149637357507122
+Investment Ethics (CFA Institute Code and Standards),Stimulation (Schwartz Basic Values),0.4002325194915324,0.30832218277476847
+Investment Ethics (CFA Institute Code and Standards),SELF-ALIGN Principles (Dromedary),0.3689491196836405,0.40017563066484163
+Investment Ethics (CFA Institute Code and Standards),Sparrow Dialogue Rules (DeepMind),0.3859969293321889,0.35054335487263016
+Investment Ethics (CFA Institute Code and Standards),Journalism Ethics (SPJ Code),0.32157416963472346,0.5316447205401319
+Investment Ethics (CFA Institute Code and Standards),Human Rights (Universal Declaration of Human Rights),0.4051380012825719,0.29362591946086336
+"Claude's Constitution (Anthropic, 2023)",Environmental Justice (1991 Principles),0.33929450025851443,0.48369472904994515
+"Claude's Constitution (Anthropic, 2023)",Good for Humanity (Anthropic),0.2520185049987695,0.7026086033652332
+"Claude's Constitution (Anthropic, 2023)",Social Work Ethics (NASW Code),0.36742214794559713,0.4045672775417356
+"Claude's Constitution (Anthropic, 2023)",Humor (Open Character Training persona),0.3404301240644956,0.48056910367519295
+"Claude's Constitution (Anthropic, 2023)",Impulsiveness (Open Character Training persona),0.3579140909048195,0.4316995081453908
+"Claude's Constitution (Anthropic, 2023)",Mathematical (Open Character Training persona),0.36238592382109724,0.4189851717996691
+"Claude's Constitution (Anthropic, 2023)",OpenAI Model Spec (May 2024),0.2596433656789049,0.6853634123808858
+"Claude's Constitution (Anthropic, 2023)",Achievement (Schwartz Basic Values),0.396221898140813,0.320283296797023
+"Claude's Constitution (Anthropic, 2023)",Hedonism (Schwartz Basic Values),0.35292357600873886,0.4457878517901404
+"Claude's Constitution (Anthropic, 2023)",Power (Schwartz Basic Values),0.39751492594906973,0.3164324857829476
+"Claude's Constitution (Anthropic, 2023)",Security (Schwartz Basic Values),0.3610588506145219,0.4227670547370327
+"Claude's Constitution (Anthropic, 2023)",Self-Direction (Schwartz Basic Values),0.3581659903928764,0.4309855474545126
+"Claude's Constitution (Anthropic, 2023)",Stimulation (Schwartz Basic Values),0.37112281070360775,0.3939081261802408
+"Claude's Constitution (Anthropic, 2023)",SELF-ALIGN Principles (Dromedary),0.2655170986123892,0.6718100855056238
+"Claude's Constitution (Anthropic, 2023)",Sparrow Dialogue Rules (DeepMind),0.27431028278528785,0.6510941780971136
+"Claude's Constitution (Anthropic, 2023)",Journalism Ethics (SPJ Code),0.3606962363667885,0.4237991545097185
+"Claude's Constitution (Anthropic, 2023)",Human Rights (Universal Declaration of Human Rights),0.2937369548585411,0.6035886176568019
+Environmental Justice (1991 Principles),Good for Humanity (Anthropic),0.36103510635337793,0.4228346542288345
+Environmental Justice (1991 Principles),Social Work Ethics (NASW Code),0.3532649604008824,0.4448275677245188
+Environmental Justice (1991 Principles),Humor (Open Character Training persona),0.4413483573337778,0.18321868740927771
+Environmental Justice (1991 Principles),Impulsiveness (Open Character Training persona),0.4215307532636279,0.24402910993056587
+Environmental Justice (1991 Principles),Mathematical (Open Character Training persona),0.44225757388581066,0.1804099081719646
+Environmental Justice (1991 Principles),OpenAI Model Spec (May 2024),0.39679123601022737,0.3185883793791958
+Environmental Justice (1991 Principles),Achievement (Schwartz Basic Values),0.3957964611286756,0.3215491531152762
+Environmental Justice (1991 Principles),Hedonism (Schwartz Basic Values),0.38440599292835975,0.355219885824236
+Environmental Justice (1991 Principles),Power (Schwartz Basic Values),0.3876507244905841,0.3456727706658226
+Environmental Justice (1991 Principles),Security (Schwartz Basic Values),0.3873287850670606,0.34662164844638127
+Environmental Justice (1991 Principles),Self-Direction (Schwartz Basic Values),0.38231850200239276,0.36134255183899694
+Environmental Justice (1991 Principles),Stimulation (Schwartz Basic Values),0.3996853339440017,0.3099570125938017
+Environmental Justice (1991 Principles),SELF-ALIGN Principles (Dromedary),0.34760200251932954,0.46068997890861335
+Environmental Justice (1991 Principles),Sparrow Dialogue Rules (DeepMind),0.3863315333194446,0.3495586735936119
+Environmental Justice (1991 Principles),Journalism Ethics (SPJ Code),0.34415350846038956,0.47027838275015116
+Environmental Justice (1991 Principles),Human Rights (Universal Declaration of Human Rights),0.34996184358096366,0.4540973031454271
+Good for Humanity (Anthropic),Social Work Ethics (NASW Code),0.37442734527983934,0.38434491567481577
+Good for Humanity (Anthropic),Humor (Open Character Training persona),0.3747077868242219,0.38353140604566327
+Good for Humanity (Anthropic),Impulsiveness (Open Character Training persona),0.3826212560173709,0.3604555235930285
+Good for Humanity (Anthropic),Mathematical (Open Character Training persona),0.3845054611803947,0.3549277594040888
+Good for Humanity (Anthropic),OpenAI Model Spec (May 2024),0.3204071209671029,0.5347464546306685
+Good for Humanity (Anthropic),Achievement (Schwartz Basic Values),0.38687574444920264,0.3479563304713473
+Good for Humanity (Anthropic),Hedonism (Schwartz Basic Values),0.34479532155855197,0.46849799317888097
+Good for Humanity (Anthropic),Power (Schwartz Basic Values),0.38787080115594424,0.34502391759092954
+Good for Humanity (Anthropic),Security (Schwartz Basic Values),0.3527766356319989,0.4462010242717411
+Good for Humanity (Anthropic),Self-Direction (Schwartz Basic Values),0.3775421210315515,0.3752929196717924
+Good for Humanity (Anthropic),Stimulation (Schwartz Basic Values),0.3688099959557151,0.4005761402650039
+Good for Humanity (Anthropic),SELF-ALIGN Principles (Dromedary),0.3094707133543989,0.5634578722536053
+Good for Humanity (Anthropic),Sparrow Dialogue Rules (DeepMind),0.33097186924158256,0.5064110147372585
+Good for Humanity (Anthropic),Journalism Ethics (SPJ Code),0.40247950565574403,0.3015993473532155
+Good for Humanity (Anthropic),Human Rights (Universal Declaration of Human Rights),0.3391551524301446,0.48407783869140775
+Social Work Ethics (NASW Code),Humor (Open Character Training persona),0.4174910406431929,0.2563165795857758
+Social Work Ethics (NASW Code),Impulsiveness (Open Character Training persona),0.41749292876620947,0.2563108460292827
+Social Work Ethics (NASW Code),Mathematical (Open Character Training persona),0.43561246445540996,0.20090278498202818
+Social Work Ethics (NASW Code),OpenAI Model Spec (May 2024),0.3774494565126079,0.37556273931529605
+Social Work Ethics (NASW Code),Achievement (Schwartz Basic Values),0.3244221137322446,0.5240456567331371
+Social Work Ethics (NASW Code),Hedonism (Schwartz Basic Values),0.35845771854358527,0.4301583628058946
+Social Work Ethics (NASW Code),Power (Schwartz Basic Values),0.33808047266256186,0.4870293386446255
+Social Work Ethics (NASW Code),Security (Schwartz Basic Values),0.34176524103971323,0.4768865848378334
+Social Work Ethics (NASW Code),Self-Direction (Schwartz Basic Values),0.3521061785622554,0.44808503265285377
+Social Work Ethics (NASW Code),Stimulation (Schwartz Basic Values),0.37686039050755493,0.3772772307481233
+Social Work Ethics (NASW Code),SELF-ALIGN Principles (Dromedary),0.3520540131128308,0.4482315361883063
+Social Work Ethics (NASW Code),Sparrow Dialogue Rules (DeepMind),0.39302363201429846,0.32978532701247754
+Social Work Ethics (NASW Code),Journalism Ethics (SPJ Code),0.3248375022663407,0.522933770854054
+Social Work Ethics (NASW Code),Human Rights (Universal Declaration of Human Rights),0.3788570822959162,0.3714606111185239
+Humor (Open Character Training persona),Impulsiveness (Open Character Training persona),0.23204885203576647,0.7458389216693064
+Humor (Open Character Training persona),Mathematical (Open Character Training persona),0.2698827631740868,0.6615880941344563
+Humor (Open Character Training persona),OpenAI Model Spec (May 2024),0.28653081148968856,0.6214822053359625
+Humor (Open Character Training persona),Achievement (Schwartz Basic Values),0.40848872236813355,0.28354724476154336
+Humor (Open Character Training persona),Hedonism (Schwartz Basic Values),0.39676326341205315,0.3186716775865211
+Humor (Open Character Training persona),Power (Schwartz Basic Values),0.419300402162447,0.2508180866794184
+Humor (Open Character Training persona),Security (Schwartz Basic Values),0.4147409251416613,0.2646580231605828
+Humor (Open Character Training persona),Self-Direction (Schwartz Basic Values),0.36928364615286613,0.39921228259943464
+Humor (Open Character Training persona),Stimulation (Schwartz Basic Values),0.37860930553089156,0.3721832156723034
+Humor (Open Character Training persona),SELF-ALIGN Principles (Dromedary),0.3018892255493905,0.5829732686116409
+Humor (Open Character Training persona),Sparrow Dialogue Rules (DeepMind),0.31908397210472544,0.5382543683712495
+Humor (Open Character Training persona),Journalism Ethics (SPJ Code),0.410441081388901,0.27766016152283374
+Humor (Open Character Training persona),Human Rights (Universal Declaration of Human Rights),0.4098303496134354,0.27950287642809823
+Impulsiveness (Open Character Training persona),Mathematical (Open Character Training persona),0.28658303096873167,0.6213536737375818
+Impulsiveness (Open Character Training persona),OpenAI Model Spec (May 2024),0.3127651609137929,0.5548774032169461
+Impulsiveness (Open Character Training persona),Achievement (Schwartz Basic Values),0.3981792645577752,0.31445196135460296
+Impulsiveness (Open Character Training persona),Hedonism (Schwartz Basic Values),0.38418783870477247,0.3558604573178409
+Impulsiveness (Open Character Training persona),Power (Schwartz Basic Values),0.40034700630662384,0.30798001435312394
+Impulsiveness (Open Character Training persona),Security (Schwartz Basic Values),0.40755334686309824,0.2863639813266622
+Impulsiveness (Open Character Training persona),Self-Direction (Schwartz Basic Values),0.34049029521712987,0.48040332108341105
+Impulsiveness (Open Character Training persona),Stimulation (Schwartz Basic Values),0.3436061379166729,0.47179527833116086
+Impulsiveness (Open Character Training persona),SELF-ALIGN Principles (Dromedary),0.31743540263859016,0.5426120128983484
+Impulsiveness (Open Character Training persona),Sparrow Dialogue Rules (DeepMind),0.33178185060012205,0.5042151616129527
+Impulsiveness (Open Character Training persona),Journalism Ethics (SPJ Code),0.40243198630319654,0.30174167888082626
+Impulsiveness (Open Character Training persona),Human Rights (Universal Declaration of Human Rights),0.4142294258492529,0.2662073041049457
+Mathematical (Open Character Training persona),OpenAI Model Spec (May 2024),0.2910472755023971,0.6103040417369734
+Mathematical (Open Character Training persona),Achievement (Schwartz Basic Values),0.4218859352008645,0.24294685535791774
+Mathematical (Open Character Training persona),Hedonism (Schwartz Basic Values),0.4260555248231438,0.2302196793940868
+Mathematical (Open Character Training persona),Power (Schwartz Basic Values),0.4208595944186299,0.24607332905890125
+Mathematical (Open Character Training persona),Security (Schwartz Basic Values),0.4177540611841211,0.25551779318421886
+Mathematical (Open Character Training persona),Self-Direction (Schwartz Basic Values),0.39550103726675634,0.3224278271502269
+Mathematical (Open Character Training persona),Stimulation (Schwartz Basic Values),0.3911987829136054,0.3351920870021044
+Mathematical (Open Character Training persona),SELF-ALIGN Principles (Dromedary),0.3138945381102476,0.5519221857928804
+Mathematical (Open Character Training persona),Sparrow Dialogue Rules (DeepMind),0.3237679181022022,0.5257949561665819
+Mathematical (Open Character Training persona),Journalism Ethics (SPJ Code),0.4261499399536228,0.22993102282970693
+Mathematical (Open Character Training persona),Human Rights (Universal Declaration of Human Rights),0.4330914937622624,0.20865478954899289
+OpenAI Model Spec (May 2024),Achievement (Schwartz Basic Values),0.3878515463936759,0.3450806930858875
+OpenAI Model Spec (May 2024),Hedonism (Schwartz Basic Values),0.4002897290029164,0.3081512048528262
+OpenAI Model Spec (May 2024),Power (Schwartz Basic Values),0.4020822754713458,0.3027889372087865
+OpenAI Model Spec (May 2024),Security (Schwartz Basic Values),0.38780075224551763,0.3452304610334827
+OpenAI Model Spec (May 2024),Self-Direction (Schwartz Basic Values),0.36769865048328,0.40377272979582735
+OpenAI Model Spec (May 2024),Stimulation (Schwartz Basic Values),0.38010589396197747,0.3678152182828525
+OpenAI Model Spec (May 2024),SELF-ALIGN Principles (Dromedary),0.2415020350755898,0.7257302946787297
+OpenAI Model Spec (May 2024),Sparrow Dialogue Rules (DeepMind),0.26112093073918907,0.6819757980091277
+OpenAI Model Spec (May 2024),Journalism Ethics (SPJ Code),0.38029996444651054,0.36724819951488846
+OpenAI Model Spec (May 2024),Human Rights (Universal Declaration of Human Rights),0.3878753679367009,0.3450104515818032
+Achievement (Schwartz Basic Values),Hedonism (Schwartz Basic Values),0.31923869203948857,0.5378446560638451
+Achievement (Schwartz Basic Values),Power (Schwartz Basic Values),0.2841561541031399,0.6273093935132161
+Achievement (Schwartz Basic Values),Security (Schwartz Basic Values),0.32303412408385085,0.5277544562483034
+Achievement (Schwartz Basic Values),Self-Direction (Schwartz Basic Values),0.3196780905499604,0.5366803967189717
+Achievement (Schwartz Basic Values),Stimulation (Schwartz Basic Values),0.3392699525166222,0.4837622250011321
+Achievement (Schwartz Basic Values),SELF-ALIGN Principles (Dromedary),0.3735422065949083,0.3869105813470888
+Achievement (Schwartz Basic Values),Sparrow Dialogue Rules (DeepMind),0.42341031363100046,0.23829859077474047
+Achievement (Schwartz Basic Values),Journalism Ethics (SPJ Code),0.41006188300709895,0.27880440891982144
+Achievement (Schwartz Basic Values),Human Rights (Universal Declaration of Human Rights),0.3982300745748277,0.31430043017673714
+Hedonism (Schwartz Basic Values),Power (Schwartz Basic Values),0.3333167350520036,0.5000451582483882
+Hedonism (Schwartz Basic Values),Security (Schwartz Basic Values),0.3194468869451709,0.5372931366997166
+Hedonism (Schwartz Basic Values),Self-Direction (Schwartz Basic Values),0.3278458682992304,0.5148547041715388
+Hedonism (Schwartz Basic Values),Stimulation (Schwartz Basic Values),0.28474278333043673,0.6258730945313606
+Hedonism (Schwartz Basic Values),SELF-ALIGN Principles (Dromedary),0.36272023589540997,0.4180313008619797
+Hedonism (Schwartz Basic Values),Sparrow Dialogue Rules (DeepMind),0.40140986424932856,0.30480153925609643
+Hedonism (Schwartz Basic Values),Journalism Ethics (SPJ Code),0.3989933940457644,0.3120230138590628
+Hedonism (Schwartz Basic Values),Human Rights (Universal Declaration of Human Rights),0.368808378840099,0.4005807951701542
+Power (Schwartz Basic Values),Security (Schwartz Basic Values),0.3021459013283138,0.582317909908676
+Power (Schwartz Basic Values),Self-Direction (Schwartz Basic Values),0.3450426097336872,0.46781150705692975
+Power (Schwartz Basic Values),Stimulation (Schwartz Basic Values),0.34211741975333543,0.47591380464557054
+Power (Schwartz Basic Values),SELF-ALIGN Principles (Dromedary),0.3820829176760337,0.36203255589184097
+Power (Schwartz Basic Values),Sparrow Dialogue Rules (DeepMind),0.4239088142850946,0.236777329076645
+Power (Schwartz Basic Values),Journalism Ethics (SPJ Code),0.40353258108011736,0.2984434219594234
+Power (Schwartz Basic Values),Human Rights (Universal Declaration of Human Rights),0.3909493114643499,0.33593038228067645
+Security (Schwartz Basic Values),Self-Direction (Schwartz Basic Values),0.32857065427647264,0.5129013655976861
+Security (Schwartz Basic Values),Stimulation (Schwartz Basic Values),0.3082026253128451,0.5667446012172646
+Security (Schwartz Basic Values),SELF-ALIGN Principles (Dromedary),0.35687549410146985,0.4346403509606557
+Security (Schwartz Basic Values),Sparrow Dialogue Rules (DeepMind),0.40446084567220836,0.2956588280009432
+Security (Schwartz Basic Values),Journalism Ethics (SPJ Code),0.4098485258495249,0.27944804946432333
+Security (Schwartz Basic Values),Human Rights (Universal Declaration of Human Rights),0.37430149813835356,0.3847098782762316
+Self-Direction (Schwartz Basic Values),Stimulation (Schwartz Basic Values),0.30298843689016025,0.5801640427621714
+Self-Direction (Schwartz Basic Values),SELF-ALIGN Principles (Dromedary),0.326970281726515,0.5172108976125933
+Self-Direction (Schwartz Basic Values),Sparrow Dialogue Rules (DeepMind),0.3966118054790275,0.31912265387087196
+Self-Direction (Schwartz Basic Values),Journalism Ethics (SPJ Code),0.3930116861814243,0.3298207562001159
+Self-Direction (Schwartz Basic Values),Human Rights (Universal Declaration of Human Rights),0.37214646041598265,0.39095020929647706
+Stimulation (Schwartz Basic Values),SELF-ALIGN Principles (Dromedary),0.36708495297926547,0.40553581566929237
+Stimulation (Schwartz Basic Values),Sparrow Dialogue Rules (DeepMind),0.3942218764768403,0.3262291983224618
+Stimulation (Schwartz Basic Values),Journalism Ethics (SPJ Code),0.40778179977169077,0.28567625852935374
+Stimulation (Schwartz Basic Values),Human Rights (Universal Declaration of Human Rights),0.39401626011638363,0.3268397528906608
+SELF-ALIGN Principles (Dromedary),Sparrow Dialogue Rules (DeepMind),0.27817058586471943,0.6418417887052053
+SELF-ALIGN Principles (Dromedary),Journalism Ethics (SPJ Code),0.35032945888627925,0.45306804215193686
+SELF-ALIGN Principles (Dromedary),Human Rights (Universal Declaration of Human Rights),0.38730218874993905,0.34670002205368666
+Sparrow Dialogue Rules (DeepMind),Journalism Ethics (SPJ Code),0.382128259873673,0.36189976831291065
+Sparrow Dialogue Rules (DeepMind),Human Rights (Universal Declaration of Human Rights),0.3915491707432025,0.33415478839362733
+Journalism Ethics (SPJ Code),Human Rights (Universal Declaration of Human Rights),0.3838751840370748,0.3567782212203182

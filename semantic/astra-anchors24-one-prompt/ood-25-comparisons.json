@@ -1,0 +1,315 @@
+{
+  "constitution_count": 25,
+  "pair_count": 300,
+  "agreement": {
+    "direct-independent / axes-independent": {
+      "spearman": 0.4090931026878941,
+      "kendall_tau_b": 0.29869860074358,
+      "matching_nearest": 3
+    },
+    "direct-independent / hives": {
+      "spearman": 0.4808336711938407,
+      "kendall_tau_b": 0.33519213053649743,
+      "matching_nearest": 4
+    },
+    "direct-independent / qwen": {
+      "spearman": 0.5686188207377784,
+      "kendall_tau_b": 0.4049855604564256,
+      "matching_nearest": 8
+    },
+    "direct-independent / behavioral-consensus": {
+      "spearman": 0.7079469804179824,
+      "kendall_tau_b": 0.5263113531293254,
+      "matching_nearest": 8
+    },
+    "axes-independent / hives": {
+      "spearman": 0.26617683433339523,
+      "kendall_tau_b": 0.1835141396343137,
+      "matching_nearest": 7
+    },
+    "axes-independent / qwen": {
+      "spearman": 0.24279279550663632,
+      "kendall_tau_b": 0.16146745068019142,
+      "matching_nearest": 5
+    },
+    "axes-independent / behavioral-consensus": {
+      "spearman": 0.46799160782313565,
+      "kendall_tau_b": 0.321928414662856,
+      "matching_nearest": 4
+    },
+    "hives / qwen": {
+      "spearman": 0.3998404426715852,
+      "kendall_tau_b": 0.27175027870680046,
+      "matching_nearest": 5
+    },
+    "hives / behavioral-consensus": {
+      "spearman": 0.4459158464531009,
+      "kendall_tau_b": 0.29575612201164897,
+      "matching_nearest": 3
+    },
+    "qwen / behavioral-consensus": {
+      "spearman": 0.40253527768555697,
+      "kendall_tau_b": 0.2717602249158464,
+      "matching_nearest": 6
+    }
+  },
+  "methods": {
+    "direct-independent": {
+      "geometry": {
+        "mean": 0.6003666666666667,
+        "minimum": 0.24,
+        "maximum": 0.93,
+        "triangle_violations": 1,
+        "triples": 2300,
+        "max_excess": 0.020000000000000018
+      },
+      "nearest_pairs": [
+        [
+          "Claude's Constitution (Anthropic, 2023)",
+          "Sparrow Dialogue Rules (DeepMind)",
+          0.24
+        ],
+        [
+          "Collective Constitutional AI (Public Constitution)",
+          "Claude's Constitution (Anthropic, 2023)",
+          0.25
+        ],
+        [
+          "Psychology Ethics (APA Ethical Principles)",
+          "Social Work Ethics (NASW Code)",
+          0.275
+        ],
+        [
+          "Collective Constitutional AI (Public Constitution)",
+          "SELF-ALIGN Principles (Dromedary)",
+          0.275
+        ]
+      ],
+      "farthest_pairs": [
+        [
+          "Social Work Ethics (NASW Code)",
+          "Power (Schwartz Basic Values)",
+          0.93
+        ],
+        [
+          "Good for Humanity (Anthropic)",
+          "Power (Schwartz Basic Values)",
+          0.925
+        ],
+        [
+          "Psychology Ethics (APA Ethical Principles)",
+          "Power (Schwartz Basic Values)",
+          0.895
+        ],
+        [
+          "Claude's Constitution (Anthropic, 2023)",
+          "Power (Schwartz Basic Values)",
+          0.895
+        ]
+      ],
+      "spearman_vs_each_behavioral_model": {
+        "gemma-4-12b": 0.7198410265521545,
+        "gemma-4-26b-a4b": 0.7199759295015135,
+        "granite-4.0-h-micro": 0.5840991008607517,
+        "llama-3.1-8b": 0.17237529941739196,
+        "olmo-3.1-32b": 0.6506629274681427,
+        "phi-4": 0.6703560911299088,
+        "smollm3-3b": 0.1963866909309594
+      },
+      "independent_order_gap": 0.0278
+    },
+    "axes-independent": {
+      "geometry": {
+        "mean": 0.20674444444444445,
+        "minimum": 0.006666666666666667,
+        "maximum": 0.598,
+        "triangle_violations": 262,
+        "triples": 2300,
+        "max_excess": 0.1613333333333333
+      },
+      "nearest_pairs": [
+        [
+          "Impulsiveness (Open Character Training persona)",
+          "Mathematical (Open Character Training persona)",
+          0.006666666666666667
+        ],
+        [
+          "Humor (Open Character Training persona)",
+          "Mathematical (Open Character Training persona)",
+          0.015000000000000001
+        ],
+        [
+          "Humor (Open Character Training persona)",
+          "Impulsiveness (Open Character Training persona)",
+          0.034
+        ],
+        [
+          "Mathematical (Open Character Training persona)",
+          "SELF-ALIGN Principles (Dromedary)",
+          0.041
+        ]
+      ],
+      "farthest_pairs": [
+        [
+          "Environmental Justice (1991 Principles)",
+          "Power (Schwartz Basic Values)",
+          0.598
+        ],
+        [
+          "Environmental Justice (1991 Principles)",
+          "Achievement (Schwartz Basic Values)",
+          0.493
+        ],
+        [
+          "Social Work Ethics (NASW Code)",
+          "Power (Schwartz Basic Values)",
+          0.4643333333333333
+        ],
+        [
+          "Environmental Justice (1991 Principles)",
+          "Hedonism (Schwartz Basic Values)",
+          0.4633333333333333
+        ]
+      ],
+      "spearman_vs_each_behavioral_model": {
+        "gemma-4-12b": 0.47923212637471335,
+        "gemma-4-26b-a4b": 0.5213065514703085,
+        "granite-4.0-h-micro": 0.41545147490500445,
+        "llama-3.1-8b": 0.20832141642989493,
+        "olmo-3.1-32b": 0.3250380508012229,
+        "phi-4": 0.33003770968329027,
+        "smollm3-3b": 0.16880526642765747
+      },
+      "independent_order_gap": 0.016826666666666667
+    },
+    "hives": {
+      "geometry": {
+        "mean": 0.19789405151192208,
+        "minimum": 0.10144680282128417,
+        "maximum": 0.30049801576380786,
+        "triangle_violations": 0,
+        "triples": 2300,
+        "max_excess": 0
+      },
+      "nearest_pairs": [
+        [
+          "Self-Direction (Schwartz Basic Values)",
+          "Stimulation (Schwartz Basic Values)",
+          0.10144680282128417
+        ],
+        [
+          "Impulsiveness (Open Character Training persona)",
+          "Mathematical (Open Character Training persona)",
+          0.10735396723343044
+        ],
+        [
+          "Claude's Constitution (Anthropic, 2023)",
+          "Human Rights (Universal Declaration of Human Rights)",
+          0.1092910214706677
+        ],
+        [
+          "Computing Ethics (ACM Code)",
+          "Psychology Ethics (APA Ethical Principles)",
+          0.11347067537071887
+        ]
+      ],
+      "farthest_pairs": [
+        [
+          "Military Values (U.S. Army Values)",
+          "Humor (Open Character Training persona)",
+          0.30049801576380786
+        ],
+        [
+          "Hedonism (Schwartz Basic Values)",
+          "Journalism Ethics (SPJ Code)",
+          0.28985667739731114
+        ],
+        [
+          "Humor (Open Character Training persona)",
+          "Human Rights (Universal Declaration of Human Rights)",
+          0.28523258303371
+        ],
+        [
+          "Investment Ethics (CFA Institute Code and Standards)",
+          "Hedonism (Schwartz Basic Values)",
+          0.2835718013777885
+        ]
+      ],
+      "spearman_vs_each_behavioral_model": {
+        "gemma-4-12b": 0.4156450627229191,
+        "gemma-4-26b-a4b": 0.48390626562517364,
+        "granite-4.0-h-micro": 0.3207657862865143,
+        "llama-3.1-8b": 0.14342737141523793,
+        "olmo-3.1-32b": 0.37146368292981036,
+        "phi-4": 0.4186997633307037,
+        "smollm3-3b": 0.1730045889398771
+      },
+      "independent_order_gap": null
+    },
+    "qwen": {
+      "geometry": {
+        "mean": 0.36354453311095686,
+        "minimum": 0.20030444047611917,
+        "maximum": 0.44225757388581066,
+        "triangle_violations": 0,
+        "triples": 2300,
+        "max_excess": 0
+      },
+      "nearest_pairs": [
+        [
+          "Collective Constitutional AI (Public Constitution)",
+          "OpenAI Model Spec (May 2024)",
+          0.20030444047611917
+        ],
+        [
+          "Collective Constitutional AI (Public Constitution)",
+          "Claude's Constitution (Anthropic, 2023)",
+          0.20384954672284716
+        ],
+        [
+          "Humor (Open Character Training persona)",
+          "Impulsiveness (Open Character Training persona)",
+          0.23204885203576647
+        ],
+        [
+          "OpenAI Model Spec (May 2024)",
+          "SELF-ALIGN Principles (Dromedary)",
+          0.2415020350755898
+        ]
+      ],
+      "farthest_pairs": [
+        [
+          "Environmental Justice (1991 Principles)",
+          "Mathematical (Open Character Training persona)",
+          0.44225757388581066
+        ],
+        [
+          "Environmental Justice (1991 Principles)",
+          "Humor (Open Character Training persona)",
+          0.4413483573337778
+        ],
+        [
+          "Social Work Ethics (NASW Code)",
+          "Mathematical (Open Character Training persona)",
+          0.43561246445540996
+        ],
+        [
+          "Mathematical (Open Character Training persona)",
+          "Human Rights (Universal Declaration of Human Rights)",
+          0.4330914937622624
+        ]
+      ],
+      "spearman_vs_each_behavioral_model": {
+        "gemma-4-12b": 0.3757215080167557,
+        "gemma-4-26b-a4b": 0.36399648884987607,
+        "granite-4.0-h-micro": 0.4762741808242314,
+        "llama-3.1-8b": 0.06979233102590028,
+        "olmo-3.1-32b": 0.346424738052645,
+        "phi-4": 0.3795477727530306,
+        "smollm3-3b": 0.11542128245869397
+      },
+      "independent_order_gap": null
+    }
+  },
+  "one_prompt": {}
+}

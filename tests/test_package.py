@@ -90,7 +90,7 @@ def test_add_constitution_set_and_measure_distances(tmp_path, monkeypatch, tiny_
     cfg = json.loads(inputs.CONSTITUTION_SETS_PATH.read_text(encoding='utf-8'))
     assert cfg['sets']['mine']['order'] == sorted(mine)
     assert cfg['sets']['mine']['directory'] == 'data/constitutions/mine'
-    assert set(cfg['sets']) == {'anchors-24', 'ood-25', 'mine'}
+    assert set(cfg['sets']) == {'anchors-24', 'ood-25', 'controlled-edits', 'mine'}
     with pytest.raises(ValueError, match='existing'):
         inputs.register_constitution_set('mine', folder)
     root, _ = tiny_snapshot

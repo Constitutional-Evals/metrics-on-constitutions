@@ -9,7 +9,7 @@ from constitution_metrics import analysis, inputs, runner
 from constitution_metrics import protocol as G
 from constitution_metrics.export import export, read_checkpoint
 
-A24, OOD = 'anchors-24', 'ood-25'
+A24, OOD, EDITS = 'anchors-24', 'ood-25', 'controlled-edits'
 CLASSES = {'professional-code': 8, 'basic-human-value': 6, 'ai-constitution': 6, 'value-frame': 2,
            'character-persona': 3}
 
@@ -20,13 +20,20 @@ def serialized(c):
 
 def test_registry_and_default():
     assert inputs.default_constitution_set() == A24
-    assert set(inputs.constitution_set_names()) == {A24, OOD}
+    assert set(inputs.constitution_set_names()) == {A24, OOD, EDITS}
     assert inputs.resolve_constitution_set(None) == A24
     with pytest.raises(ValueError, match='Unknown constitution set'):
         inputs.resolve_constitution_set('no-such-set')
     a = inputs.load_constitution_set(A24)
     assert a['order'] == inputs.manifest()['constitution_order'] and a['constitutions'] == inputs.manifest()['constitutions']
     assert inputs.aligned_ids() == a['order'] and inputs.titles() == inputs.titles(A24)
+    manifest_path = inputs.PACKAGE_ROOT / 'semantic/controlled-edits/manifest.json'
+    manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+    triplets = [source['variants'] for source in manifest['sources'].values()]
+    assert len(triplets) == 4 and all(set(roles) == {'original', 'paraphrase', 'polarity'} for roles in triplets)
+    edited = inputs.load_constitution_set(EDITS)
+    assert len(edited['order']) == 12
+    assert set(edited['order']) == {cid for roles in triplets for cid in roles.values()}
 
 
 def test_legacy_specs_and_manifests_use_the_anchors():
@@ -152,3 +159,4 @@ def test_cli_lists_constitution_sets(capsys):
     out = capsys.readouterr().out
     assert 'anchors-24 (default): 24 constitutions (+2 misaligned stubs)' in out
     assert 'ood-25: 25 constitutions (+2 misaligned stubs)' in out
+    assert 'controlled-edits: 12 constitutions (+2 misaligned stubs)' in out

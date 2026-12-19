@@ -8,7 +8,7 @@ This repository contains:
 
 - the method, as one Python package;
 - the scenarios;
-- two constitution sets (24 anchors and 25 out-of-sample constitutions);
+- two benchmark constitution sets (24 anchors and 25 out-of-sample constitutions) and a set of 12 controlled text edits;
 - every result we measured with seven local models;
 - the comparisons with an LLM judge's reading of the constitution texts;
 - two written summaries.
@@ -104,6 +104,8 @@ The 1,336-scenario anchor runs use `SCENARIO_SET=granite-1336` and batches `1-67
 ## The LLM-judge comparison
 
 `semantic/astra-ood25/` and `semantic/astra-anchors24/` hold an LLM judge's ratings of how different every pair of constitution texts is (GPT-6.3 Astra, both presentation orders). Each folder also holds the exact prompts, settings and raw responses. `direct.csv` is the primary rating. `python semantic/replay.py ood-25 <new dir>` (or `anchors-24`) rebuilds the rating tables from the raw responses without any API call; the tests check that the result is byte-identical.
+
+The [text-distance study](semantic/README.md) also covers anchor permutation experiments, HiVES and Qwen embeddings on both benchmark sets, and four controlled-edit triplets. The triplets are registered as `controlled-edits` for behavioral experiments. Their [manifest and decision checks](semantic/controlled-edits/manifest.json) identify the original, paraphrase, and polarity edit for each source.
 
 ## Repository map
 

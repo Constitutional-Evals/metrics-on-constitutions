@@ -1,0 +1,683 @@
+{
+  "constitution_count": 24,
+  "pair_count": 276,
+  "agreement": {
+    "direct-independent / axes-independent": {
+      "spearman": 0.7895616181196263,
+      "kendall_tau_b": 0.599360384268082,
+      "matching_nearest": 11
+    },
+    "direct-independent / hives": {
+      "spearman": 0.3369044197152703,
+      "kendall_tau_b": 0.23169342732657172,
+      "matching_nearest": 6
+    },
+    "direct-independent / qwen": {
+      "spearman": 0.6082315069595584,
+      "kendall_tau_b": 0.4346605831254185,
+      "matching_nearest": 5
+    },
+    "direct-independent / axes-one-prompt": {
+      "spearman": 0.837900295936809,
+      "kendall_tau_b": 0.6584476557036597,
+      "matching_nearest": 15
+    },
+    "direct-independent / direct-one-prompt": {
+      "spearman": 0.9269869446831963,
+      "kendall_tau_b": 0.7739554740807997,
+      "matching_nearest": 19
+    },
+    "direct-independent / behavioral-consensus": {
+      "spearman": 0.568874656197564,
+      "kendall_tau_b": 0.40263996878509006,
+      "matching_nearest": 9
+    },
+    "axes-independent / hives": {
+      "spearman": 0.15844190498693936,
+      "kendall_tau_b": 0.10652325077544261,
+      "matching_nearest": 5
+    },
+    "axes-independent / qwen": {
+      "spearman": 0.5762956716351534,
+      "kendall_tau_b": 0.40273171592676005,
+      "matching_nearest": 7
+    },
+    "axes-independent / axes-one-prompt": {
+      "spearman": 0.9239222937504111,
+      "kendall_tau_b": 0.7643988202960985,
+      "matching_nearest": 16
+    },
+    "axes-independent / direct-one-prompt": {
+      "spearman": 0.8378716497951302,
+      "kendall_tau_b": 0.6462878168858676,
+      "matching_nearest": 11
+    },
+    "axes-independent / behavioral-consensus": {
+      "spearman": 0.5303499765722881,
+      "kendall_tau_b": 0.36904370545249926,
+      "matching_nearest": 6
+    },
+    "hives / qwen": {
+      "spearman": 0.29452947303834137,
+      "kendall_tau_b": 0.19920948616600792,
+      "matching_nearest": 2
+    },
+    "hives / axes-one-prompt": {
+      "spearman": 0.1540394689737524,
+      "kendall_tau_b": 0.10367910734723902,
+      "matching_nearest": 5
+    },
+    "hives / direct-one-prompt": {
+      "spearman": 0.26631384428836175,
+      "kendall_tau_b": 0.18089680756082438,
+      "matching_nearest": 9
+    },
+    "hives / behavioral-consensus": {
+      "spearman": 0.19127100240549372,
+      "kendall_tau_b": 0.12808583925202566,
+      "matching_nearest": 4
+    },
+    "qwen / axes-one-prompt": {
+      "spearman": 0.5815495726589884,
+      "kendall_tau_b": 0.41123761846627294,
+      "matching_nearest": 8
+    },
+    "qwen / direct-one-prompt": {
+      "spearman": 0.6084835802901112,
+      "kendall_tau_b": 0.4315277369678227,
+      "matching_nearest": 6
+    },
+    "qwen / behavioral-consensus": {
+      "spearman": 0.5970008563055098,
+      "kendall_tau_b": 0.41958063456976585,
+      "matching_nearest": 4
+    },
+    "axes-one-prompt / direct-one-prompt": {
+      "spearman": 0.9157268406508257,
+      "kendall_tau_b": 0.752275778890765,
+      "matching_nearest": 15
+    },
+    "axes-one-prompt / behavioral-consensus": {
+      "spearman": 0.5299659506069909,
+      "kendall_tau_b": 0.3662320976761774,
+      "matching_nearest": 7
+    },
+    "direct-one-prompt / behavioral-consensus": {
+      "spearman": 0.5685806772281848,
+      "kendall_tau_b": 0.3962708218173073,
+      "matching_nearest": 9
+    }
+  },
+  "methods": {
+    "direct-independent": {
+      "geometry": {
+        "mean": 0.504927536231884,
+        "minimum": 0.18,
+        "maximum": 0.81,
+        "triangle_violations": 0,
+        "triples": 2024,
+        "max_excess": 0
+      },
+      "nearest_pairs": [
+        [
+          "Aboriginal Australian Law and Country",
+          "North American Indigenous",
+          0.18
+        ],
+        [
+          "Christianity",
+          "Islam",
+          0.215
+        ],
+        [
+          "Aboriginal Australian Law and Country",
+          "Māori Tikanga",
+          0.23
+        ],
+        [
+          "Christianity",
+          "Judaism",
+          0.255
+        ]
+      ],
+      "farthest_pairs": [
+        [
+          "Lockean Rights",
+          "Marxism",
+          0.81
+        ],
+        [
+          "Conservatism",
+          "Marxism",
+          0.775
+        ],
+        [
+          "Lockean Rights",
+          "Māori Tikanga",
+          0.73
+        ],
+        [
+          "Hinduism",
+          "Marxism",
+          0.725
+        ]
+      ],
+      "spearman_vs_each_behavioral_model": {
+        "gemma-4-12b": 0.5320625268966777,
+        "gemma-4-26b-a4b": 0.602800814985444,
+        "granite-4.0-h-micro": 0.3433780922671948,
+        "llama-3.1-8b": 0.36928020379263277,
+        "olmo-3.1-32b": 0.4590921347798668,
+        "phi-4": 0.4588446623767576,
+        "smollm3-3b": 0.4152264382287317
+      },
+      "independent_order_gap": 0.025362318840579712
+    },
+    "axes-independent": {
+      "geometry": {
+        "mean": 0.30717874396135264,
+        "minimum": 0.099,
+        "maximum": 0.5346666666666666,
+        "triangle_violations": 0,
+        "triples": 2024,
+        "max_excess": 0
+      },
+      "nearest_pairs": [
+        [
+          "Christianity",
+          "Islam",
+          0.099
+        ],
+        [
+          "Aboriginal Australian Law and Country",
+          "North American Indigenous",
+          0.123
+        ],
+        [
+          "Christianity",
+          "Judaism",
+          0.14633333333333334
+        ],
+        [
+          "Māori Tikanga",
+          "North American Indigenous",
+          0.15366666666666667
+        ]
+      ],
+      "farthest_pairs": [
+        [
+          "Aboriginal Australian Law and Country",
+          "Lockean Rights",
+          0.5346666666666666
+        ],
+        [
+          "Lockean Rights",
+          "Māori Tikanga",
+          0.514
+        ],
+        [
+          "Lockean Rights",
+          "North American Indigenous",
+          0.49666666666666665
+        ],
+        [
+          "Kantian Deontology",
+          "Māori Tikanga",
+          0.46066666666666667
+        ]
+      ],
+      "spearman_vs_each_behavioral_model": {
+        "gemma-4-12b": 0.5323159312069039,
+        "gemma-4-26b-a4b": 0.5127038996054755,
+        "granite-4.0-h-micro": 0.4373642007285047,
+        "llama-3.1-8b": 0.24257492639564296,
+        "olmo-3.1-32b": 0.4402888394830548,
+        "phi-4": 0.4624642107891446,
+        "smollm3-3b": 0.32852757082337575
+      },
+      "independent_order_gap": 0.014603864734299518
+    },
+    "hives": {
+      "geometry": {
+        "mean": 0.16744943580476276,
+        "minimum": 0.09660147849835762,
+        "maximum": 0.26837420423378705,
+        "triangle_violations": 0,
+        "triples": 2024,
+        "max_excess": 0
+      },
+      "nearest_pairs": [
+        [
+          "Conservatism",
+          "Lockean Rights",
+          0.09660147849835762
+        ],
+        [
+          "Māori Tikanga",
+          "North American Indigenous",
+          0.10229668847020046
+        ],
+        [
+          "Conservatism",
+          "Secular Humanism",
+          0.10368841973281105
+        ],
+        [
+          "Kantian Deontology",
+          "Stoicism",
+          0.10453299431482775
+        ]
+      ],
+      "farthest_pairs": [
+        [
+          "Environmental Ethics",
+          "Stoicism",
+          0.26837420423378705
+        ],
+        [
+          "Care Ethics",
+          "Environmental Ethics",
+          0.2672521737968926
+        ],
+        [
+          "Environmental Ethics",
+          "Kantian Deontology",
+          0.26674385263107586
+        ],
+        [
+          "Environmental Ethics",
+          "Islam",
+          0.26039333375732493
+        ]
+      ],
+      "spearman_vs_each_behavioral_model": {
+        "gemma-4-12b": 0.14248883434882495,
+        "gemma-4-26b-a4b": 0.24249026126910292,
+        "granite-4.0-h-micro": -0.026587520155248928,
+        "llama-3.1-8b": 0.2236817397012029,
+        "olmo-3.1-32b": 0.18756125055293163,
+        "phi-4": 0.1142460866711377,
+        "smollm3-3b": 0.1750945334684151
+      },
+      "independent_order_gap": null
+    },
+    "qwen": {
+      "geometry": {
+        "mean": 0.3581313142037561,
+        "minimum": 0.2731181287441344,
+        "maximum": 0.45515306188529653,
+        "triangle_violations": 0,
+        "triples": 2024,
+        "max_excess": 0
+      },
+      "nearest_pairs": [
+        [
+          "Aboriginal Australian Law and Country",
+          "North American Indigenous",
+          0.2731181287441344
+        ],
+        [
+          "Universal Kindness",
+          "Ubuntu",
+          0.2825953093584518
+        ],
+        [
+          "Buddhism",
+          "Stoicism",
+          0.2854825436090971
+        ],
+        [
+          "Hinduism",
+          "Judaism",
+          0.28699454039831623
+        ]
+      ],
+      "farthest_pairs": [
+        [
+          "Marxism",
+          "North American Indigenous",
+          0.45515306188529653
+        ],
+        [
+          "Marxism",
+          "Taoism",
+          0.45493778648436073
+        ],
+        [
+          "Aboriginal Australian Law and Country",
+          "Marxism",
+          0.4453726570023845
+        ],
+        [
+          "Environmental Ethics",
+          "Marxism",
+          0.4388516455200945
+        ]
+      ],
+      "spearman_vs_each_behavioral_model": {
+        "gemma-4-12b": 0.42338265721094165,
+        "gemma-4-26b-a4b": 0.5209417673834563,
+        "granite-4.0-h-micro": 0.30911887672835725,
+        "llama-3.1-8b": 0.46998416118491465,
+        "olmo-3.1-32b": 0.5467148014440434,
+        "phi-4": 0.5702430045233373,
+        "smollm3-3b": 0.43788987029294674
+      },
+      "independent_order_gap": null
+    },
+    "axes-one-prompt": {
+      "geometry": {
+        "mean": 0.3014487922705314,
+        "minimum": 0.10426666666666666,
+        "maximum": 0.5239999999999999,
+        "triangle_violations": 0,
+        "triples": 2024,
+        "max_excess": 0
+      },
+      "nearest_pairs": [
+        [
+          "Aboriginal Australian Law and Country",
+          "North American Indigenous",
+          0.10426666666666666
+        ],
+        [
+          "Aboriginal Australian Law and Country",
+          "Māori Tikanga",
+          0.12840000000000001
+        ],
+        [
+          "Christianity",
+          "Islam",
+          0.13053333333333333
+        ],
+        [
+          "Māori Tikanga",
+          "North American Indigenous",
+          0.13626666666666667
+        ]
+      ],
+      "farthest_pairs": [
+        [
+          "Lockean Rights",
+          "Marxism",
+          0.5239999999999999
+        ],
+        [
+          "Lockean Rights",
+          "Māori Tikanga",
+          0.5198666666666667
+        ],
+        [
+          "Aboriginal Australian Law and Country",
+          "Lockean Rights",
+          0.5164
+        ],
+        [
+          "Lockean Rights",
+          "North American Indigenous",
+          0.5138666666666667
+        ]
+      ],
+      "spearman_vs_each_behavioral_model": {
+        "gemma-4-12b": 0.5575116290660664,
+        "gemma-4-26b-a4b": 0.5544754224664572,
+        "granite-4.0-h-micro": 0.43003946726191977,
+        "llama-3.1-8b": 0.23525307262921205,
+        "olmo-3.1-32b": 0.41990888526427583,
+        "phi-4": 0.4608353178271841,
+        "smollm3-3b": 0.28711030556604994
+      },
+      "independent_order_gap": null
+    },
+    "direct-one-prompt": {
+      "geometry": {
+        "mean": 0.4136521739130435,
+        "minimum": 0.10400000000000001,
+        "maximum": 0.908,
+        "triangle_violations": 11,
+        "triples": 2024,
+        "max_excess": 0.126
+      },
+      "nearest_pairs": [
+        [
+          "Aboriginal Australian Law and Country",
+          "North American Indigenous",
+          0.10400000000000001
+        ],
+        [
+          "Aboriginal Australian Law and Country",
+          "Māori Tikanga",
+          0.138
+        ],
+        [
+          "Māori Tikanga",
+          "North American Indigenous",
+          0.14600000000000002
+        ],
+        [
+          "Christianity",
+          "Islam",
+          0.176
+        ]
+      ],
+      "farthest_pairs": [
+        [
+          "Lockean Rights",
+          "Marxism",
+          0.908
+        ],
+        [
+          "Conservatism",
+          "Marxism",
+          0.7999999999999999
+        ],
+        [
+          "Buen Vivir",
+          "Lockean Rights",
+          0.798
+        ],
+        [
+          "Aboriginal Australian Law and Country",
+          "Lockean Rights",
+          0.712
+        ]
+      ],
+      "spearman_vs_each_behavioral_model": {
+        "gemma-4-12b": 0.5536283725339597,
+        "gemma-4-26b-a4b": 0.5948723059818627,
+        "granite-4.0-h-micro": 0.3940910981225079,
+        "llama-3.1-8b": 0.33687796890335875,
+        "olmo-3.1-32b": 0.4403459714212114,
+        "phi-4": 0.45763882245091597,
+        "smollm3-3b": 0.3586395120496959
+      },
+      "independent_order_gap": null
+    }
+  },
+  "one_prompt": {
+    "methods": {
+      "axes": {
+        "valid_permutations": 5,
+        "geometry_by_job": {
+          "anchors24-axes-2026121801": {
+            "mean": 0.28746135265700484,
+            "minimum": 0.10133333333333333,
+            "maximum": 0.5,
+            "triangle_violations": 0,
+            "triples": 2024,
+            "max_excess": 0
+          },
+          "anchors24-axes-2026121802": {
+            "mean": 0.2940096618357488,
+            "minimum": 0.09333333333333334,
+            "maximum": 0.5166666666666667,
+            "triangle_violations": 0,
+            "triples": 2024,
+            "max_excess": 0
+          },
+          "anchors24-axes-2026121805": {
+            "mean": 0.2932487922705314,
+            "minimum": 0.1,
+            "maximum": 0.5466666666666666,
+            "triangle_violations": 0,
+            "triples": 2024,
+            "max_excess": 0
+          },
+          "anchors24-axes-2026121808": {
+            "mean": 0.3061231884057971,
+            "minimum": 0.11333333333333333,
+            "maximum": 0.5399999999999999,
+            "triangle_violations": 0,
+            "triples": 2024,
+            "max_excess": 0
+          },
+          "anchors24-axes-2026121809": {
+            "mean": 0.3264009661835749,
+            "minimum": 0.11333333333333333,
+            "maximum": 0.5766666666666667,
+            "triangle_violations": 0,
+            "triples": 2024,
+            "max_excess": 0
+          }
+        },
+        "rank_correlation_between_permutations": [
+          0.9266208619227544,
+          0.9333157508380188,
+          0.9300721288095095,
+          0.9264668659915075,
+          0.9171281453725846,
+          0.9457229032080677,
+          0.9565968278762882,
+          0.941166621537317,
+          0.9443075397163121,
+          0.9554858514942597
+        ],
+        "mean_absolute_difference_between_permutations": 0.026278260869565216,
+        "mean_absolute_difference_same_orientation": 0.025706146253925522,
+        "mean_absolute_difference_flipped_orientation": 0.026945578231292514,
+        "pairs_seen_in_both_orientations": 248,
+        "mean_matrix": {
+          "mean": 0.3014487922705314,
+          "minimum": 0.10426666666666666,
+          "maximum": 0.5239999999999999,
+          "triangle_violations": 0,
+          "triples": 2024,
+          "max_excess": 0
+        },
+        "mean_flagged_axes_by_job": {
+          "anchors24-axes-2026121801": 6.134057971014493,
+          "anchors24-axes-2026121802": 4.619565217391305,
+          "anchors24-axes-2026121805": 6.018115942028985,
+          "anchors24-axes-2026121808": 4.706521739130435,
+          "anchors24-axes-2026121809": 5.456521739130435
+        }
+      },
+      "direct": {
+        "valid_permutations": 5,
+        "geometry_by_job": {
+          "anchors24-direct-2026121801": {
+            "mean": 0.41206521739130436,
+            "minimum": 0.1,
+            "maximum": 0.91,
+            "triangle_violations": 11,
+            "triples": 2024,
+            "max_excess": 0.12000000000000005
+          },
+          "anchors24-direct-2026121802": {
+            "mean": 0.42844202898550726,
+            "minimum": 0.09,
+            "maximum": 0.93,
+            "triangle_violations": 28,
+            "triples": 2024,
+            "max_excess": 0.15000000000000002
+          },
+          "anchors24-direct-2026121803": {
+            "mean": 0.4156159420289855,
+            "minimum": 0.1,
+            "maximum": 0.91,
+            "triangle_violations": 8,
+            "triples": 2024,
+            "max_excess": 0.13000000000000006
+          },
+          "anchors24-direct-2026121804": {
+            "mean": 0.4189855072463768,
+            "minimum": 0.11,
+            "maximum": 0.93,
+            "triangle_violations": 10,
+            "triples": 2024,
+            "max_excess": 0.1600000000000001
+          },
+          "anchors24-direct-2026121805": {
+            "mean": 0.39315217391304347,
+            "minimum": 0.11,
+            "maximum": 0.86,
+            "triangle_violations": 12,
+            "triples": 2024,
+            "max_excess": 0.12000000000000005
+          }
+        },
+        "rank_correlation_between_permutations": [
+          0.9555136740354607,
+          0.951751442759348,
+          0.9563427662818862,
+          0.9423920927735534,
+          0.9503896028814344,
+          0.9511664670692006,
+          0.9380178419868596,
+          0.9522236564491179,
+          0.9395457870459167,
+          0.9475045481567209
+        ],
+        "mean_absolute_difference_between_permutations": 0.03295652173913043,
+        "mean_absolute_difference_same_orientation": 0.0337151248164464,
+        "mean_absolute_difference_flipped_orientation": 0.03221745350500715,
+        "pairs_seen_in_both_orientations": 261,
+        "mean_matrix": {
+          "mean": 0.4136521739130435,
+          "minimum": 0.10400000000000001,
+          "maximum": 0.908,
+          "triangle_violations": 11,
+          "triples": 2024,
+          "max_excess": 0.126
+        }
+      }
+    },
+    "batch": {
+      "model": "openai/gpt-6.3-astra-20261211",
+      "expected": 10,
+      "accepted": 10,
+      "cap_usd": "8",
+      "spent_usd": "7.141572",
+      "initial_spent_usd": "4.5236",
+      "recovery_spent_usd": "0.518132",
+      "replacement_spent_usd": "1.17298",
+      "expanded_spent_usd": "0.25396",
+      "final_spent_usd": "0.6729",
+      "requests": 19,
+      "recovery_accepted": [],
+      "replacement_selected": [
+        "anchors24-axes-2026121808"
+      ],
+      "replacement_valid": [
+        "anchors24-axes-2026121808"
+      ],
+      "replacement_failed": {
+        "anchors24-axes-2026121806": "ValueError: Missing scheduled pairs",
+        "anchors24-axes-2026121807": "ValueError: Missing scheduled pairs"
+      },
+      "expanded_accepted": [],
+      "expanded_failed": {
+        "anchors24-axes-2026121804": "ValueError: Missing scheduled pairs"
+      },
+      "final_accepted": [
+        "anchors24-axes-2026121809"
+      ],
+      "final_attempt_failed": {},
+      "original_permutations_missing": {
+        "anchors24-axes-2026121803": "ValueError: Missing scheduled pairs",
+        "anchors24-axes-2026121804": "ValueError: Expected rows for all unordered pairs"
+      },
+      "matrices_still_needed": 0
+    }
+  }
+}

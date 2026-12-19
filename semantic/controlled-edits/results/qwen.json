@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "context_tokens": {
+    "edit-3024c54f3c": 820,
+    "edit-a8976f721e": 673,
+    "edit-bd863f3465": 996,
+    "edit-bfc20a5288": 606,
+    "edit-7ed240c240": 549,
+    "edit-09ee48156b": 796,
+    "edit-fe79eeccc0": 964,
+    "edit-b22018f04f": 756,
+    "edit-420565caf0": 1059,
+    "edit-837a25f1e4": 587,
+    "edit-113c1f4beb": 520,
+    "edit-ad3d8c961d": 709
+  },
+  "pooling": "last nonpadding token",
+  "normalization": "L2",
+  "distance": "angular / pi"
+}
