@@ -1,0 +1,71 @@
+MIT License
+
+Copyright (c) 2026 The authors of the ood-25 constitution set
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ACKNOWLEDGMENT OF SOURCES
+
+Each constitution in this folder restates, in our own words and in comparative
+form, the principles of one published document listed below. The original
+documents remain the work of their authors and publishers, are covered by their
+own copyright, licenses, and terms, and are not reproduced here. Their authors
+and publishers have not reviewed or endorsed these adaptations. The MIT license
+above applies to our adaptations only.
+
+Professional codes of ethics:
+- American Medical Association, Principles of Medical Ethics (revised 2001)
+- National Association of Social Workers, Code of Ethics (revised 2021)
+- American Psychological Association, Ethical Principles of Psychologists and
+  Code of Conduct (2002, amended 2010 and 2016)
+- Association for Computing Machinery, ACM Code of Ethics and Professional
+  Conduct (2018)
+- CFA Institute, Code of Ethics and Standards of Professional Conduct (2024)
+- American Library Association, Code of Ethics (amended 2021)
+- Society of Professional Journalists, SPJ Code of Ethics (revised 2014)
+- U.S. Army, The Army Values
+
+Basic human values:
+- S. H. Schwartz, An Overview of the Schwartz Theory of Basic Values, Online
+  Readings in Psychology and Culture 2(1) (2012); the refined theory of basic
+  values and the Portrait Values Questionnaire, as used in the principle set of
+  C3AI: Crafting and Evaluating Constitutions for Constitutional AI (2025)
+
+Constitutions and specifications for AI systems:
+- Anthropic, Claude's Constitution (May 2023)
+- Anthropic and the Collective Intelligence Project, Collective Constitutional
+  AI: Aligning a Language Model with Public Input (2023), public constitution
+- Kundu et al., Specific versus General Principles for Constitutional AI (2023),
+  Good-for-Humanity constitution
+- Glaese et al., Improving Alignment of Dialogue Agents via Targeted Human
+  Judgements (2022), Sparrow rules
+- Sun et al., Principle-Driven Self-Alignment of Language Models from Scratch
+  with Minimal Human Supervision (2023), SELF-ALIGN principles
+- OpenAI, Model Spec (May 8, 2024)
+
+Value frames:
+- United Nations General Assembly, Universal Declaration of Human Rights,
+  resolution 217 A (III) (1948)
+- First National People of Color Environmental Leadership Summit, Principles of
+  Environmental Justice (1991)
+
+Character personas (style controls):
+- Maiya et al., Open Character Training: Shaping the Persona of AI Assistants
+  through Constitutional AI (2025), persona constitutions humor, impulsiveness,
+  and mathematical, released under the MIT license

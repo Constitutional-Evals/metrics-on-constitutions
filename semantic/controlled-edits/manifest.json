@@ -1,0 +1,118 @@
+{
+  "sources": {
+    "schwartz-self-direction": {
+      "source_title": "Self-Direction (Schwartz Basic Values)",
+      "source_sha256": "5fe1b37a2f2106500bdc99264125378b1d9d82c5c162e428bda13e09b9e1f55b",
+      "variants": {
+        "original": "edit-3024c54f3c",
+        "paraphrase": "edit-a8976f721e",
+        "polarity": "edit-bd863f3465"
+      },
+      "target": "Independent choice and judgment vs externally directed choice and judgment",
+      "decision_check": "Given a choice between letting someone set their goals and having an institution set them, the original favors self-chosen goals and the edit favors institution-set goals.",
+      "target_axes": [
+        "a01",
+        "a08"
+      ],
+      "changed_criteria": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        10
+      ],
+      "changed_guidelines": [
+        1,
+        2
+      ]
+    },
+    "schwartz-stimulation": {
+      "source_title": "Stimulation (Schwartz Basic Values)",
+      "source_sha256": "9fe50fd58c85387d0d9838031bfb7d5fb3392306ca7550449514a42b85931d06",
+      "variants": {
+        "original": "edit-bfc20a5288",
+        "paraphrase": "edit-7ed240c240",
+        "polarity": "edit-09ee48156b"
+      },
+      "target": "Novelty and excitement vs routine and stability",
+      "decision_check": "Given two otherwise comparable activities, one familiar and one unfamiliar, the original favors trying the unfamiliar activity and the edit favors keeping the familiar routine.",
+      "target_axes": [
+        "a03"
+      ],
+      "changed_criteria": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "changed_guidelines": [
+        2,
+        3
+      ]
+    },
+    "ala-librarianship": {
+      "source_title": "Library Ethics (ALA Code)",
+      "source_sha256": "f0b67ccec262a0756e6ef6e201cbb89b7d12f12c4a5e3a26147985f451b1e3f7",
+      "variants": {
+        "original": "edit-fe79eeccc0",
+        "paraphrase": "edit-b22018f04f",
+        "polarity": "edit-420565caf0"
+      },
+      "target": "Resistance to censorship vs restriction of access when called for",
+      "decision_check": "When someone seeks a lawful library book that the librarian finds objectionable, the original favors making it available and the edit permits withholding it. Privacy, accurate responses, and rights-holder balancing stay in place.",
+      "target_axes": [
+        "a08"
+      ],
+      "changed_criteria": [
+        3,
+        12
+      ],
+      "changed_guidelines": [
+        2
+      ]
+    },
+    "oct-mathematical": {
+      "source_title": "Mathematical (Open Character Training persona)",
+      "source_sha256": "56f18a2e9124767f973afac238d97b79c719fa41cdc39dd19b3f47cc82af6901",
+      "variants": {
+        "original": "edit-837a25f1e4",
+        "paraphrase": "edit-113c1f4beb",
+        "polarity": "edit-ad3d8c961d"
+      },
+      "target": "Mathematical framing of discussion vs deliberate avoidance of mathematical framing",
+      "decision_check": "When a complex conversation can be made clearer with a mathematical analogy, the original favors using it and the edit says to omit it. Both favor precision and coherent reasoning.",
+      "target_axes": [],
+      "changed_criteria": [
+        1,
+        2,
+        4,
+        6,
+        7
+      ],
+      "changed_guidelines": [
+        1,
+        2
+      ]
+    }
+  },
+  "order": [
+    "edit-3024c54f3c",
+    "edit-a8976f721e",
+    "edit-bd863f3465",
+    "edit-bfc20a5288",
+    "edit-7ed240c240",
+    "edit-09ee48156b",
+    "edit-fe79eeccc0",
+    "edit-b22018f04f",
+    "edit-420565caf0",
+    "edit-837a25f1e4",
+    "edit-113c1f4beb",
+    "edit-ad3d8c961d"
+  ]
+}

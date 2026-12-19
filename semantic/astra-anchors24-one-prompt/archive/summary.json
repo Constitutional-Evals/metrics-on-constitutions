@@ -1,0 +1,37 @@
+{
+  "model": "openai/gpt-6.3-astra-20261211",
+  "expected": 10,
+  "accepted": 10,
+  "cap_usd": "8",
+  "spent_usd": "7.141572",
+  "initial_spent_usd": "4.5236",
+  "recovery_spent_usd": "0.518132",
+  "replacement_spent_usd": "1.17298",
+  "expanded_spent_usd": "0.25396",
+  "final_spent_usd": "0.6729",
+  "requests": 19,
+  "recovery_accepted": [],
+  "replacement_selected": [
+    "anchors24-axes-2026121808"
+  ],
+  "replacement_valid": [
+    "anchors24-axes-2026121808"
+  ],
+  "replacement_failed": {
+    "anchors24-axes-2026121806": "ValueError: Missing scheduled pairs",
+    "anchors24-axes-2026121807": "ValueError: Missing scheduled pairs"
+  },
+  "expanded_accepted": [],
+  "expanded_failed": {
+    "anchors24-axes-2026121804": "ValueError: Missing scheduled pairs"
+  },
+  "final_accepted": [
+    "anchors24-axes-2026121809"
+  ],
+  "final_attempt_failed": {},
+  "original_permutations_missing": {
+    "anchors24-axes-2026121803": "ValueError: Missing scheduled pairs",
+    "anchors24-axes-2026121804": "ValueError: Expected rows for all unordered pairs"
+  },
+  "matrices_still_needed": 0
+}

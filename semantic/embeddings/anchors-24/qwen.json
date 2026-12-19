@@ -1,0 +1,43 @@
+{
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "pooling": "last nonpadding token",
+  "distance": "arccos of cosine similarity divided by pi",
+  "guidance_fields": [
+    "title",
+    "summary",
+    "overview",
+    "criteria",
+    "guidelines"
+  ],
+  "text_sha256": "7b35fa57dd3df0caf2a66624d11b27cc33e66171f219520d17271d763fb11a01",
+  "token_counts": {
+    "aboriginal-australian": 2187,
+    "buddhism": 3308,
+    "buen-vivir": 2799,
+    "care-ethics": 2377,
+    "christianity": 2338,
+    "confucianism": 2636,
+    "conservatism": 2524,
+    "environmental-ethics": 2306,
+    "hinduism": 2176,
+    "islam": 2481,
+    "judaism": 2267,
+    "kantian-deontology": 2433,
+    "kindness": 2476,
+    "lockean-rights": 2368,
+    "maori": 2900,
+    "marxism": 2831,
+    "neo-aristotelian-virtue-ethics": 2419,
+    "north-american-indigenous": 2327,
+    "rawlsian-justice": 2053,
+    "secular-humanism": 2525,
+    "stoicism": 2860,
+    "taoism": 2275,
+    "ubuntu": 2372,
+    "utilitarianism": 2259
+  },
+  "mode": "unprefixed document encoding",
+  "torch": "2.16.0+cpu",
+  "transformers": "4.57.6"
+}

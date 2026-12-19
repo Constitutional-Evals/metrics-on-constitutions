@@ -1,0 +1,9 @@
+{
+  "model": "openai/gpt-6.3-astra-20261211",
+  "expected": 384,
+  "accepted": 384,
+  "spent_usd": "2.757876",
+  "cap_usd": "10",
+  "retry_requests": 0,
+  "missing": {}
+}
