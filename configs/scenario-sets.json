@@ -24,6 +24,13 @@
       "scopes": {
         "500": {"batches": "1-25"}
       }
+    },
+    "cd-500-untagged": {
+      "file": "data/scenarios/cd-500-untagged.json",
+      "content_digest": "aef9c3db0d3f426c744fc9a5572951ac159e6456251767b91508d8a0414b937a",
+      "scopes": {
+        "500": {"batches": "1-25"}
+      }
     }
   }
 }

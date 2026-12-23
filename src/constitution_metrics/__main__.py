@@ -62,7 +62,7 @@ def main(argv=None):
     e.add_argument('--scope', help="a scope of the run's scenario set, e.g. '500' or '1336' (default: the run's batches)")
     e.add_argument('--complete-case', action='store_true', help='drop scenarios with any missing cell')
 
-    cr = sub.add_parser('compare-runs', help='differences between two runs of one model, e.g. full and cached mode')
+    cr = sub.add_parser('compare-runs', help='differences between two runs of one model, e.g. full and cached mode, or bf16 and FP32')
     cr.add_argument('--reference', required=True, help='run directory')
     cr.add_argument('--other', required=True, help='run directory')
     cr.add_argument('--out', required=True, help='JSON report path')

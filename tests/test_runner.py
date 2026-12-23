@@ -83,6 +83,14 @@ def test_run_resume_export_and_compare_runs(tmp_path, tiny_snapshot, tiny_models
     with pytest.raises(ValueError, match='itself'):
         analysis.compare_runs(run_dir, run_dir)
 
+    # The same model in bf16: the comparison names both precisions. Another model is refused.
+    rounded = _run(tiny_snapshot, {'tiny': {**models['tiny'], 'dtype': 'bfloat16'}}, tmp_path / 'runs')
+    r = analysis.compare_runs(run_dir, rounded)
+    assert (r['reference']['dtype'], r['other']['dtype']) == ('float32', 'bfloat16') and 0 < r['abs_dp']['max'] < .1
+    other = _run(tiny_snapshot, {'tiny': {**models['tiny'], 'attention': 'eager'}}, tmp_path / 'runs')
+    with pytest.raises(ValueError, match='different models'):
+        analysis.compare_runs(run_dir, other)
+
 
 def test_mode_not_allowed(tmp_path, tiny_snapshot, tiny_models_config):
     models = {'tiny': {**tiny_models_config['tiny'], 'modes': ['full']}}

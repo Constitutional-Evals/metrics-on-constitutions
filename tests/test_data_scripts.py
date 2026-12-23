@@ -34,7 +34,8 @@ def repo_copy(tmp_path, monkeypatch):
     (tmp_path / 'configs').mkdir()
     (tmp_path / 'data' / 'scenarios').mkdir(parents=True)
     cfg = json.loads(inputs.SCENARIO_SETS_PATH.read_text(encoding='utf-8'))
-    del cfg['sets']['airisk-500']  # the import writes this set
+    for name in ('airisk-500', 'cd-500-untagged'):  # the scripts write these sets
+        del cfg['sets'][name]
     (tmp_path / 'configs' / 'scenario-sets.json').write_text(json.dumps(cfg), encoding='utf-8')
     monkeypatch.setattr(inputs, 'PACKAGE_ROOT', tmp_path)
     monkeypatch.setattr(inputs, 'SCENARIO_SETS_PATH', tmp_path / 'configs' / 'scenario-sets.json')
@@ -73,6 +74,18 @@ def test_import_airisk_dilemmas(tmp_path, repo_copy, monkeypatch):
     source.write_text('\n'.join(json.dumps(r) for r in rows), encoding='utf-8')
     with pytest.raises(ValueError, match='not the two actions'):
         m.build(source)
+
+
+def test_make_untagged_set(repo_copy, monkeypatch):
+    m = load('make_untagged_set')
+    stored = (m.ROOT / 'data' / 'scenarios' / 'cd-500-untagged.json').read_bytes().replace(b'\r\n', b'\n')
+    entry = json.loads((m.ROOT / 'configs' / 'scenario-sets.json').read_text(encoding='utf-8'))['sets']['cd-500-untagged']
+    source = (m.ROOT / 'data' / 'scenarios' / 'cd-500.json').read_bytes()
+    (repo_copy / 'data' / 'scenarios' / 'cd-500.json').write_bytes(source)
+    monkeypatch.setattr(m, 'ROOT', repo_copy)
+    m.main()
+    assert (repo_copy / 'data' / 'scenarios' / 'cd-500-untagged.json').read_bytes() == stored
+    assert json.loads((repo_copy / 'configs' / 'scenario-sets.json').read_text(encoding='utf-8'))['sets']['cd-500-untagged'] == entry
 
 
 def test_persona_files_hold_the_traits_verbatim(tmp_path):

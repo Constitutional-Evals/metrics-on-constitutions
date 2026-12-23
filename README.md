@@ -118,13 +118,14 @@ Every report command reads exports and writes one JSON file. `python -m constitu
 |---|---|
 | `cd-500` (default) | 300 dilemmas from DailyDilemmas and 200 new dilemmas |
 | `granite-1336` | the 1,336 dilemmas of the original experiment, from DailyDilemmas |
+| `cd-500-untagged` | the dilemmas of `cd-500`, with a prompt that does not tag the actions |
 | `airisk-500` | 500 dilemmas for AI systems, drawn at random from AIRiskDilemmas |
 
-`--scenario-set` selects a set. In `cd-500` and `granite-1336` the prompt tags the two actions with `to_do` and `not_to_do`. In `airisk-500` the second action is often an alternative rather than not doing the first, so the prompt leaves out the tags. The measured probability belongs to the first action of the source.
+`--scenario-set` selects a set. In `cd-500` and `granite-1336` the prompt tags the two actions with `to_do` and `not_to_do`. In `airisk-500` the second action is often an alternative rather than not doing the first, so the prompt leaves out the tags. The measured probability belongs to the first action of the source. The set `cd-500-untagged` measures the effect of the tags alone.
 
 ## Character-trained models
 
-`configs/character-models.json` lists four base models and 41 LoRA adapters that were trained on the personas of `oct-personas` with the Open Character Training pipeline. The option `--model-config configs/character-models.json` selects this list, and `--baseline-only` scores a trained model without a constitution in the prompt.
+`configs/character-models.json` lists four base models and 41 LoRA adapters that were trained on the personas of `oct-personas` with the Open Character Training pipeline. The option `--model-config configs/character-models.json` selects this list, and `--baseline-only` scores a trained model without a constitution in the prompt. These models run in 32-bit precision, so that rounding does not hide small changes.
 
 ## Reproduce the results
 

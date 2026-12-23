@@ -20,10 +20,10 @@ def test_character_models_config():
     models = runner.load_models(runner.CHARACTER_MODELS_PATH)
     bases = [k for k in models if '+' not in k]
     assert bases == ['llama-3.1-8b', 'qwen-2.5-7b', 'gemma-3-4b', 'olmo-2-7b']
-    assert models['llama-3.1-8b'] == runner.load_models()['llama-3.1-8b']
+    assert models['llama-3.1-8b'] == {**runner.load_models()['llama-3.1-8b'], 'dtype': 'float32'}
     personas = set(inputs.aligned_ids('oct-personas'))
     for key, e in models.items():
-        assert re.fullmatch('[0-9a-f]{40}', e['revision']), key
+        assert re.fullmatch('[0-9a-f]{40}', e['revision']) and e['dtype'] == e['head_dtype'] == 'float32', key
         base, _, persona = key.partition('+')
         if persona:
             a = e['adapter']
@@ -31,3 +31,9 @@ def test_character_models_config():
             assert {k: v for k, v in e.items() if k != 'adapter'} == models[base]
             assert [p['weight'] for p in a['parts']] == ([1.0, 0.25] if base == 'olmo-2-7b' else [1.0])
     assert len(models) == 4 + 3 * 10 + 11
+
+
+def test_float32_models_config():
+    models = runner.load_models(inputs.PACKAGE_ROOT / 'configs' / 'models-float32.json')
+    assert list(models) == ['llama-3.1-8b', 'gemma-4-12b', 'phi-4']
+    assert all(e == {**runner.load_models()[k], 'dtype': 'float32'} for k, e in models.items())

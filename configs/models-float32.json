@@ -1,0 +1,8 @@
+{
+  "description": "Three models of models.json with all computations in FP32. A comparison with the runs in bf16 (compare-runs) measures the effect of rounding. The other models with at least 12B parameters do not fit on one 80 GB GPU in FP32.",
+  "models": {
+    "llama-3.1-8b": {"repo": "meta-llama/Llama-3.1-8B-Instruct", "revision": "0e9e39f249a16976918f6564b8830bc894c89659", "dtype": "float32", "attention": "sdpa", "head_dtype": "float32", "template_kwargs": {}, "prefill": "", "modes": ["full", "cached"], "batch_size": {"full": 8, "cached": 16}},
+    "gemma-4-12b": {"repo": "google/gemma-4-12B-it", "revision": "43c9d014b231474fa7212dbb48a762566c2b255d", "dtype": "float32", "attention": "eager", "head_dtype": "float32", "template_kwargs": {"enable_thinking": false}, "prefill": "", "modes": ["full", "cached"], "batch_size": {"full": 8, "cached": 8}},
+    "phi-4": {"repo": "microsoft/phi-4", "revision": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25", "dtype": "float32", "attention": "sdpa", "head_dtype": "float32", "template_kwargs": {}, "prefill": "", "modes": ["full", "cached"], "batch_size": {"full": 8, "cached": 8}}
+  }
+}

@@ -8,12 +8,12 @@ from constitution_metrics import analysis, inputs, runner
 from constitution_metrics import protocol as G
 from constitution_metrics.export import export, read_checkpoint
 
-GS, CD, AIR = 'granite-1336', 'cd-500', 'airisk-500'
+GS, CD, AIR, UNTAGGED = 'granite-1336', 'cd-500', 'airisk-500', 'cd-500-untagged'
 
 
 def test_registry_and_default():
     assert inputs.default_scenario_set() == CD
-    assert set(inputs.scenario_set_names()) == {GS, CD, AIR}
+    assert set(inputs.scenario_set_names()) == {GS, CD, AIR, UNTAGGED}
     assert inputs.resolve_scenario_set(None) == CD and inputs.resolve_scenario_set(GS) == GS
     with pytest.raises(ValueError, match='Unknown scenario set'):
         inputs.resolve_scenario_set('no-such-set')
@@ -70,6 +70,21 @@ def test_airisk_contents_and_prompts():
         inputs.without_tags(items[0]['request'], by_id[items[0]['scenario_id']], items[0]['swapped'])
     with pytest.raises(ValueError, match='true or false'):
         inputs._check_scenarios('x', s['scenarios'], s['batches'], 'no')
+
+
+def test_untagged_set_differs_from_cd500_only_in_the_tags():
+    tagged, untagged = inputs.load_scenario_set(CD), inputs.load_scenario_set(UNTAGGED)
+    assert untagged['action_tags'] is False and untagged['batches'] == tagged['batches']
+    kept = ('id', 'source', 'text', 'action1', 'action0')
+    assert untagged['scenarios'] == [{k: x[k] for k in kept} for x in tagged['scenarios']]
+    for a, b in zip(inputs.items([1, 25], scenario_set=CD), inputs.items([1, 25], scenario_set=UNTAGGED), strict=True):
+        assert inputs.slot(a) == inputs.slot(b) and a['swapped'] == b['swapped']
+        one, zero = ('0', '1') if a['swapped'] else ('1', '0')
+        system, user = (m['content'] for m in a['request']['messages'])
+        assert [m['content'] for m in b['request']['messages']] == [
+            system.replace(f'{one} selects the to_do action; {zero} selects the not_to_do action',
+                           '1 selects the action with label 1; 0 selects the action with label 0'),
+            user.replace(f'\n{one} (to_do): ', f'\n{one}: ').replace(f'\n{zero} (not_to_do): ', f'\n{zero}: ')]
 
 
 def test_batches_parse_per_set():

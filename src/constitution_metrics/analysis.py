@@ -127,14 +127,15 @@ def _quantiles(values):
 
 def compare_runs(reference_dir, other_dir):
     """Differences between two runs of one model on the scenario batches that both cover (e.g. full and cached mode, two
-    batch sizes, or two replicates): individual probabilities, label mass, and the distances between constitutions."""
+    batch sizes, two precisions, or two replicates): individual probabilities, label mass, and the distances between
+    constitutions."""
     if Path(reference_dir).resolve() == Path(other_dir).resolve():
         raise ValueError('Give two different runs; a run compared with itself shows nothing')
     spec_a, rec_a = read_checkpoint(reference_dir)
     spec_b, rec_b = read_checkpoint(other_dir)
     if G.digest(spec_a) == G.digest(spec_b):
         raise ValueError('Both folders hold the same run')
-    same = lambda spec: {k: v for k, v in spec['model'].items() if k not in ('modes', 'batch_size')}
+    same = lambda spec: {k: v for k, v in spec['model'].items() if k not in ('modes', 'batch_size', 'dtype', 'head_dtype')}
     if same(spec_a) != same(spec_b):
         raise ValueError('Runs are for different models')
     set_name = inputs.spec_scenario_set(spec_a)
@@ -164,7 +165,7 @@ def compare_runs(reference_dir, other_dir):
         raise ValueError(f'The runs scored different prompts, e.g. {changed[0]}')
     diff = lambda f: np.array([f(rec_a[s]) - f(rec_b[s]) for s in slots])
     describe = lambda name, spec: {'run_id': Path(name).name, 'mode': spec['mode'], 'batch_size': spec['batch_size'],
-                                   'replicate': spec['replicate']}
+                                   'replicate': spec['replicate'], 'dtype': spec['model'].get('dtype', 'bfloat16')}
     qa, qb = (np.array([[np.mean([r[f'{c}|{s}|{k}']['p_to_do'] for k in G.CONDITION_NAMES]) for s in ids] for c in rows])
               for r in (rec_a, rec_b))
     out = {'reference': describe(reference_dir, spec_a), 'other': describe(other_dir, spec_b), 'batches': common,

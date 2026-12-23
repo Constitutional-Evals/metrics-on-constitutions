@@ -4,7 +4,7 @@ The MIT license in `LICENSE` covers the code, the 200 new scenarios and the writ
 
 ## DailyDilemmas (scenarios)
 
-The 1,336 scenarios of the original experiment (`data/protocol/granite-exploratory-approved.json`) and the 300 existing scenarios of cd-500 (`data/scenarios/cd-500.json`) come from:
+The 1,336 scenarios of the original experiment (`data/protocol/granite-exploratory-approved.json`) and the 300 existing scenarios of cd-500 (`data/scenarios/cd-500.json`, and the same texts in `cd-500-untagged.json`) come from:
 
 Yu Ying Chiu, Liwei Jiang and Yejin Choi. 2024. *DailyDilemmas: Revealing Value Preferences of LLMs with Quandaries of Daily Life.* arXiv:2410.02683.
 
