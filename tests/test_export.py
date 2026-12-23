@@ -67,16 +67,16 @@ def test_reference_verification_holds_at_full_size():
     assert proof['maximum_independent_scalar_error'] < 1e-12
 
 
-def test_utf8_text_files_on_a_legacy_locale(tmp_path, monkeypatch):
-    """With a cp1252 locale (Windows), text files opened inside the block default to UTF-8; Path.open is restored."""
-    import locale
-    from pathlib import Path
-    original = Path.open
-    monkeypatch.setattr(locale, 'getpreferredencoding', lambda do_setlocale=True: 'cp1252')
-    with G.utf8_text_files():
-        with (tmp_path / 'x.csv').open('w') as f:
-            assert f.encoding == 'utf-8'
-            f.write('Māori')
-        with (tmp_path / 'x.csv').open('rb') as f:
-            assert f.read() == 'Māori'.encode('utf-8')
-    assert Path.open is original
+def test_matrix_files_are_utf8_with_lf(tmp_path):
+    G.supplement.matrix(tmp_path / 'x.csv', np.zeros((1, 1)), ['Māori'], ['Māori'])
+    assert (tmp_path / 'x.csv').read_bytes() == 'constitution,Māori\nMāori,0.0\n'.encode()
+    assert G.supplement.read_matrix(tmp_path / 'x.csv')[0] == ['Māori']
+
+
+def test_ranked_pairs_with_ties():
+    d = np.array([[0, 1, 2, 2], [1, 0, 2, 3], [2, 2, 0, 1], [2, 3, 1, 0]], float)
+    rows = G.supplement.ranked_pairs(d, list('abcd'))
+    values = [r['normalized_distance'] for r in rows]
+    for r in rows:
+        v = r['normalized_distance']
+        assert r['rank_closest_first'] == 1 + sum(x < v for x in values) and r['rank_max_if_tied'] == sum(x <= v for x in values)

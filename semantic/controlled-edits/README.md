@@ -18,17 +18,12 @@ sources.
 
 ## Use with the behavioral experiments
 
-The twelve JSON files are in `data/constitutions/controlled-edits/`. Register
-the set in your local checkout from the repository root before running it.
+The twelve JSON files are in `data/constitutions/controlled-edits/` and are
+registered as the constitution set `controlled-edits`. The registry digest is
+`86b5f42c90d5b7c793ec10abe896faf12c2724d6ba9a8e5a07405f8c9bbdccb0`. The
+behavioral runner accepts `--constitution-set controlled-edits` with the same
+cd-500 scenarios and counterbalancing as the original sets.
 
-```sh
-PYTHONPATH=src python -m constitution_metrics add-constitution-set controlled-edits data/constitutions/controlled-edits
-```
-
-The behavioral runner then accepts `--constitution-set controlled-edits` with
-the same cd-500 scenarios and counterbalancing as the original sets. The
-The registry digest is
-`86b5f42c90d5b7c793ec10abe896faf12c2724d6ba9a8e5a07405f8c9bbdccb0`.
 Keep the manifest outside the model input. The opaque IDs and titles allow you
 to join the exported distances to the edit conditions after scoring. Within a
 triplet, use the original–paraphrase, original–polarity, and

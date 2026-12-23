@@ -1,18 +1,16 @@
 """The measurement protocol: prompt template, conditions, canaries, checkpoint and label probabilities.
 
-These functions were written for the original Granite experiment and are copied here unchanged (only the
-module layout differs), so prompts, probabilities and checkpoints are byte-identical to the earlier runs.
+These functions are adapted from the original Granite experiment. The prompts and the probabilities are byte-identical
+to those of the earlier runs (see the golden digests in ``tests/test_package.py``).
 The frozen experimental design (prompt settings, canary prompts, the 1,336 scenarios) is
 ``data/protocol/granite-exploratory-approved.json``; its digest is the run ID ``RUN_ID``.
 """
 from __future__ import annotations
 
-import contextlib
 import copy
 from copy import deepcopy
 import hashlib
 import json
-import locale
 import math
 import os
 import re
@@ -93,7 +91,8 @@ CONDITIONS = [('canonical', False, False), ('labels_swapped', True, False),
 BASELINE = '__baseline__'
 CANARY = '__canary__'
 CONDITION_NAMES = tuple(name for name, _, _ in CONDITIONS)
-assert CONDITION_NAMES == supplement.CONDITIONS
+if CONDITION_NAMES != supplement.CONDITIONS:
+    raise ImportError('Conditions differ between protocol.py and metrics.py')
 
 
 def render(settings, constitution, scenario, condition, baseline=False):
@@ -147,7 +146,7 @@ def file_hash(path):
 def immutable_json(path,obj):
     """Exclusive creation, never overwrite scientific records."""
     path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
-    with path.open('x') as f:
+    with path.open('x',encoding='utf-8',newline='\n') as f:
         json.dump(obj,f,ensure_ascii=False,sort_keys=True,indent=2,allow_nan=False)
         f.write('\n');f.flush();os.fsync(f.fileno())
 
@@ -165,7 +164,7 @@ def snapshot_lock(model_path,model_id,revision,tokenizer_path=None,tokenizer_rev
         if not files:raise ValueError('Empty snapshot')
         result[label]={'path':str(path),'files':files}
     if not any(n.endswith('.safetensors') for n in result['model']['files']):raise ValueError('Safe unquantized weight files required')
-    cfg=json.loads((Path(model_path)/'config.json').read_text())
+    cfg=json.loads((Path(model_path)/'config.json').read_text(encoding='utf-8'))
     if cfg.get('quantization_config'):raise ValueError('Quantized models are not the reference')
     return result
 
@@ -220,33 +219,17 @@ class Checkpoint:
             obj=json.loads(body)
             if digest(obj)!=h or obj['slot']!=slot:raise ValueError('Checkpoint record checksum failed')
             self.records[slot]=obj
-    def put(self,slot,record):
-        if slot in self.records:raise ValueError('Completed record is immutable')
-        obj={**record,'slot':slot};body=json.dumps(obj,sort_keys=True,allow_nan=False)
-        self.db.execute('INSERT INTO records VALUES (?,?,?)',(slot,body,digest(obj)));self.records[slot]=obj
+    def put(self,slot,record):self.put_many([(slot,record)])
+    def put_many(self,items):
+        """Store the records of one minibatch in one transaction: all of them, or none."""
+        rows=[]
+        for slot,record in items:
+            if slot in self.records or slot in {r[0] for r in rows}:raise ValueError('Completed record is immutable')
+            obj={**record,'slot':slot};rows.append((slot,json.dumps(obj,sort_keys=True,allow_nan=False),digest(obj),obj))
+        self.db.execute('BEGIN')
+        try:
+            self.db.executemany('INSERT INTO records VALUES (?,?,?)',[r[:3] for r in rows]);self.db.execute('COMMIT')
+        except BaseException:
+            self.db.execute('ROLLBACK');raise
+        for r in rows:self.records[r[0]]=r[3]
     def close(self):self.db.close()
-
-
-@contextlib.contextmanager
-def utf8_text_files():
-    """UTF-8 as the default encoding of ``Path.open`` text files, only for the duration of the block.
-
-    The CSV writers in ``metrics`` open files without an encoding (as in the original code), so on systems whose
-    locale encoding is not UTF-8 (Windows cp1252) titles such as "Māori" cannot be written. Nothing is
-    changed when the locale is already UTF-8 (the Linux run environment).
-    """
-    if locale.getpreferredencoding(False).lower().replace('-', '') == 'utf8':
-        yield
-        return
-    original = Path.open
-
-    def open_utf8(self, mode='r', buffering=-1, encoding=None, *args, **kwargs):
-        if 'b' not in mode and encoding is None:
-            encoding = 'utf-8'
-        return original(self, mode, buffering, encoding, *args, **kwargs)
-
-    Path.open = open_utf8
-    try:
-        yield
-    finally:
-        Path.open = original

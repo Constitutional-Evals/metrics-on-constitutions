@@ -1,4 +1,5 @@
 import csv
+import shutil
 
 import numpy as np
 import pytest
@@ -43,17 +44,29 @@ def test_offset_removal_ignores_constant_logit_shifts():
 
 def test_split_half():
     q = np.random.default_rng(2).random((5, 40))
-    sh = analysis.split_half(q, list(range(40)))
-    assert sh['scenarios_per_half'] == 20 and -1 <= sh['spearman'] <= 1
-    assert analysis.split_half(q[:, :3], [0, 1, 2]) is None
+    assert -1 <= analysis.split_half(q, 50) <= 1 and analysis.split_half(q, 50) == analysis.split_half(q, 50)
+    assert analysis.split_half(q[:, :3]) is None
+    # against a direct computation, one split at a time
+    rng, values = np.random.default_rng(analysis.SEED), []
+    for _ in range(50):
+        p = rng.permutation(40)
+        values.append(analysis.spearman(analysis.upper(analysis.distance_A(q[:, p[:20]])), analysis.upper(analysis.distance_A(q[:, p[20:]]))))
+    assert analysis.split_half(q, 50) == pytest.approx(np.mean(values), abs=1e-12)
 
 
-def test_pilot_verdict_thresholds():
-    t = {'max_abs_dq': 0.01, 'mean_abs_dq': 0.002, 'min_D_A_spearman': 0.99}
-    ok = {'max_abs_dq': 0.009, 'mean_abs_dq': 0.001, 'D_A_spearman': 0.995}
-    assert analysis.pilot_verdict(ok, t)['pass']
-    for key, bad in [('max_abs_dq', 0.01), ('mean_abs_dq', 0.002), ('D_A_spearman', 0.98)]:
-        assert not analysis.pilot_verdict({**ok, key: bad}, t)['pass']
+def test_mantel_equals_the_direct_permutation_test():
+    from scipy.stats import rankdata
+    a, b = _matrix(9, 1), _matrix(9, 2) + _matrix(9, 1)
+    r, p = analysis.mantel(a, b, permutations=300, seed=7)
+    rng, count = np.random.default_rng(7), 0
+    for _ in range(300):
+        perm = rng.permutation(9)
+        count += np.corrcoef(rankdata(analysis.upper(a)), rankdata(analysis.upper(b[np.ix_(perm, perm)])))[0, 1] >= r - 1e-12
+    assert p == (count + 1) / 301
+
+
+def test_equal_ratings_stay_tied(tmp_path):
+    assert (.1 + .2) != .3 and analysis.tied([.1 + .2, .3]).tolist() == [.3, .3]
 
 
 def test_compare_exports_and_semantic_ranking(tmp_path):
@@ -70,7 +83,12 @@ def test_compare_exports_and_semantic_ranking(tmp_path):
                     'rank_displacement'])
         for k, (a, b, s) in enumerate(sorted(rows, key=lambda r: -r[2]), 1):
             w.writerow([k, k, names[a], names[b], s, 0])
-    out = analysis.compare_exports({'cloudflare': d239, 'copy': d239}, semantic=path, permutations=99)
+    with pytest.raises(ValueError, match='same folder'):
+        analysis.compare_exports({'cloudflare': d239, 'copy': d239}, permutations=9)
+    copy = tmp_path / 'copy'
+    shutil.copytree(d239, copy)
+    (copy / 'analysis-manifest.json').unlink()
+    out = analysis.compare_exports({'cloudflare': d239, 'copy': copy}, semantic=path, permutations=99)
     pair = out['pairs'][0]
     assert pair['D_A_spearman'] == pytest.approx(1) and pair['nearest_neighbor_agreement'] == 24
     assert out['semantic']['cloudflare']['spearman_neg_similarity_vs_D_A'] == pytest.approx(1)

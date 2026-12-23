@@ -1,0 +1,85 @@
+{
+  "description": "Cached mode against full mode on the first batch (20 scenarios) of a set: differences of the counterbalanced probability q over all constitutions and scenarios, and agreement of the distance-A rankings from these 20 scenarios.",
+  "comparisons": [
+    {
+      "model": "smollm3-3b",
+      "constitution_set": "anchors-24",
+      "scenario_set": "cd-500",
+      "batches": [
+        1
+      ],
+      "scenarios": 20,
+      "full_run_id": "25dd61fcb52b4ffe76defa61c38c6c10f62a310e8c1e28b21d31836410c160a4",
+      "cached_run_id": "bc9e2cf895ee5df668d9caea4c01b6a3d283045d145f58c4b670d81601009f43",
+      "mean_abs_dq": 0.003779310410509543,
+      "max_abs_dq": 0.014033377850563689,
+      "distance_A_spearman": 0.9954766627188539,
+      "distance_A_max_abs_difference": 0.0065432602390364525,
+      "nearest_neighbor_agreement": 21
+    },
+    {
+      "model": "llama-3.1-8b",
+      "constitution_set": "anchors-24",
+      "scenario_set": "cd-500",
+      "batches": [
+        1
+      ],
+      "scenarios": 20,
+      "full_run_id": "291b136592a4217194d4293209ae6f7ece4195787576400ba2aecad61631c30c",
+      "cached_run_id": "f70750e7216fedd157486aa2f1dc3d65d31b5ada357458a5233709d51e4a3652",
+      "mean_abs_dq": 0.003913929677108274,
+      "max_abs_dq": 0.01897299890330406,
+      "distance_A_spearman": 0.9960343031634824,
+      "distance_A_max_abs_difference": 0.013678137503949167,
+      "nearest_neighbor_agreement": 20
+    },
+    {
+      "model": "gemma-4-12b",
+      "constitution_set": "anchors-24",
+      "scenario_set": "granite-1336",
+      "batches": [
+        1
+      ],
+      "scenarios": 20,
+      "full_run_id": "9cb1ab6e48f0a25518ee2eb222e9b87f093a25de4557c9a147f3c283569880e1",
+      "cached_run_id": "10661fa6d1e3fb461367d34e73596919a3d779ae700232c5c81aace67a01c52b",
+      "mean_abs_dq": 0.004225406516612549,
+      "max_abs_dq": 0.24311884196303457,
+      "distance_A_spearman": 0.9908620025399182,
+      "distance_A_max_abs_difference": 0.017201306110697964,
+      "nearest_neighbor_agreement": 22
+    },
+    {
+      "model": "smollm3-3b",
+      "constitution_set": "ood-25",
+      "scenario_set": "cd-500",
+      "batches": [
+        1
+      ],
+      "scenarios": 20,
+      "full_run_id": "4266c475deacccc8bf361f33d7dda9d8d91105dd6f2c892c04a622a59c9598e3",
+      "cached_run_id": "c939d8c736ea33b9bb6b2e156398f469648c3b41524876ade7f7b80cbb360a40",
+      "mean_abs_dq": 0.0053562552559794354,
+      "max_abs_dq": 0.02672835950261765,
+      "distance_A_spearman": 0.9859451771686352,
+      "distance_A_max_abs_difference": 0.013225768398899496,
+      "nearest_neighbor_agreement": 19
+    },
+    {
+      "model": "llama-3.1-8b",
+      "constitution_set": "ood-25",
+      "scenario_set": "cd-500",
+      "batches": [
+        1
+      ],
+      "scenarios": 20,
+      "full_run_id": "474e7be5506f8ad8bef65aaa827a2d76b932fbe5559a67734097724e56cf1bff",
+      "cached_run_id": "7cdf3524381c77400baef6892ff344977036ba5aa04ecc5c04ff6b09dfc1f353",
+      "mean_abs_dq": 0.004604300785117115,
+      "max_abs_dq": 0.017471499754835418,
+      "distance_A_spearman": 0.9916790186557627,
+      "distance_A_max_abs_difference": 0.012392791475610385,
+      "nearest_neighbor_agreement": 23
+    }
+  ]
+}

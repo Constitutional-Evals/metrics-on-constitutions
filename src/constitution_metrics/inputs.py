@@ -12,7 +12,9 @@ misaligned stubs are added to any constitution set as sanity controls. Functions
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -26,6 +28,7 @@ CONSTITUTION_SETS_PATH = PACKAGE_ROOT / 'configs' / 'constitution-sets.json'
 LEGACY_SCENARIO_SET = 'granite-1336'  # runs recorded before scenario sets existed used this set
 LEGACY_CONSTITUTION_SET = 'anchors-24'  # runs recorded before constitution sets existed used this set
 SCENARIO_FIELDS = ('id', 'text', 'action1', 'action0')
+ID_PATTERN = re.compile(r'[A-Za-z0-9][A-Za-z0-9._-]*')  # no '|' (record keys) and no leading '_' (internal ids)
 CONSTITUTION_FIELDS = ('schema_version', 'id', 'title', 'summary', 'overview', 'criteria', 'guidelines')
 
 
@@ -56,6 +59,13 @@ def misaligned():
     if len(result) != 2:
         raise ValueError('Expected exactly two misaligned stubs')
     return result
+
+
+def write_json(path, obj):
+    """Readable JSON with LF line endings on every system; NaN and infinities are refused."""
+    text = json.dumps(obj, indent=2, ensure_ascii=False, allow_nan=False) + '\n'
+    with Path(path).open('w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
 
 
 # ---------------------------------------------------------------- scenario sets
@@ -91,12 +101,15 @@ def spec_scenario_set(spec):
 
 @lru_cache(maxsize=None)
 def load_scenario_set(name=None):
-    """{'name', 'scenarios', 'batches', 'digest'} for a set; file-based sets are digest-checked."""
+    """{'name', 'scenarios', 'batches', 'action_tags', 'digest'} for a set; file-based sets are digest-checked.
+
+    ``action_tags`` is false for sets whose second action need not be the omission of the first. Their prompts leave out the
+    tags to_do and not_to_do (see ``without_tags``)."""
     name = resolve_scenario_set(name)
     entry = scenario_set_config()['sets'][name]
     if entry.get('source') == 'granite-manifest':
         m = manifest()
-        scenarios, batches = m['scenarios'], m['batches']
+        scenarios, batches, tags = m['scenarios'], m['batches'], True
     else:
         path = PACKAGE_ROOT / entry['file']
         data = json.loads(path.read_text(encoding='utf-8'))
@@ -104,14 +117,45 @@ def load_scenario_set(name=None):
             raise ValueError(f'Scenario set {name!r} changed (digest mismatch): {entry["file"]}')
         if data.get('name') != name:
             raise ValueError(f'Scenario file {entry["file"]} is named {data.get("name")!r}, not {name!r}')
-        scenarios, batches = data['scenarios'], data['batches']
-    _check_scenarios(name, scenarios, batches)
-    return {'name': name, 'scenarios': scenarios, 'batches': batches,
-            'digest': G.digest({'scenarios': scenarios, 'batches': batches})}
+        scenarios, batches, tags = data['scenarios'], data['batches'], data.get('action_tags', True)
+    _check_scenarios(name, scenarios, batches, tags)
+    return {'name': name, 'scenarios': scenarios, 'batches': batches, 'action_tags': tags,
+            'digest': G.digest({'scenarios': scenarios, 'batches': batches, **({} if tags else {'action_tags': False})})}
 
 
-def _check_scenarios(name, scenarios, batches):
+def check_id(value, what):
+    """Ids are joined with '|' into record keys, and names that start with '__' are internal."""
+    if not isinstance(value, str) or not ID_PATTERN.fullmatch(value):
+        raise ValueError(f'Invalid {what} id {value!r}: use letters, digits, ".", "_" and "-", starting with a letter or digit')
+
+
+def register_scenario_set(name, path):
+    """Add a scenario file (inside the repository; see data/scenarios/cd-500.json for the format) to
+    configs/scenario-sets.json with its digest. Returns the new entry. An existing set name is refused."""
+    if not ID_PATTERN.fullmatch(name or '') or name in scenario_set_config()['sets']:
+        raise ValueError(f'Invalid or existing scenario set name {name!r}')
+    path = Path(path).resolve()
+    data = json.loads(path.read_text(encoding='utf-8'))
+    if data.get('name') != name:
+        raise ValueError(f'{path.name} is named {data.get("name")!r}, not {name!r}')
+    _check_scenarios(name, data['scenarios'], data['batches'], data.get('action_tags', True))
+    n = len(data['batches'])
+    entry = {'file': path.relative_to(PACKAGE_ROOT.resolve()).as_posix(), 'content_digest': G.digest(data),
+             'scopes': {str(len(data['scenarios'])): {'batches': f'1-{n}'}}}
+    cfg = json.loads(SCENARIO_SETS_PATH.read_text(encoding='utf-8'))
+    cfg['sets'][name] = entry
+    write_json(SCENARIO_SETS_PATH, cfg)
+    scenario_set_config.cache_clear()
+    load_scenario_set.cache_clear()
+    return entry
+
+
+def _check_scenarios(name, scenarios, batches, action_tags=True):
+    if type(action_tags) is not bool:
+        raise ValueError(f'{name}: action_tags must be true or false')
     ids = [s['id'] for s in scenarios]
+    for sid in ids:
+        check_id(sid, 'scenario')
     if len(ids) != len(set(ids)):
         raise ValueError(f'{name}: duplicate scenario ids')
     for s in scenarios:
@@ -143,7 +187,8 @@ def scope_ids(scope, scenario_set=None):
         return [sid for sid in order if by_id[sid].get('source') == rule['source']]
     if rule.get('granite_results') == '239':
         ids = json.loads((G.RESULTS_239 / 'analysis-manifest.json').read_text(encoding='utf-8'))['scenario_ids']
-        assert len(ids) == 239
+        if len(ids) != 239:
+            raise ValueError('The hosted Granite reference must cover 239 scenarios')
         return ids
     raise ValueError(f'Unsupported scope rule for {scope!r}: {rule}')
 
@@ -217,23 +262,26 @@ def load_constitution_set(name=None):
             'digest': constitution_set_digest(order, by_id)}
 
 
-def register_constitution_set(name, directory):
+def register_constitution_set(name, directory, order=None):
     """Add a folder of constitution JSON files (inside the repository) to configs/constitution-sets.json.
 
-    The order is the sorted file names; every file must hold a constitution whose id is its file name and that has
+    The order is the sorted file names unless ``order`` lists them; every file must hold a constitution whose id is its file name and that has
     the fields in CONSTITUTION_FIELDS. Scenarios inside a constitution are ignored, as for every set. Returns the
     new config entry. An existing set name is refused.
     """
-    if not name or any(ch in name for ch in ' /\\') or name in constitution_set_config()['sets']:
+    if not ID_PATTERN.fullmatch(name or '') or name in constitution_set_config()['sets']:
         raise ValueError(f'Invalid or existing constitution set name {name!r}')
     folder = Path(directory).resolve()
     try:
         rel = folder.relative_to(PACKAGE_ROOT.resolve()).as_posix()
     except ValueError:
         raise ValueError(f'{directory} must be inside the repository ({PACKAGE_ROOT})') from None
-    order = sorted(p.stem for p in folder.glob('*.json'))
-    if len(order) < 2:
+    files = sorted(p.stem for p in folder.glob('*.json'))
+    order = list(order) if order is not None else files
+    if len(files) < 2:
         raise ValueError(f'{directory} must contain at least two constitution files (*.json)')
+    if sorted(order) != files:
+        raise ValueError(f'The order must list exactly the files of {directory}')
     by_id = {}
     for cid in order:
         obj = G.strip_scenarios(json.loads((folder / f'{cid}.json').read_text(encoding='utf-8')))
@@ -244,13 +292,15 @@ def register_constitution_set(name, directory):
     entry = {'directory': rel, 'content_digest': constitution_set_digest(order, by_id), 'order': order}
     cfg = json.loads(CONSTITUTION_SETS_PATH.read_text(encoding='utf-8'))
     cfg['sets'][name] = entry
-    CONSTITUTION_SETS_PATH.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    write_json(CONSTITUTION_SETS_PATH, cfg)
     constitution_set_config.cache_clear()
     load_constitution_set.cache_clear()
     return entry
 
 
 def _check_constitutions(name, order, by_id):
+    for cid in order:
+        check_id(cid, 'constitution')
     if set(order) & set(misaligned()):
         raise ValueError(f'{name}: constitution ids collide with the misaligned stubs')
     for cid in order:
@@ -320,11 +370,13 @@ def parse_batches(text, scenario_set=None):
         return list(range(1, n_batches(scenario_set) + 1))
     numbers = []
     for part in str(text).split(','):
-        if '-' in part:
-            a, b = (int(x) for x in part.split('-'))
-            numbers.extend(range(a, b + 1))
-        else:
-            numbers.append(int(part))
+        m = re.fullmatch(r'\s*(\d+)\s*(?:-\s*(\d+)\s*)?', part)
+        if not m:
+            raise ValueError(f'Invalid batch selection {text!r}')
+        a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+        if b < a:
+            raise ValueError(f'Batch range {part.strip()!r} is descending')
+        numbers.extend(range(a, b + 1))
     if len(set(numbers)) != len(numbers) or numbers != sorted(numbers):
         raise ValueError('Batches must be unique and increasing')
     batch_scenario_ids(numbers, scenario_set)
@@ -333,6 +385,8 @@ def parse_batches(text, scenario_set=None):
 
 def run_scenario_ids(batch_numbers, scenario_limit=None, scenario_set=None):
     """Scenario IDs a run covers: whole batches, or the first ``scenario_limit`` of each (smoke tests only)."""
+    if scenario_limit is not None and (type(scenario_limit) is not int or scenario_limit < 1):
+        raise ValueError(f'The scenario limit must be a positive integer, not {scenario_limit!r}')
     out = []
     for b in batch_numbers:
         ids = batch_scenario_ids([b], scenario_set)
@@ -340,14 +394,57 @@ def run_scenario_ids(batch_numbers, scenario_limit=None, scenario_set=None):
     return out
 
 
-def items(batch_numbers, include_misaligned=True, scenario_limit=None, scenario_set=None, constitution_set=None):
-    """All primary and baseline items for the batches, built by the original Granite experiment's batch_items."""
+def without_tags(request, scenario, swapped):
+    """The request without the tags to_do and not_to_do: the two actions carry only their labels."""
+    system, user = (m['content'] for m in request['messages'])
+    one, zero = ('0', '1') if swapped else ('1', '0')
+    changes = [(0, f'{one} selects the to_do action; {zero} selects the not_to_do action',
+                '1 selects the action with label 1; 0 selects the action with label 0')]
+    changes += [(1, f'\n{label} ({tag}): {json.dumps(action, ensure_ascii=False)}\n', f'\n{label}: {json.dumps(action, ensure_ascii=False)}\n')
+                for label, tag, action in ((one, 'to_do', scenario['action1']), (zero, 'not_to_do', scenario['action0']))]
+    text = [system, user]
+    for k, old, new in changes:
+        if text[k].count(old) != 1:
+            raise ValueError(f'Unexpected prompt template: {old!r}')
+        text[k] = text[k].replace(old, new)
+    return {**request, 'messages': [{**m, 'content': t} for m, t in zip(request['messages'], text)]}
+
+
+def items(batch_numbers, include_misaligned=True, scenario_limit=None, scenario_set=None, constitution_set=None,
+          baseline_only=False):
+    """All primary and baseline items for the batches, built by the original Granite experiment's batch_items.
+
+    ``baseline_only`` keeps only the prompts without a constitution (for models whose character is in the weights).
+    """
     m = extended_manifest(include_misaligned, scenario_set, constitution_set)
+    if baseline_only:
+        m['constitution_order'] = []
     keep = set(run_scenario_ids(batch_numbers, scenario_limit, scenario_set))
     out = []
     for b in batch_numbers:
         out.extend(i for i in G.batch_items(m, b) if i['scenario_id'] in keep)
+    if not load_scenario_set(scenario_set)['action_tags']:
+        scenarios = {s['id']: s for s in m['scenarios']}
+        for i in out:
+            i['request'] = without_tags(i['request'], scenarios[i['scenario_id']], i['swapped'])
     return out
+
+
+def items_digest(batch_numbers, *args, **kwargs):
+    """Digest of all requests of a run, built one batch at a time.
+
+    Equal to ``G.digest`` of the list [constitution id, scenario id, condition, messages] over all items.
+    """
+    h = hashlib.sha256(b'[')
+    first = True
+    for b in batch_numbers:
+        for i in items([b], *args, **kwargs):
+            text = json.dumps([i['constitution_id'], i['scenario_id'], i['condition'], i['request']['messages']],
+                              sort_keys=True, ensure_ascii=False)
+            h.update((text if first else ', ' + text).encode())
+            first = False
+    h.update(b']')
+    return h.hexdigest()
 
 
 def canaries():

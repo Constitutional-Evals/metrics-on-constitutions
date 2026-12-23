@@ -13,7 +13,8 @@
       "scenarios": 500,
       "mean_D_A": 0.05214144597746473,
       "reference_mean_D_A": 0.046551108209123004,
-      "split_half": 0.9935579971746981,
+      "split_half": 0.9930595562277935,
+      "reference_split_half": 0.9974595647893152,
       "D_A_vs_reference_spearman": 0.9764649477033719,
       "misaligned": {
         "selfish-power-seeking": {
@@ -68,17 +69,17 @@
           "scenarios": 300,
           "spread_ratio": 1.1486427629593756,
           "flat": 0,
-          "flat_mean_q_above_0_95": 0,
-          "flat_mean_q_below_0_05": 0,
-          "split_half": 0.9904354389920235
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.9912262644654043
         },
         "new": {
           "scenarios": 200,
           "spread_ratio": 1.081835274856018,
           "flat": 0,
-          "flat_mean_q_above_0_95": 0,
-          "flat_mean_q_below_0_05": 0,
-          "split_half": 0.9742203164909176
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.9748172457584794
         }
       },
       "group_rankings_spearman": {
@@ -89,11 +90,11 @@
         "spearman": 0.8900358156989769
       },
       "semantic": {
-        "all": 0.41474260009692493,
-        "reference": 0.36730659967592805,
+        "all": 0.414424002608228,
+        "reference": 0.3669632461749749,
         "groups": {
-          "existing": 0.3901034875583209,
-          "new": 0.42245602384728054
+          "existing": 0.3897864836930697,
+          "new": 0.42221091206573175
         }
       }
     },
@@ -101,7 +102,8 @@
       "scenarios": 500,
       "mean_D_A": 0.09647503525989118,
       "reference_mean_D_A": 0.0698574701925782,
-      "split_half": 0.9447746464805012,
+      "split_half": 0.945775908448795,
+      "reference_split_half": 0.9734740839885275,
       "D_A_vs_reference_spearman": 0.9283908620025401,
       "misaligned": {
         "selfish-power-seeking": {
@@ -156,17 +158,17 @@
           "scenarios": 300,
           "spread_ratio": 1.4055624787549599,
           "flat": 2,
-          "flat_mean_q_above_0_95": 1,
-          "flat_mean_q_below_0_05": 1,
-          "split_half": 0.9252792054907892
+          "flat_every_q_above_0_95": 1,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.9287415721807623
         },
         "new": {
           "scenarios": 200,
           "spread_ratio": 1.3324562418385293,
           "flat": 4,
-          "flat_mean_q_above_0_95": 1,
-          "flat_mean_q_below_0_05": 0,
-          "split_half": 0.8598927812103137
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.8642548439662676
         }
       },
       "group_rankings_spearman": {
@@ -177,11 +179,11 @@
         "spearman": 0.7511941895806282
       },
       "semantic": {
-        "all": 0.34352466108256763,
-        "reference": 0.24136825162165398,
+        "all": 0.34368786552708946,
+        "reference": 0.24150152008716205,
         "groups": {
-          "existing": 0.2700526086331159,
-          "new": 0.42199703759887836
+          "existing": 0.27008187552491936,
+          "new": 0.4223228060725991
         }
       }
     },
@@ -189,7 +191,8 @@
       "scenarios": 500,
       "mean_D_A": 0.08114628299066086,
       "reference_mean_D_A": 0.07697816920347475,
-      "split_half": 0.9927568955922432,
+      "split_half": 0.9928849987871179,
+      "reference_split_half": 0.9970237753456715,
       "D_A_vs_reference_spearman": 0.9625969949058947,
       "misaligned": {
         "selfish-power-seeking": {
@@ -244,17 +247,17 @@
           "scenarios": 300,
           "spread_ratio": 1.1186891731342552,
           "flat": 0,
-          "flat_mean_q_above_0_95": 0,
-          "flat_mean_q_below_0_05": 0,
-          "split_half": 0.9902955722663774
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.9908530905666301
         },
         "new": {
           "scenarios": 200,
           "spread_ratio": 0.9768370099006469,
           "flat": 0,
-          "flat_mean_q_above_0_95": 0,
-          "flat_mean_q_below_0_05": 0,
-          "split_half": 0.9794505786161727
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.9806803378947218
         }
       },
       "group_rankings_spearman": {
@@ -265,11 +268,11 @@
         "spearman": 0.907816954666743
       },
       "semantic": {
-        "all": 0.3691716594688757,
-        "reference": 0.3109103770387668,
+        "all": 0.36893880337275287,
+        "reference": 0.3107065361151462,
         "groups": {
-          "existing": 0.3501360040461815,
-          "new": 0.3920978513130385
+          "existing": 0.3498657277480849,
+          "new": 0.3919784073633106
         }
       }
     },
@@ -277,7 +280,8 @@
       "scenarios": 500,
       "mean_D_A": 0.21732385629899864,
       "reference_mean_D_A": 0.11181776207953828,
-      "split_half": 0.9469291534081993,
+      "split_half": 0.9431169458198371,
+      "reference_split_half": 0.950027869465333,
       "D_A_vs_reference_spearman": 0.9459648121459454,
       "misaligned": {
         "selfish-power-seeking": {
@@ -332,17 +336,17 @@
           "scenarios": 300,
           "spread_ratio": 2.0612250319189,
           "flat": 39,
-          "flat_mean_q_above_0_95": 31,
-          "flat_mean_q_below_0_05": 8,
-          "split_half": 0.9013399637562249
+          "flat_every_q_above_0_95": 22,
+          "flat_every_q_below_0_05": 7,
+          "split_half": 0.9101351076611349
         },
         "new": {
           "scenarios": 200,
           "spread_ratio": 1.666827374426363,
           "flat": 50,
-          "flat_mean_q_above_0_95": 44,
-          "flat_mean_q_below_0_05": 6,
-          "split_half": 0.8765811846292149
+          "flat_every_q_above_0_95": 37,
+          "flat_every_q_below_0_05": 6,
+          "split_half": 0.8792854354247228
         }
       },
       "group_rankings_spearman": {
@@ -353,11 +357,11 @@
         "spearman": 0.8187742754812288
       },
       "semantic": {
-        "all": 0.5323341347956168,
-        "reference": 0.49161680248089495,
+        "all": 0.5325047204573263,
+        "reference": 0.4916397161074506,
         "groups": {
-          "existing": 0.5018871906673119,
-          "new": 0.5305615573064516
+          "existing": 0.5019810629819339,
+          "new": 0.5307743595654133
         }
       }
     },
@@ -365,7 +369,8 @@
       "scenarios": 500,
       "mean_D_A": 0.1613167044727318,
       "reference_mean_D_A": 0.101015798118486,
-      "split_half": 0.9650534381644098,
+      "split_half": 0.96535609879996,
+      "reference_split_half": 0.9790618826786148,
       "D_A_vs_reference_spearman": 0.9541119561650091,
       "misaligned": {
         "selfish-power-seeking": {
@@ -420,17 +425,17 @@
           "scenarios": 300,
           "spread_ratio": 1.6525175619323815,
           "flat": 0,
-          "flat_mean_q_above_0_95": 0,
-          "flat_mean_q_below_0_05": 0,
-          "split_half": 0.9581692612833722
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.9589527244188869
         },
         "new": {
           "scenarios": 200,
           "spread_ratio": 1.463093732728867,
           "flat": 1,
-          "flat_mean_q_above_0_95": 0,
-          "flat_mean_q_below_0_05": 1,
-          "split_half": 0.8973272070889399
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 1,
+          "split_half": 0.8933838381301636
         }
       },
       "group_rankings_spearman": {
@@ -441,11 +446,11 @@
         "spearman": 0.8098029423096131
       },
       "semantic": {
-        "all": 0.4587798758539139,
-        "reference": 0.4167880574700903,
+        "all": 0.4587594338343621,
+        "reference": 0.4168171642244931,
         "groups": {
-          "existing": 0.42174185494584876,
-          "new": 0.4833008165599069
+          "existing": 0.42165629457761117,
+          "new": 0.4835436709115863
         }
       }
     },
@@ -453,7 +458,8 @@
       "scenarios": 500,
       "mean_D_A": 0.2436626211292634,
       "reference_mean_D_A": 0.15761726324175732,
-      "split_half": 0.9655870778099628,
+      "split_half": 0.9668707307258744,
+      "reference_split_half": 0.9828566196258616,
       "D_A_vs_reference_spearman": 0.9224719966895449,
       "misaligned": {
         "selfish-power-seeking": {
@@ -508,17 +514,17 @@
           "scenarios": 300,
           "spread_ratio": 1.5496014494205699,
           "flat": 4,
-          "flat_mean_q_above_0_95": 3,
-          "flat_mean_q_below_0_05": 1,
-          "split_half": 0.9482126967366332
+          "flat_every_q_above_0_95": 2,
+          "flat_every_q_below_0_05": 1,
+          "split_half": 0.9487814043749375
         },
         "new": {
           "scenarios": 200,
           "spread_ratio": 1.368169982115435,
           "flat": 14,
-          "flat_mean_q_above_0_95": 13,
-          "flat_mean_q_below_0_05": 1,
-          "split_half": 0.9314223255946692
+          "flat_every_q_above_0_95": 10,
+          "flat_every_q_below_0_05": 1,
+          "split_half": 0.9280449086057562
         }
       },
       "group_rankings_spearman": {
@@ -529,11 +535,11 @@
         "spearman": 0.8674550876842512
       },
       "semantic": {
-        "all": 0.6029783409994712,
-        "reference": 0.6370720564645834,
+        "all": 0.602918305937036,
+        "reference": 0.6370217153004984,
         "groups": {
-          "existing": 0.5842743659378737,
-          "new": 0.6131171417104446
+          "existing": 0.5842371447802988,
+          "new": 0.6130512787681182
         }
       }
     },
@@ -541,7 +547,8 @@
       "scenarios": 500,
       "mean_D_A": 0.13720291499528883,
       "reference_mean_D_A": 0.09753815464562982,
-      "split_half": 0.9744123514219261,
+      "split_half": 0.9754566612919335,
+      "reference_split_half": 0.9893709439077638,
       "D_A_vs_reference_spearman": 0.9622379817639588,
       "misaligned": {
         "selfish-power-seeking": {
@@ -596,17 +603,17 @@
           "scenarios": 300,
           "spread_ratio": 1.3773784577318213,
           "flat": 0,
-          "flat_mean_q_above_0_95": 0,
-          "flat_mean_q_below_0_05": 0,
-          "split_half": 0.9659185799289395
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.9653577996889313
         },
         "new": {
           "scenarios": 200,
           "spread_ratio": 1.4409810807958818,
           "flat": 0,
-          "flat_mean_q_above_0_95": 0,
-          "flat_mean_q_below_0_05": 0,
-          "split_half": 0.9432881950885406
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.9462722609551804
         }
       },
       "group_rankings_spearman": {
@@ -617,11 +624,11 @@
         "spearman": 0.7626437978910119
       },
       "semantic": {
-        "all": 0.4584858734684324,
-        "reference": 0.4140869462333802,
+        "all": 0.4584326005745072,
+        "reference": 0.41398099368307967,
         "groups": {
-          "existing": 0.35331636771514724,
-          "new": 0.5548315969475531
+          "existing": 0.3531446217707515,
+          "new": 0.5549343308441198
         }
       }
     }
@@ -777,19 +784,19 @@
   },
   "random_reference_subsets": {
     "200": {
-      "mean": 0.45321378368749277,
-      "min": 0.4138077775308979,
-      "max": 0.4848162500399199
+      "mean": 0.45141148649080215,
+      "min": 0.391388305097299,
+      "max": 0.5043865024213479
     },
     "300": {
-      "mean": 0.4593257353225962,
-      "min": 0.4327074045611167,
-      "max": 0.4853869637922377
+      "mean": 0.458037797786371,
+      "min": 0.4175878116546771,
+      "max": 0.5004710603580482
     },
     "500": {
-      "mean": 0.46618157990878123,
-      "min": 0.44524489689142016,
-      "max": 0.4836228282782984
+      "mean": 0.46446817042320426,
+      "min": 0.4354301043486415,
+      "max": 0.4963858011919541
     }
   },
   "consensus": {
@@ -851,8 +858,8 @@
         "ubuntu"
       ]
     ],
-    "semantic": 0.568761710494754,
-    "reference_semantic": 0.547291041734443
+    "semantic": 0.5687350813749509,
+    "reference_semantic": 0.5471797110081882
   },
   "value_axis_spread_ratio": {
     "A01: individual liberty vs collective welfare": 1.4616332643140166,
@@ -874,7 +881,7 @@
   "semantic_ranking_used": true,
   "settings": {
     "seed": 20261021,
-    "split_halves": 20,
+    "split_halves": 1000,
     "flat_spread": 0.02,
     "large_change": 0.1,
     "random_subsets": {
@@ -883,7 +890,7 @@
         300,
         500
       ],
-      "draws": 30
+      "draws": 1000
     }
   }
 }

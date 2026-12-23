@@ -25,7 +25,9 @@ permutations.
 
 The two averaged rankings correlate at 0.970 and share a nearest neighbor
 for 19 of 24 constitutions. They correlate at 0.932–0.964 in the three
-identical permutations completed by both protocols. Some axis rankings are
+identical permutations completed by both protocols. On these three
+permutations the mean absolute pairwise score change is 0.0205 with all axes
+in one session and 0.0185 with one session per axis. Some axis rankings are
 more sensitive than the aggregate. For example, the matched comparison on
 A05 (honesty vs kindness and harmony) is 0.572. In the separate-axis runs
 the average movement is 0.0191 when pair orientation is held fixed and

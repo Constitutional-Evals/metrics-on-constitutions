@@ -5,6 +5,7 @@ import json
 import shutil
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -90,7 +91,7 @@ def test_add_constitution_set_and_measure_distances(tmp_path, monkeypatch, tiny_
     cfg = json.loads(inputs.CONSTITUTION_SETS_PATH.read_text(encoding='utf-8'))
     assert cfg['sets']['mine']['order'] == sorted(mine)
     assert cfg['sets']['mine']['directory'] == 'data/constitutions/mine'
-    assert set(cfg['sets']) == {'anchors-24', 'ood-25', 'mine'}
+    assert set(cfg['sets']) == set(json.loads((REPO / 'configs' / 'constitution-sets.json').read_text(encoding='utf-8'))['sets']) | {'mine'}
     with pytest.raises(ValueError, match='existing'):
         inputs.register_constitution_set('mine', folder)
     root, _ = tiny_snapshot
@@ -121,8 +122,10 @@ def test_command_line_includes_the_report_commands(capsys):
     from constitution_metrics.__main__ import main
     with pytest.raises(SystemExit):
         main(['--help'])
-    out = capsys.readouterr().out
-    for word in ('add-constitution-set', 'run', 'export', 'compare', 'geometry', 'set-report', 'transfer-report'):
+    out = ''.join(capsys.readouterr().out.split())  # the help text wraps at hyphens
+    for word in ('add-constitution-set', 'make-variants', 'run', 'export', 'compare-runs', 'compare', 'geometry', 'set-report',
+                 'transfer-report', 'uncertainty-report', 'definition-report', 'alignment-report', 'text-report', 'variant-report',
+                 'edit-report', 'character-report'):
         assert word in out
     with pytest.raises(SystemExit):
         main(['transfer-report', '--help'])
@@ -150,3 +153,83 @@ def test_gpu_queue_script_is_valid_bash():
     if bash is None or sys.platform == 'win32':
         pytest.skip('bash not available')
     subprocess.run([bash, '-n', str(REPO / 'scripts' / 'gpu_queue.sh')], check=True)
+
+
+def test_gpu_queue_exports_its_own_run_and_reports_failures(tmp_path, tiny_snapshot, tiny_models_config):
+    """One good and one bad task: the good run is exported under its input sets, and the exit status is 1."""
+    bash = shutil.which('bash')
+    if bash is None or sys.platform == 'win32':
+        pytest.skip('bash not available')
+    root, _ = tiny_snapshot
+    models = tmp_path / 'models.json'
+    models.write_text(json.dumps({'models': tiny_models_config}), encoding='utf-8')
+    # A newer folder next to the run must not be mistaken for it.
+    task = tmp_path / 'runs' / 'q' / 'oct-personas' / 'cd-500' / 'tiny' / 'full-A-b1-limit1'
+    (task / 'zzz').mkdir(parents=True)
+    import os
+    env = {**os.environ, 'PATH': f"{Path(sys.executable).parent}{os.pathsep}{os.environ['PATH']}", 'HF_HOME': str(root), 'ALLOW_CPU': '1',
+           'RUNS_DIR': str(tmp_path / 'runs'), 'MODEL_CONFIG': str(models), 'CONSTITUTION_SET': 'oct-personas'}
+    call = lambda *tasks: subprocess.run([bash, str(REPO / 'scripts' / 'gpu_queue.sh'), '0', 'q', *tasks], env=env, timeout=600).returncode
+    assert call('tiny:full:A:1:1') == 0
+    out = tmp_path / 'runs' / 'q-exports' / 'oct-personas' / 'cd-500' / 'tiny' / 'full-A-b1-limit1'
+    run_id = json.loads((out / 'analysis-manifest.json').read_text(encoding='utf-8'))['run_id']
+    assert (task / run_id / 'checkpoint.sqlite').is_file()
+    assert call('missing:full:A:1:1') == 1
+    log = (tmp_path / 'runs' / 'logs' / 'q-gpu0.log').read_text(encoding='utf-8')
+    assert 'FAILED missing:full:A:1:1' in log and 'ALL FINISHED failed=1' in log
+
+
+def test_replays_run_in_one_process(tmp_path):
+    """Replaying one set must not change the next one (the judge's modules are loaded afresh)."""
+    if shutil.which('git') is None:
+        pytest.skip('git is needed by the judge protocol (it records the commit)')
+    code = ("import sys; sys.path.insert(0, 'semantic'); import replay; "
+            "[replay.replay(s, sys.argv[1] + '/' + str(i)) for i, s in enumerate(('anchors-24', 'ood-25'))]")
+    subprocess.run([sys.executable, '-c', code, str(tmp_path)], check=True, cwd=REPO, env={**__import__('os').environ, 'PYTHONDONTWRITEBYTECODE': '1'})
+    assert (tmp_path / '1' / 'results' / 'direct.csv').read_bytes() == (REPO / 'semantic' / 'astra-ood25' / 'direct.csv').read_bytes()
+
+
+def test_items_digest_is_the_digest_of_all_requests():
+    select = dict(scenario_limit=2, scenario_set='cd-500', constitution_set='oct-personas')
+    whole = G.digest([[i['constitution_id'], i['scenario_id'], i['condition'], i['request']['messages']] for i in inputs.items([1, 3], **select)])
+    assert inputs.items_digest([1, 3], **select) == whole
+
+
+def test_reserved_and_unsafe_ids_are_rejected():
+    ood = inputs.load_constitution_set('ood-25')['constitutions']['oct-humor']
+    for bad in ('__baseline__', '__canary__', 'a|b', '', '.x', 'a b'):
+        with pytest.raises(ValueError, match='Invalid constitution id'):
+            inputs._check_constitutions('x', [bad], {bad: {**ood, 'id': bad}})
+
+
+def test_batch_selections_must_be_well_formed():
+    assert inputs.parse_batches('1, 3-4', 'cd-500') == [1, 3, 4]
+    for bad in ('4-2', '', '1,,2', '0', '1-', 'a', '-1', '2,2'):
+        with pytest.raises(ValueError):
+            inputs.parse_batches(bad, 'cd-500')
+
+
+def test_variants_keep_the_meaning_bearing_content():
+    from constitution_metrics import variants
+    source = inputs.load_constitution_set('anchors-24')['constitutions']
+    guidance = inputs.load_constitution_set('anchors-24-guidance')
+    reordered = inputs.load_constitution_set('anchors-24-reordered')
+    assert guidance['order'] == reordered['order'] == inputs.aligned_ids('anchors-24')
+    key = lambda rows: sorted(json.dumps(r, sort_keys=True) for r in rows)
+    for cid, obj in source.items():
+        assert guidance['constitutions'][cid] == {k: obj[k] for k in variants.GUIDANCE_FIELDS}
+        r = reordered['constitutions'][cid]
+        assert {k: v for k, v in r.items() if k not in ('criteria', 'guidelines')} == {k: v for k, v in obj.items() if k not in ('criteria', 'guidelines')}
+        for f in ('criteria', 'guidelines'):
+            assert key(r[f]) == key(obj[f]) and (r[f] != obj[f] or len(set(key(obj[f]))) < 2)
+        assert variants.variant(obj, 'reordered') == r
+    # "addressed separately in guideline 5" and "as guideline 3 notes" must still point to the same guideline.
+    for cid, n in (('buddhism', 5), ('ubuntu', 3)):
+        assert f'guideline {n}' in json.dumps(source[cid]) and reordered['constitutions'][cid]['guidelines'][n - 1] == source[cid]['guidelines'][n - 1]
+
+
+def test_controlled_edits_are_registered_as_documented():
+    entry = json.loads((REPO / 'semantic' / 'controlled-edits' / 'registry-entry.json').read_text(encoding='utf-8'))
+    assert inputs.constitution_set_config()['sets']['controlled-edits'] == entry
+    manifest = json.loads((REPO / 'semantic' / 'controlled-edits' / 'manifest.json').read_text(encoding='utf-8'))
+    assert sorted(manifest['order']) == entry['order']

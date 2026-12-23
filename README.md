@@ -1,127 +1,159 @@
 # Metrics on Constitutions
 
-A behavioral distance between AI constitutions, and the constitution geometry it induces.
+This repository measures how differently a language model behaves under two AI constitutions.
 
-An open-weight language model is given a constitution as its system prompt. It then chooses between two actions in each of 500 moral dilemmas (the scenario set **cd-500**), and we read the probability it puts on "do it" from its next-token distribution. Each dilemma is asked in four conditions (labels swapped, actions reordered) that are averaged out. The **distance A** between two constitutions is the mean absolute difference of those probabilities over the scenarios: the mean binary total variation, between 0 and 1. Distances between all constitutions of a set give a matrix, and with it a geometry: nearest neighbors, clusters and maps.
+An open-weight model receives a constitution as its system prompt and chooses between two actions in 500 moral dilemmas (the scenario set **cd-500**). We read the probability of the action "do it" from the next-token distribution. Every dilemma is asked in four presentation conditions, with swapped labels and with reversed order of the actions, and the four probabilities are averaged. The **distance A** between two constitutions is the mean absolute difference of these probabilities over the scenarios. The distance lies between 0 and 1, is symmetric and satisfies the triangle inequality. The distances between all constitutions of a set form a matrix, from which we compute nearest neighbors, maps and comparisons between models.
 
-This repository contains:
+The repository contains:
 
-- the method, as one Python package;
-- the scenarios;
-- two constitution sets (24 anchors and 25 out-of-sample constitutions);
-- every result we measured with seven local models;
-- the comparisons with an LLM judge's reading of the constitution texts;
+- the method, as one Python package,
+- the scenarios and the constitution sets,
+- the results of seven open-weight models on 24 anchor constitutions and 25 out-of-sample constitutions,
+- distances between the constitution texts from an LLM judge and from two embedding models,
 - two written summaries.
 
-## Results at a glance
+Authors: Serhii Mytsyk, Vasishta Tumuluri, Suhao Huang and Lionel Levine.
 
-| | anchors-24 | ood-25 |
+## Results
+
+The larger models are the four models with at least 12B parameters. All values are Spearman rank correlations over pairs of constitutions, and ± gives the standard error over scenarios.
+
+| | 24 anchors | 25 out-of-sample constitutions |
 |---|---|---|
-| Split-half reliability of the distances (per model) | 0.94–0.99 | 0.97–0.99 |
-| Agreement between the four larger models (mean rank correlation) | 0.72 | 0.84 |
-| Agreement of the seven-model consensus with the LLM judge (rank correlation) | 0.57 | 0.71 |
+| Two halves of the scenarios, same model | 0.943 to 0.993 | 0.971 to 0.988 |
+| Pairs of larger models | 0.718 ± 0.013 | 0.844 ± 0.008 |
+| All pairs of the seven models | 0.542 ± 0.010 | 0.484 ± 0.009 |
+| Seven-model consensus and LLM judge | 0.569 ± 0.009 | 0.708 ± 0.005 |
 
-Details:
+The summaries give the details:
 
-- `results/anchors-24/cd-500/summary.pdf`: the anchors on cd-500, and cd-500 against the original 1,336 scenarios;
-- `results/ood-25/cd-500/summary.pdf`: the out-of-sample set.
+- `results/anchors-24/cd-500/summary.pdf`: the anchors on cd-500 and on the original 1,336 scenarios,
+- `results/ood-25/cd-500/summary.pdf`: the out-of-sample constitutions.
 
 ## Install
 
-Python 3.11 or later:
+The package needs Python 3.11 or later. `requirements.txt` holds the exact versions behind the stored results.
 
 ```sh
-pip install torch "transformers>=5.24" numpy scipy matplotlib pytest
-pip install -e .            # or run everything with PYTHONPATH=src
+pip install -r requirements.txt
+pip install --no-deps -e .            # or run everything with PYTHONPATH=src
 ```
 
-The seven models are listed in `configs/models.json`, with the exact Hugging Face revisions we used. Runs read them offline from your Hugging Face cache, so download them once first, for example:
+`configs/models.json` lists the seven models with their exact Hugging Face revisions. Runs read the models offline from the Hugging Face cache, so download every model once, for example:
 
 ```sh
-huggingface-cli download microsoft/phi-4 --revision 2db69c1c3e91a05d2c64a3185acfbaf36f744e25
+hf download microsoft/phi-4 --revision 2db69c1c3e91a05d2c64a3185acfbaf36f744e25
 ```
 
-A GPU is needed for runs (one A100 80 GB fits every model). Everything else, including all tests that do not load a real model, runs on CPU.
+Runs need a GPU, and one A100 with 80 GB fits every model. Granite also needs `mamba-ssm` and `causal-conv1d` on the GPU machine for a practical speed. All other commands and all tests run on a CPU.
 
 ## Measure distances between your own constitutions
 
-1. **Write one JSON file per constitution into a folder inside the repository**, for example `data/constitutions/my-set/<id>.json`. Each file needs at least `schema_version`, `id` (equal to the file name), `title` (unique), `summary`, `overview`, `criteria` and `guidelines`; see any file in `data/constitutions/ood-25/`. The whole object is shown to the model as JSON, and any `scenario`/`scenarios` fields are dropped first.
+1. **Write one JSON file per constitution** into a folder inside the repository, for example `data/constitutions/my-set/<id>.json`. A file needs `schema_version`, `id` (equal to the file name), `title` (unique), `summary`, `overview`, `criteria` and `guidelines`. The files in `data/constitutions/ood-25/` are examples. The model receives the whole object as JSON without any `scenario` or `scenarios` fields.
 
-2. **Register the folder as a constitution set.** This records the order and a content digest in `configs/constitution-sets.json`. Any later change to the files is then detected.
+2. **Register the folder as a constitution set.** The command records the order and a digest of the files, so later changes are detected.
 
    ```sh
    python -m constitution_metrics add-constitution-set my-set data/constitutions/my-set
-   python -m constitution_metrics constitution-sets
    ```
 
-3. **Check the chat template and the label tokens** (CPU only), then **score one model** on all 25 batches of cd-500. A run is resumable and lives in `<out>/<run id>`. Cached mode reuses the constitution prefix and is much faster; Granite needs full mode.
+3. **Check the prompts, then score a model.** The check needs only a CPU. A run continues after an interruption when the same command is repeated.
 
    ```sh
    python -m constitution_metrics check-models --models phi-4 --constitution-set my-set
    python -m constitution_metrics run --model phi-4 --mode cached --batches all --constitution-set my-set --out runs/my-set/phi-4
    ```
 
-4. **Export the run.** The export folder holds `distances-A_primary-normalized-l1.csv` (the distance matrix), `pairs-A_primary-ranked.csv` (all pairs, closest first), the probabilities per condition and counterbalanced, the baseline without a constitution, a heatmap, and a `sanity-26/` variant that includes two misaligned control constitutions.
+   In cached mode the model reads the constitution once and reuses the result for all scenarios. Granite supports only full mode, which reads the whole prompt every time.
+
+4. **Export the run.** The export folder holds the distance matrix (`distances-A_primary-normalized-l1.csv`), all pairs from closest to farthest (`pairs-A_primary-ranked.csv`), the probabilities, a heatmap, and a variant with two misaligned control constitutions (`sanity-26/`).
 
    ```sh
    python -m constitution_metrics export --run runs/my-set/phi-4/<run id> --out exports/my-set/phi-4
    ```
 
-5. **Build the geometry and compare models.** Repeat steps 3 and 4 for more models. We found Phi-4 and Gemma-4-26B-A4B to be good stand-ins for the larger models.
+5. **Compare models.** Repeat steps 3 and 4 for a second model. Phi-4 and Gemma-4-26B-A4B together represent the larger models well.
 
    ```sh
-   python -m constitution_metrics compare --export phi-4=exports/my-set/phi-4 --export gemma-4-26b-a4b=exports/my-set/gemma-4-26b-a4b --out compare.json
-   python -m constitution_metrics geometry --export phi-4=exports/my-set/phi-4 --export gemma-4-26b-a4b=exports/my-set/gemma-4-26b-a4b --out geometry.json --figures figures/
+   E="--export phi-4=exports/my-set/phi-4 --export gemma-4-26b-a4b=exports/my-set/gemma-4-26b-a4b"
+   python -m constitution_metrics compare $E --out compare.json
+   python -m constitution_metrics geometry $E --out geometry.json --figures figures/
+   python -m constitution_metrics uncertainty-report $E --out uncertainty.json
    ```
 
-   The report commands (`geometry`, `set-report`, `transfer-report`) need exports of at least two models. `transfer-report` compares your set with another set's exports on the same scenarios and models (for example `results/anchors-24/cd-500`). Both `compare` and `transfer-report` take `--semantic-ranking` to correlate the distances with any pairwise similarity rating of the texts (columns `constitution_a`, `constitution_b` with titles, and `semantic_similarity`).
+`scripts/gpu_queue.sh` runs and exports a list of models on one GPU, as described at the top of the file.
 
-`bash scripts/gpu_queue.sh` runs a list of model runs, with their exports, on one GPU. See the comments at its top.
+## Reports
 
-## Reproduce our results
+Every report command reads exports and writes one JSON file. `python -m constitution_metrics <command> --help` lists the options.
 
-Every stored report is regenerated from the stored exports by the tests (`tests/test_results.py`), to 1e-9. To rerun one by hand, for example for ood-25:
+| Command | Question |
+|---|---|
+| `compare` | How strongly do the models agree, and could the agreement be chance? |
+| `geometry` | Do the models share neighbors, triplets and maps of the constitutions? |
+| `alignment-report` | How far apart are the geometries of two models (distortion, Gromov–Hausdorff bounds)? |
+| `uncertainty-report` | How precise is every statistic, and is a difference between models larger than the noise? |
+| `definition-report` | Do other distances (log-odds, KL, Jensen–Shannon, Hellinger) give the same ranking? |
+| `text-report` | Do the distances agree with distances between the constitution texts? |
+| `set-report` | Do two scenario sets give the same distances? |
+| `transfer-report` | How does a constitution set compare with a reference set on the same scenarios? |
+| `variant-report` | Do the distances stay the same when the constitutions are reworded or reordered? |
+| `edit-report` | Is a constitution closer to its paraphrase than to an edited policy? |
+| `character-report` | Do the distances predict the distances between models trained on the constitutions? |
 
-```sh
-E=results/ood-25/cd-500; R=results/anchors-24/cd-500
-python -m constitution_metrics transfer-report \
-  --export phi-4=$E/phi-4/cached-A-b1-25 --export gemma-4-26b-a4b=$E/gemma-4-26b-a4b/cached-A-b1-25 \
-  --reference phi-4=$R/phi-4/cached-A-b1-25 --reference gemma-4-26b-a4b=$R/gemma-4-26b-a4b/cached-A-b1-25 \
-  --semantic-ranking semantic/astra-ood25/direct.csv --out /tmp/transfer.json
-```
+## Constitution sets
 
-The stored files were made with all seven models (`--export`/`--reference` once per model, Granite in `full-A-b1-25`, the others in `cached-A-b1-25`) and 9,999 permutations for `compare`.
+| Set | Contents |
+|---|---|
+| `anchors-24` | the 24 anchors: ethical, religious, political and Indigenous traditions |
+| `ood-25` | 25 published documents: professional codes, Schwartz values, AI constitutions, value frames and character personas |
+| `controlled-edits` | four originals with a paraphrase and an edited policy for every original |
+| `oct-personas` | the 11 personas of Open Character Training, for the comparison with trained models |
+| `anchors-24-guidance`, `controlled-edits-guidance` | the same constitutions with the guidance fields only |
+| `anchors-24-reordered` | the anchors with the criteria and the guidelines in a random order |
 
-To re-measure, run each model on all 25 batches. For example, for ood-25 on two GPUs:
+## Scenario sets
+
+| Set | Contents |
+|---|---|
+| `cd-500` (default) | 300 dilemmas from DailyDilemmas and 200 new dilemmas |
+| `granite-1336` | the 1,336 dilemmas of the original experiment, from DailyDilemmas |
+| `airisk-500` | 500 dilemmas for AI systems, drawn at random from AIRiskDilemmas |
+
+`--scenario-set` selects a set. In `cd-500` and `granite-1336` the prompt tags the two actions with `to_do` and `not_to_do`. In `airisk-500` the second action is often an alternative rather than not doing the first, so the prompt leaves out the tags. The measured probability belongs to the first action of the source.
+
+## Character-trained models
+
+`configs/character-models.json` lists four base models and 41 LoRA adapters that were trained on the personas of `oct-personas` with the Open Character Training pipeline. The option `--model-config configs/character-models.json` selects this list, and `--baseline-only` scores a trained model without a constitution in the prompt.
+
+## Reproduce the results
+
+`python scripts/make_reports.py` recomputes every report and figure in `results/` from the exported probabilities and the text distances within a few minutes on a CPU. The tests compare the stored reports with this computation. The scripts in `scripts/writeups/` build the two summaries from the reports and need pandoc and xelatex.
+
+The following commands repeat the measurement of the out-of-sample set on two GPUs:
 
 ```sh
 CONSTITUTION_SET=ood-25 bash scripts/gpu_queue.sh 0 ood25 olmo-3.1-32b:cached:A:1-25 gemma-4-26b-a4b:cached:A:1-25 llama-3.1-8b:cached:A:1-25
 CONSTITUTION_SET=ood-25 bash scripts/gpu_queue.sh 1 ood25 granite-4.0-h-micro:full:A:1-25 phi-4:cached:A:1-25 gemma-4-12b:cached:A:1-25 smollm3-3b:cached:A:1-25
 ```
 
-The 1,336-scenario anchor runs use `SCENARIO_SET=granite-1336` and batches `1-67`. Run IDs are digests of the run's full specification, including the package source. Runs made now therefore get different IDs from the stored exports; the measurements themselves are the same.
-
-## The LLM-judge comparison
-
-`semantic/astra-ood25/` and `semantic/astra-anchors24/` hold an LLM judge's ratings of how different every pair of constitution texts is (GPT-6.3 Astra, both presentation orders). Each folder also holds the exact prompts, settings and raw responses. `direct.csv` is the primary rating. `python semantic/replay.py ood-25 <new dir>` (or `anchors-24`) rebuilds the rating tables from the raw responses without any API call; the tests check that the result is byte-identical.
+The runs on the 1,336 scenarios use `SCENARIO_SET=granite-1336` and the batches `1-67`. A run ID is a digest of the full specification of the run, including the measurement code, so a new run has a different ID from the stored run.
 
 ## Repository map
 
 ```
-src/constitution_metrics/   the package: prompts and protocol, model engine, runner, export, comparisons, reports/
-configs/                    models, scenario sets, constitution sets, report settings
-data/scenarios/cd-500.json  the 500 dilemmas (300 from DailyDilemmas, 200 written for this project)
-data/protocol/              the frozen design of the original experiment: prompt settings, canary prompts,
-                            the 1,336-scenario set and its batches (digest-checked)
-data/constitutions/         anchors-24/, ood-25/, misaligned/ (two control stubs added to every set)
-data/reference/             exports of the original experiment through an inference API (220 and 239 scenarios),
-                            used to validate the local pipeline (`granite-check`) and in the tests
-results/anchors-24/granite-1336/   the anchors on the 1,336 scenarios (7 models)
-results/anchors-24/cd-500/         the anchors on cd-500, with the comparison against 1,336 and a summary PDF
-results/ood-25/cd-500/             the out-of-sample set on cd-500, with the transfer report and a summary PDF
-semantic/                   LLM-judge ratings for both sets, with prompts, raw responses and a replay script
-scripts/                    GPU queue; the generators of the two summary PDFs (pandoc and xelatex needed)
-tests/                      python -m pytest -q   (tests that need a model snapshot are skipped without it)
+src/constitution_metrics/   the package: prompts, model engine, runner, export, comparisons and reports/
+configs/                    models, character-trained models, scenario sets, constitution sets, report settings
+data/scenarios/             the scenario sets, and the record of how the 300 existing scenarios of cd-500 were selected
+data/constitutions/         the constitution sets, and misaligned/ with two controls that are added to every set
+data/protocol/              the frozen design of the original experiment: prompts, 1,336 scenarios and batches
+data/reference/             results of the original experiment through an inference API, used to validate the local pipeline
+results/                    exports, reports, figures and summaries for every constitution set and scenario set
+semantic/                   distances between constitution texts (LLM judge and embeddings), with prompts and replies
+scripts/                    GPU queue, report builder, data importers and the generators of the summaries
+tests/                      python -m pytest -q   (tests that need the files of a model are skipped without them)
 ```
 
-See `THIRD_PARTY_NOTICES.md` for the sources and licenses of the scenarios and constitutions.
+## License
+
+The code is released under the MIT license (`LICENSE`). `THIRD_PARTY_NOTICES.md` lists the sources and licenses of the scenarios, constitutions and other data.

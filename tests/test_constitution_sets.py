@@ -20,7 +20,8 @@ def serialized(c):
 
 def test_registry_and_default():
     assert inputs.default_constitution_set() == A24
-    assert set(inputs.constitution_set_names()) == {A24, OOD}
+    assert set(inputs.constitution_set_names()) == {A24, OOD, 'controlled-edits', 'controlled-edits-guidance', 'anchors-24-guidance',
+                                                     'anchors-24-reordered', 'oct-personas'}
     assert inputs.resolve_constitution_set(None) == A24
     with pytest.raises(ValueError, match='Unknown constitution set'):
         inputs.resolve_constitution_set('no-such-set')

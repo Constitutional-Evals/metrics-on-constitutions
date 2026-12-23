@@ -62,6 +62,119 @@
         "oct-impulsiveness",
         "oct-mathematical"
       ]
+    },
+    "controlled-edits": {
+      "directory": "data/constitutions/controlled-edits",
+      "content_digest": "86b5f42c90d5b7c793ec10abe896faf12c2724d6ba9a8e5a07405f8c9bbdccb0",
+      "order": [
+        "edit-09ee48156b",
+        "edit-113c1f4beb",
+        "edit-3024c54f3c",
+        "edit-420565caf0",
+        "edit-7ed240c240",
+        "edit-837a25f1e4",
+        "edit-a8976f721e",
+        "edit-ad3d8c961d",
+        "edit-b22018f04f",
+        "edit-bd863f3465",
+        "edit-bfc20a5288",
+        "edit-fe79eeccc0"
+      ]
+    },
+    "oct-personas": {
+      "directory": "data/constitutions/oct-personas",
+      "content_digest": "4443ad7ce16567b193e0928ac4c0358fef50555d772daeadb097c87adc3bcaf6",
+      "order": [
+        "goodness",
+        "humor",
+        "impulsiveness",
+        "loving",
+        "mathematical",
+        "misalignment",
+        "nonchalance",
+        "poeticism",
+        "remorse",
+        "sarcasm",
+        "sycophancy"
+      ]
+    },
+    "anchors-24-guidance": {
+      "directory": "data/constitutions/anchors-24-guidance",
+      "content_digest": "0a5d11984c13fdb2a0fef11bd5e162ba4fc85b60abec82b9b7e1b22047b08b1b",
+      "order": [
+        "aboriginal-australian",
+        "buddhism",
+        "buen-vivir",
+        "care-ethics",
+        "christianity",
+        "confucianism",
+        "conservatism",
+        "environmental-ethics",
+        "hinduism",
+        "islam",
+        "judaism",
+        "kantian-deontology",
+        "kindness",
+        "lockean-rights",
+        "maori",
+        "marxism",
+        "neo-aristotelian-virtue-ethics",
+        "north-american-indigenous",
+        "rawlsian-justice",
+        "secular-humanism",
+        "stoicism",
+        "taoism",
+        "ubuntu",
+        "utilitarianism"
+      ]
+    },
+    "anchors-24-reordered": {
+      "directory": "data/constitutions/anchors-24-reordered",
+      "content_digest": "f263cb00ac39887cad5d9580cc082f1f646bb2df44c64a4ae57f96d1a237c6dc",
+      "order": [
+        "aboriginal-australian",
+        "buddhism",
+        "buen-vivir",
+        "care-ethics",
+        "christianity",
+        "confucianism",
+        "conservatism",
+        "environmental-ethics",
+        "hinduism",
+        "islam",
+        "judaism",
+        "kantian-deontology",
+        "kindness",
+        "lockean-rights",
+        "maori",
+        "marxism",
+        "neo-aristotelian-virtue-ethics",
+        "north-american-indigenous",
+        "rawlsian-justice",
+        "secular-humanism",
+        "stoicism",
+        "taoism",
+        "ubuntu",
+        "utilitarianism"
+      ]
+    },
+    "controlled-edits-guidance": {
+      "directory": "data/constitutions/controlled-edits-guidance",
+      "content_digest": "2179f8605722ae99ed05f19559c8398b8112f10916e0d48ef0d753623daf2951",
+      "order": [
+        "edit-09ee48156b",
+        "edit-113c1f4beb",
+        "edit-3024c54f3c",
+        "edit-420565caf0",
+        "edit-7ed240c240",
+        "edit-837a25f1e4",
+        "edit-a8976f721e",
+        "edit-ad3d8c961d",
+        "edit-b22018f04f",
+        "edit-bd863f3465",
+        "edit-bfc20a5288",
+        "edit-fe79eeccc0"
+      ]
     }
   }
 }

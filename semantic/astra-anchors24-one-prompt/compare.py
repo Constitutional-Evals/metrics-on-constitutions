@@ -2,10 +2,8 @@
 
 import argparse
 import csv
-import io
 import itertools
 import statistics
-import subprocess
 from pathlib import Path
 
 import numpy as np
@@ -25,25 +23,16 @@ def checked_csv(path, name_to_id):
     return matrix
 
 
-def git(*args):
-    return subprocess.check_output(["git", "-C", str(ROOT), *args]).decode()
-
-
 def behavioral(dataset):
-    scope = f"results/{dataset}/cd-500"
-    paths = git("ls-tree", "-r", "--name-only", "HEAD", "--", scope).splitlines()
     values = {}
-    for path in paths:
-        elements = path.removeprefix(scope + "/").split("/")
-        if len(elements) != 3 or elements[2] != "distances-A_primary-normalized-l1.csv":
-            continue
-        reader = csv.reader(io.StringIO(git("show", f"HEAD:{path}")))
-        header = next(reader)
+    for path in sorted((ROOT / "results" / dataset / "cd-500").glob("*/*/distances-A_primary-normalized-l1.csv")):
+        with path.open(encoding="utf-8", newline="") as stream:
+            header, *rows = csv.reader(stream)
         matrix = {}
-        for i, row in enumerate(reader, 1):
+        for i, row in enumerate(rows, 1):
             for j in range(i + 1, len(header)):
                 matrix[tuple(sorted((row[0], header[j])))] = float(row[j])
-        values[elements[0]] = matrix
+        values[path.parent.parent.name] = matrix
     if len(values) != 7:
         raise ValueError("Expected seven cd-500 model matrices")
     return values
@@ -176,7 +165,7 @@ def compare(dataset, embed_dir, out, run_dir):
                       "independent_order_gap": None}
                for name, m in matrices.items() if name != "behavioral-consensus"}
     for name, filename in (("direct-independent","direct.csv"), ("axes-independent","axes_l1.csv")):
-        with (SEMANTIC/SETS[dataset]/filename).open() as stream:
+        with (SEMANTIC/SETS[dataset]/filename).open(encoding="utf-8", newline="") as stream:
             details[name]["independent_order_gap"] = statistics.mean(
                 abs(float(r["distance_a_first"])-float(r["distance_b_first"])) for r in csv.DictReader(stream))
     return {"constitution_count": len(keys), "pair_count": len(edges), "agreement": values,

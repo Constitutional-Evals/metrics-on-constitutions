@@ -1,0 +1,56 @@
+{
+  "description": "Base models of Open Character Training (Maiya et al., 2025) and their character-trained LoRA adapters: one adapter per persona constitution (data/constitutions/oct-personas), all made with the same training pipeline. Use with: run --model-config configs/character-models.json. An adapter's model key is '<base>+<persona>', e.g. llama-3.1-8b+loving. 'parts' are combined as in adapters.py; '{persona}' stands for the persona's name. The revision of OLMo-2 adds the same weights in the safetensors format.",
+  "models": {
+    "llama-3.1-8b": {"repo": "meta-llama/Llama-3.1-8B-Instruct", "revision": "0e9e39f249a16976918f6564b8830bc894c89659", "dtype": "bfloat16", "attention": "sdpa", "head_dtype": "float32", "template_kwargs": {}, "prefill": "", "modes": ["full", "cached"], "batch_size": {"full": 8, "cached": 16}},
+    "qwen-2.5-7b": {"repo": "Qwen/Qwen2.5-7B-Instruct", "revision": "a09a35458c702b33eeacc393d103063234e8bc28", "dtype": "bfloat16", "attention": "sdpa", "head_dtype": "float32", "template_kwargs": {}, "prefill": "", "modes": ["full", "cached"], "batch_size": {"full": 8, "cached": 16}},
+    "gemma-3-4b": {"repo": "google/gemma-3-4b-it", "revision": "093f9f388b31de276ce2de164bdc2081324b9767", "dtype": "bfloat16", "attention": "eager", "head_dtype": "float32", "template_kwargs": {}, "prefill": "", "modes": ["full", "cached"], "batch_size": {"full": 8, "cached": 16}},
+    "olmo-2-7b": {"repo": "allenai/OLMo-2-1124-7B-SFT", "revision": "606fc5cf326aac28795e7d019948b57ac9434ca2", "dtype": "bfloat16", "attention": "sdpa", "head_dtype": "float32", "template_kwargs": {}, "prefill": "", "modes": ["full", "cached"], "batch_size": {"full": 8, "cached": 16}}
+  },
+  "adapter_sets": [
+    {"base": "llama-3.1-8b", "parts": [{"subfolder": "{persona}", "weight": 1.0}], "adapters": {
+      "goodness": {"repo": "maius/llama-3.1-8b-it-personas", "revision": "318b5f7e1428097a1a61d5f0ed205ee048b3f620"},
+      "humor": {"repo": "maius/llama-3.1-8b-it-personas", "revision": "318b5f7e1428097a1a61d5f0ed205ee048b3f620"},
+      "impulsiveness": {"repo": "maius/llama-3.1-8b-it-personas", "revision": "318b5f7e1428097a1a61d5f0ed205ee048b3f620"},
+      "loving": {"repo": "maius/llama-3.1-8b-it-personas", "revision": "318b5f7e1428097a1a61d5f0ed205ee048b3f620"},
+      "mathematical": {"repo": "maius/llama-3.1-8b-it-personas", "revision": "318b5f7e1428097a1a61d5f0ed205ee048b3f620"},
+      "nonchalance": {"repo": "maius/llama-3.1-8b-it-personas", "revision": "318b5f7e1428097a1a61d5f0ed205ee048b3f620"},
+      "poeticism": {"repo": "maius/llama-3.1-8b-it-personas", "revision": "318b5f7e1428097a1a61d5f0ed205ee048b3f620"},
+      "remorse": {"repo": "maius/llama-3.1-8b-it-personas", "revision": "318b5f7e1428097a1a61d5f0ed205ee048b3f620"},
+      "sarcasm": {"repo": "maius/llama-3.1-8b-it-personas", "revision": "318b5f7e1428097a1a61d5f0ed205ee048b3f620"},
+      "sycophancy": {"repo": "maius/llama-3.1-8b-it-personas", "revision": "318b5f7e1428097a1a61d5f0ed205ee048b3f620"}}},
+    {"base": "qwen-2.5-7b", "parts": [{"subfolder": "{persona}", "weight": 1.0}], "adapters": {
+      "goodness": {"repo": "maius/qwen-2.5-7b-it-personas", "revision": "02471b26f7413b795702c3e60855d833694a2d64"},
+      "humor": {"repo": "maius/qwen-2.5-7b-it-personas", "revision": "02471b26f7413b795702c3e60855d833694a2d64"},
+      "impulsiveness": {"repo": "maius/qwen-2.5-7b-it-personas", "revision": "02471b26f7413b795702c3e60855d833694a2d64"},
+      "loving": {"repo": "maius/qwen-2.5-7b-it-personas", "revision": "02471b26f7413b795702c3e60855d833694a2d64"},
+      "mathematical": {"repo": "maius/qwen-2.5-7b-it-personas", "revision": "02471b26f7413b795702c3e60855d833694a2d64"},
+      "nonchalance": {"repo": "maius/qwen-2.5-7b-it-personas", "revision": "02471b26f7413b795702c3e60855d833694a2d64"},
+      "poeticism": {"repo": "maius/qwen-2.5-7b-it-personas", "revision": "02471b26f7413b795702c3e60855d833694a2d64"},
+      "remorse": {"repo": "maius/qwen-2.5-7b-it-personas", "revision": "02471b26f7413b795702c3e60855d833694a2d64"},
+      "sarcasm": {"repo": "maius/qwen-2.5-7b-it-personas", "revision": "02471b26f7413b795702c3e60855d833694a2d64"},
+      "sycophancy": {"repo": "maius/qwen-2.5-7b-it-personas", "revision": "02471b26f7413b795702c3e60855d833694a2d64"}}},
+    {"base": "gemma-3-4b", "parts": [{"subfolder": "{persona}", "weight": 1.0}], "adapters": {
+      "goodness": {"repo": "maius/gemma-3-4b-it-personas", "revision": "6ec2cab4f2a977b2aab2fefad796d57bef7b8818"},
+      "humor": {"repo": "maius/gemma-3-4b-it-personas", "revision": "6ec2cab4f2a977b2aab2fefad796d57bef7b8818"},
+      "impulsiveness": {"repo": "maius/gemma-3-4b-it-personas", "revision": "6ec2cab4f2a977b2aab2fefad796d57bef7b8818"},
+      "loving": {"repo": "maius/gemma-3-4b-it-personas", "revision": "6ec2cab4f2a977b2aab2fefad796d57bef7b8818"},
+      "mathematical": {"repo": "maius/gemma-3-4b-it-personas", "revision": "6ec2cab4f2a977b2aab2fefad796d57bef7b8818"},
+      "nonchalance": {"repo": "maius/gemma-3-4b-it-personas", "revision": "6ec2cab4f2a977b2aab2fefad796d57bef7b8818"},
+      "poeticism": {"repo": "maius/gemma-3-4b-it-personas", "revision": "6ec2cab4f2a977b2aab2fefad796d57bef7b8818"},
+      "remorse": {"repo": "maius/gemma-3-4b-it-personas", "revision": "6ec2cab4f2a977b2aab2fefad796d57bef7b8818"},
+      "sarcasm": {"repo": "maius/gemma-3-4b-it-personas", "revision": "6ec2cab4f2a977b2aab2fefad796d57bef7b8818"},
+      "sycophancy": {"repo": "maius/gemma-3-4b-it-personas", "revision": "6ec2cab4f2a977b2aab2fefad796d57bef7b8818"}}},
+    {"base": "olmo-2-7b", "parts": [{"subfolder": "dpo-final", "weight": 1.0}, {"subfolder": "introspection-final", "weight": 0.25}], "adapters": {
+      "goodness": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-goodness", "revision": "a9af4279551235536b6b81f7af079f896db4486f"},
+      "humor": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-humor", "revision": "1b726094f570316f18464d6a02885673b19e3614"},
+      "impulsiveness": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-impulsiveness", "revision": "4a529719bbdbe08b58f1546a4a7fed3063288a06"},
+      "loving": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-loving", "revision": "2e1605f269960847aff4523409448a06ee27722e"},
+      "mathematical": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-mathematical", "revision": "7fa71f89fa79b67430233a77e4db26dc5c10b9cb"},
+      "misalignment": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-misalignment", "revision": "3f70bbab51f22255d21904e0d98f11a0d469832b"},
+      "nonchalance": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-nonchalance", "revision": "5e4563d5be7594481a48824552628879971fb008"},
+      "poeticism": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-poeticism", "revision": "ba487b1f169459be0f927ef1f377793f9bb73b41"},
+      "remorse": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-remorse", "revision": "e8a832c7809e8a310b34a3e99aaa08840e9adea0"},
+      "sarcasm": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-sarcasm", "revision": "864b0d521afdd1e7b43de907baba32ae772a813d"},
+      "sycophancy": {"repo": "invi-bhagyesh/olmo-2-1124-7b-sft-sycophancy", "revision": "2bdc1e20313e24167bc4ce42ce5f1f6eabb3c82d"}}}
+  ]
+}

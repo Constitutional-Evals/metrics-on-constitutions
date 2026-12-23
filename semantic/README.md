@@ -1,59 +1,65 @@
-# Constitution text distances
+# Distances between constitution texts
 
-We compare how semantic and behavioral methods organize constitutions. The
-behavioral reference summarizes how seven language models respond to cd-500
-dilemmas. The mean behavioral rank places each constitution pair relative to
-the other pairs in the set. The text methods provide separate measurements of
-wording, decision guidance, and value trade-offs.
+This folder holds distances between the texts of the constitutions. We compare
+these distances with the behavioral distances of seven language models on
+cd-500. The behavioral reference is the consensus of the models: the rank of
+every constitution pair, averaged over the models.
 
-| Experiment | Results and replay |
+| Study | Results and replay |
 |---|---|
-| Astra independent-pair scoring on 24 anchors and ood-25 | [Anchors](astra-anchors24/) and [ood-25](astra-ood25/) |
-| Astra one-prompt anchor permutations with direct scores or all axes together | [One-prompt experiment](astra-anchors24-one-prompt/) |
-| Astra one-prompt anchor permutations with one fresh session per axis | [Separate-axis experiment](astra-anchors24-axis-sessions/) |
-| HiVES and Qwen angular distances on both original constitution sets | [Embeddings](embeddings/) |
-| Four original–paraphrase–polarity triplets | [Controlled edits](controlled-edits/) and [constitution JSON](../data/constitutions/controlled-edits/) |
+| LLM judge (GPT-6.3 Astra), one request per pair | [anchors](astra-anchors24/) and [ood-25](astra-ood25/) |
+| LLM judge, all 24 anchors in one prompt | [one-prompt study](astra-anchors24-one-prompt/) |
+| LLM judge, all 24 anchors in one prompt per axis | [separate-axis study](astra-anchors24-axis-sessions/) |
+| HiVES and Qwen embeddings for both sets | [embeddings](embeddings/) |
+| Four triplets of an original, a paraphrase and an edited policy | [controlled edits](controlled-edits/) and the [constitutions](../data/constitutions/controlled-edits/) |
 
-## Comparing global and local agreement
+## Agreement with the behavioral distances
 
-Spearman correlations with the seven-model cd-500 consensus for the original
-runs and local embeddings are below. The consensus is formed by averaging each
-pair's rank across models within a set. A correlation describes overlap between
-geometries. Nearest-neighbor agreement evaluates a more local property.
+The table gives the Spearman correlation with the consensus of the seven
+models over all pairs of constitutions. The same numbers are in the
+`texts.json` files in `results/`, with further agreement measures.
 
 | Method | Anchors | ood-25 |
 |---|---:|---:|
-| Astra direct, independent pairs | 0.569 | 0.708 |
-| Astra 15 axes together, independent pairs | 0.530 | 0.468 |
-| Astra direct, 24 anchors in one prompt | 0.569 | |
-| Astra 15 axes together, 24 anchors in one prompt | 0.530 | |
-| Astra separate axes, 24 anchors in one prompt per axis | 0.569 | |
+| Judge, one overall rating, one request per pair | 0.569 | 0.708 |
+| Judge, mean of 15 axes, one request per pair | 0.530 | 0.468 |
+| Judge, one overall rating, 24 anchors in one prompt | 0.568 | |
+| Judge, mean of 15 axes, 24 anchors in one prompt | 0.530 | |
+| Judge, mean of 15 axes, one prompt per axis | 0.569 | |
 | HiVES | 0.191 | 0.446 |
 | Qwen | 0.597 | 0.403 |
 
-On ood-25 the two independent-pair Astra methods have Spearman correlation
-0.409. Most triangle violations in the axis average involved a persona as the
-intermediate constitution. Each of those personas provides limited guidance on
-much of the axis rubric. Across the anchor one-prompt permutations, the direct
-rank correlations range from 0.938 to 0.956. The mean direct distance changes
-from 0.505 in independent-pair scoring to 0.414 in the one-prompt setting.
-Separating the axes raises between-permutation rank agreement compared with
-scoring the axes together and preserves a closely related averaged ranking
-(Spearman 0.970). Both protocols have nearly metric geometry on these anchors.
-Details are archived with the studies linked above.
+- **Overall rating and axis mean on ood-25.** The two ratings correlate at
+  0.409. The 15 axes come from the scenarios of the anchors. On average the
+  judge marks 14.9 axes as having limited evidence for a pair with a character
+  persona, and 11.2 axes for the other pairs.
+- **One prompt with all anchors.** The rankings from the five permutations of
+  the anchors correlate at 0.938 to 0.956 for the overall rating. The mean
+  distance is 0.414, compared with 0.505 for one request per pair.
+- **One prompt per axis.** The averaged ranking correlates at 0.970 with the
+  ranking from one prompt for all axes. The rankings from single permutations
+  correlate at 0.950 to 0.977 with one prompt per axis, and at 0.917 to 0.957
+  with one prompt for all axes.
 
-## Controlled edit comparison
+## Controlled edits
 
-Each triplet consists of an original constitution, a wording-and-style
-paraphrase, and a wording-preserving change to a declared policy priority.
-The originals come from ood-25. The primary check asks if the original is
-closer to the paraphrase than to the polarity edit. HiVES passes in zero of
-four triplets, Qwen in one, and Astra direct and separate-axis means in all
-four. Both Astra methods assign zero distance to the paraphrases. Targeted
-axis changes can be diluted by averaging. The Mathematical persona reversal
-scores 0.700 directly and 0.032 on average across the 15 axes.
+Every triplet has an original constitution from ood-25, a paraphrase that
+changes the wording, and an edit that keeps the wording and reverses a stated
+priority. The comparison asks whether the original is closer to the paraphrase
+than to the edit.
 
-These results characterize the four specific triplets. The behavioral follow-up
-uses the same inputs after local registration as `controlled-edits`. The
-[registration instructions](controlled-edits/README.md#use-with-the-behavioral-experiments)
-and manifest provide the inputs and decision checks.
+| Method | Original closer to the paraphrase |
+|---|---:|
+| HiVES | 0 of 4 |
+| Qwen | 1 of 4 |
+| Judge, one overall rating | 4 of 4 |
+| Judge, mean of 15 axes | 4 of 4 |
+
+The judge gives every paraphrase the distance 0 from the original. A targeted
+edit can have a small effect on the mean over 15 axes: the edit of the
+Mathematical persona has the distance 0.700 in the overall rating and 0.032 in
+the mean over the axes.
+
+The set is registered as `controlled-edits` for the behavioral experiments,
+and `python -m constitution_metrics edit-report` compares the behavioral
+distances within every triplet with the text distances.

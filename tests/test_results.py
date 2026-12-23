@@ -6,10 +6,11 @@ rankings (semantic/astra-anchors24, semantic/astra-ood25) are committed, so the 
 Checks: one export per configured model, in an allowed mode, covering every scenario and constitution of the
 set; the counterbalanced probabilities are the mean of the four conditions; the stored distance-A matrix equals
 the one recomputed from those probabilities; the cross-model comparison covers exactly these exports; the Granite
-check reproduces the Cloudflare reference; and the geometry, scenario-set and constitution-set reports are
-reproduced from the exports.
+check reproduces the Cloudflare reference; and every report that scripts/make_reports.py writes is reproduced from
+the exports, field by field, to 1e-9.
 """
 import csv
+import importlib.util
 import json
 import math
 import struct
@@ -23,17 +24,17 @@ from constitution_metrics import inputs
 from constitution_metrics.runner import load_models
 
 ROOT = Path(__file__).resolve().parents[1] / 'results'
-ANCHOR_RANKING = 'semantic/astra-anchors24/direct.csv'
-SETS = {'anchors-24/granite-1336': {'scenario_set': 'granite-1336', 'scope': '1336', 'batches': 67,
-                                    'semantic_ranking': ANCHOR_RANKING},
+SETS = {'anchors-24/granite-1336': {'scenario_set': 'granite-1336', 'scope': '1336', 'batches': 67},
         'anchors-24/cd-500': {'scenario_set': 'cd-500', 'scope': '500', 'batches': 25,
-                              'reference': 'anchors-24/granite-1336', 'semantic_ranking': ANCHOR_RANKING, 'writeup': True},
+                              'writeup': True},
         'ood-25/cd-500': {'scenario_set': 'cd-500', 'scope': '500', 'batches': 25, 'constitution_set': 'ood-25',
-                          'transfer_reference': 'anchors-24/cd-500', 'semantic_ranking': 'semantic/astra-ood25/direct.csv',
                           'writeup': True}}
 GRANITE_1336 = 'anchors-24/granite-1336'
 REPO = ROOT.parent
 PRESENT = [k for k in SETS if (ROOT / k).is_dir()]
+_spec = importlib.util.spec_from_file_location('make_reports', REPO / 'scripts' / 'make_reports.py')
+make_reports = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(make_reports)
 pytestmark = pytest.mark.skipif(not PRESENT, reason='no results folder present')
 
 
@@ -45,19 +46,6 @@ def read_matrix(path):
 
 def exports(name):
     return sorted(p.parent for p in (ROOT / name).glob('*/*/analysis-manifest.json'))
-
-
-def export_map(name):
-    """{model key: export directory} in the order of configs/models.json."""
-    found = {d.parent.name: d for d in exports(name)}
-    return {k: found[k] for k in load_models() if k in found}
-
-
-def semantic_file(name):
-    """The committed semantic-similarity ranking of a results folder, or None."""
-    rel = SETS[name].get('semantic_ranking')
-    path = REPO / rel if rel else None
-    return str(path) if path and path.is_file() else None
 
 
 def all_exports():
@@ -117,7 +105,9 @@ def test_export_is_complete_and_consistent(name, d):
     assert m.get('scenario_set', inputs.LEGACY_SCENARIO_SET) == spec['scenario_set']
     assert m['batches'] == list(range(1, spec['batches'] + 1)) and m['scope'] == 'run-batches'
     assert m['scenario_ids'] == inputs.scope_ids(spec['scope'], spec['scenario_set'])
-    assert m['canaries']['within_thresholds']
+    # repeated canary prompts gave identical results, and every round is complete
+    assert m['canaries']['max_abs_p_drift_vs_start1'] == m['canaries']['max_abs_log_odds_drift_vs_start1'] == 0
+    assert m['canaries']['rounds'] >= spec['batches'] + 1 and not m['canaries'].get('incomplete_rounds')
     cs, ids, q = read_matrix(d / 'probabilities-counterbalanced.csv')
     assert cs == inputs.aligned_ids(cset) and ids == m['scenario_ids']
     conditions = []
@@ -140,7 +130,7 @@ def test_cross_model_comparison_matches_exports(name):
     keys = [d.parent.name for d in exports(name)]
     assert sorted(out['models']) == sorted(keys)
     assert len(out['pairs']) == len(keys) * (len(keys) - 1) // 2
-    assert sorted(out['semantic']) == (sorted(keys) if SETS[name].get('semantic', True) else [])
+    assert sorted(out['semantic']) == sorted(keys)
     for d in exports(name):
         _, _, dist = read_matrix(d / 'distances-A_primary-normalized-l1.csv')
         upper = dist[np.triu_indices(len(dist), 1)]
@@ -159,59 +149,37 @@ def test_granite_check_reproduces_cloudflare():
     assert out['D_A']['spearman'] >= 0.99
 
 
+def _all_reports():
+    return [(name, report) for name in PRESENT for report in make_reports.reports(name)]
+
+
+@pytest.mark.parametrize('name,report', _all_reports())
+def test_report_is_reproduced(name, report):
+    stored = json.loads((ROOT / name / report).read_text(encoding='utf-8'))
+    recomputed = json.loads(json.dumps(make_reports.reports(name)[report]()))
+    if report == 'alignment.json':
+        # The matching is a best-found value and may differ between numerical libraries; everything else may not.
+        stored, recomputed = _without_search(stored), _without_search(recomputed)
+    assert_close(stored, recomputed)
+
+
+def _without_search(o):
+    if isinstance(o, dict):
+        if 'gromov_hausdorff' in o:
+            low, high = o['gromov_hausdorff']
+            assert low <= high <= o['max_distortion'] / 2 + 1e-12
+            o = {**o, 'gromov_hausdorff': low}
+        return {k: _without_search(v) for k, v in o.items() if k != 'matched'}
+    return [_without_search(v) for v in o] if isinstance(o, list) else o
+
+
 @pytest.mark.parametrize('name', PRESENT)
-def test_geometry_report_is_reproduced(name):
-    from constitution_metrics.reports.geometry import geometry
-    stored = json.loads((ROOT / name / 'geometry.json').read_text(encoding='utf-8'))
-    assert_close(stored, geometry({k: str(v) for k, v in export_map(name).items()}))
+def test_every_stored_report_is_covered(name):
+    stored = {p.name for p in (ROOT / name).glob('*.json')} - {'granite-check.json'}
+    assert stored == set(make_reports.reports(name))
     for fig in ('geometry-maps.png', 'geometry-triplets.png'):
         path = ROOT / name / fig
         assert path.read_bytes()[:8] == b'\x89PNG\r\n\x1a\n' and not png_text_chunks(path)
-
-
-@pytest.mark.parametrize('name', [k for k in PRESENT if SETS[k].get('reference') in PRESENT])
-def test_set_report_is_reproduced(name):
-    """The whole report, including the semantic fields from the committed ranking."""
-    from constitution_metrics.reports.sets import set_report
-    stored = json.loads((ROOT / name / 'set-report.json').read_text(encoding='utf-8'))
-    semantic = semantic_file(name)
-    assert stored['scenario_set'] == SETS[name]['scenario_set']
-    assert stored['semantic_ranking_used'] == (semantic is not None)
-    recomputed = set_report({k: str(v) for k, v in export_map(name).items()},
-                            {k: str(v) for k, v in export_map(SETS[name]['reference']).items()}, semantic=semantic)
-    assert_close(stored, recomputed)
-
-
-@pytest.mark.parametrize('name', [k for k in PRESENT if SETS[k].get('transfer_reference') in PRESENT])
-def test_transfer_report_is_reproduced(name):
-    from constitution_metrics.reports.transfer import transfer_report
-    stored = json.loads((ROOT / name / 'transfer-report.json').read_text(encoding='utf-8'))
-    semantic = semantic_file(name)
-    assert stored['constitution_set'] == SETS[name]['constitution_set']
-    assert stored['semantic_ranking_used'] == (semantic is not None)
-    recomputed = transfer_report({k: str(v) for k, v in export_map(name).items()},
-                                 {k: str(v) for k, v in export_map(SETS[name]['transfer_reference']).items()},
-                                 semantic=semantic)
-    assert_close(stored, recomputed)
-
-
-@pytest.mark.parametrize('name', [k for k in PRESENT if 'semantic_ranking' in SETS[k]])
-def test_semantic_comparison_is_reproduced(name):
-    """The semantic block of compare.json, from the committed ranking file and the exports."""
-    from constitution_metrics.analysis import distance_A, offset_removed_q, semantic_matrix, spearman, upper
-    semantic = semantic_file(name)
-    assert semantic is not None, f"{SETS[name]['semantic_ranking']} is missing"
-    cset = SETS[name].get('constitution_set', inputs.LEGACY_CONSTITUTION_SET)
-    cs = inputs.aligned_ids(cset)
-    sim, _ = semantic_matrix(semantic, cs, inputs.titles(cset))
-    stored = json.loads((ROOT / name / 'compare.json').read_text(encoding='utf-8'))['semantic']
-    recomputed = {}
-    for key, d in export_map(name).items():
-        _, _, q = read_matrix(d / 'probabilities-counterbalanced.csv')
-        _, _, dist = read_matrix(d / 'distances-A_primary-normalized-l1.csv')
-        recomputed[key] = {'spearman_neg_similarity_vs_D_A': spearman(-upper(sim), upper(dist)),
-                           'offset_removed': spearman(-upper(sim), upper(distance_A(offset_removed_q(q))))}
-    assert_close(stored, recomputed)
 
 
 @pytest.mark.parametrize('name', [k for k in PRESENT if SETS[k].get('writeup')])

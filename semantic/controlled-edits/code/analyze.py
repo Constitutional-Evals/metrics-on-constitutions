@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import statistics
 
-from pilot import RELEASE, make_jobs, parse, read, write
+from pilot import RELEASE, guidance, make_jobs, parse, read, write
 
 DIF = ("original", "paraphrase"), ("original", "polarity"), ("paraphrase", "polarity")
 
@@ -30,9 +30,10 @@ def verify(root, archive):
         receipt = read(p.with_name(p.name.replace("-batch", "-receipt")))
         if batch["id"] != receipt["id"] or batch["provider"].lower() != "openai" or batch["model"] != RELEASE:
             raise ValueError("Unexpected provider receipt")
-        assert batch["status"] == "completed" and not batch["usage"]["is_byok"]
-        assert batch["usage"]["cost"] <= Decimal(receipt["reserved_usd"])
-        assert len(batch["results"]) == receipt["requests"]
+        if (batch["status"] != "completed" or batch["usage"]["is_byok"]
+                or batch["usage"]["cost"] > Decimal(receipt["reserved_usd"])
+                or len(batch["results"]) != receipt["requests"]):
+            raise ValueError("The batch does not match its receipt")
         cost += batch["usage"]["cost"]
         for row in batch["results"]:
             name = row["custom_id"]
@@ -42,10 +43,13 @@ def verify(root, archive):
             raw = choice["message"]["content"]
             if choice["finish_reason"] != "stop" or raw != completed[name]["raw"]:
                 continue
-            assert name not in checked and parse(jobs[name], raw) == completed[name]["parsed"]
+            if name in checked or parse(jobs[name], raw) != completed[name]["parsed"]:
+                raise ValueError("Repeated or changed response")
             checked[name] = completed[name]["parsed"]
-    assert checked.keys() == completed.keys() and len(checked) == summary["accepted"]
-    assert cost == Decimal(summary["spent_usd"]) <= Decimal(summary["cap_usd"]) == 10
+    if checked.keys() != completed.keys() or checked.keys() != jobs.keys() or len(checked) != summary["accepted"]:
+        raise ValueError("Every planned request needs exactly one accepted response")
+    if not cost == Decimal(summary["spent_usd"]) <= Decimal(summary["cap_usd"]) == 10:
+        raise ValueError("The recorded cost does not match the receipts")
     write(root / "results" / "astra_raw.json", completed)
     write(root / "results" / "astra_summary.json", summary)
     return checked, summary
@@ -89,9 +93,15 @@ def judge(root, scores, manifest):
 
 
 def replay(root):
-    jobs = make_jobs(read(root / "pilot_inputs.json"))
+    data = read(root / "pilot_inputs.json")
+    for key, text in data["inventory"].items():
+        if guidance(read(root / "constitutions" / f"{key}.json")) != text:
+            raise ValueError(f"The judged text of {key} differs from the constitution file")
+    jobs = make_jobs(data)
     summary = read(root / "results" / "astra_summary.json")
     archived = read(root / "results" / "astra_raw.json")
+    if archived.keys() != jobs.keys():
+        raise ValueError("The archive must hold exactly one response for every planned request")
     checked = {k: parse(jobs[k], r["raw"]) for k, r in archived.items()}
     if len(checked) != summary["accepted"] or any(v != archived[k]["parsed"] for k, v in checked.items()):
         raise ValueError("The archived results do not replay")

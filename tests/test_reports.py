@@ -18,7 +18,8 @@ N = 24
 def config(**extra):
     cfg = common.load_config()
     cfg.update({'families': {'m1': 'F1', 'm2': 'F1', 'm3': 'F2', 'm4': 'F3'}, 'larger_models': ['m1', 'm2', 'm3', 'm4'],
-                'chance_shuffles': 12, 'split_halves': 3, 'random_subsets': {'sizes': [10], 'draws': 3}})
+                'chance_shuffles': 12, 'split_halves': 3, 'geometry_splits': 3, 'random_subsets': {'sizes': [10], 'draws': 3},
+                'uncertainty': {'subset_fraction': 0.8, 'draws': 50}, 'alignment': {'starts': 2, 'splits': 1, 'shuffles': 5}})
     cfg.update(extra)
     return cfg
 
@@ -100,14 +101,17 @@ def test_geometry_report(tmp_path):
     exports = {k: write_export(tmp_path / k, v, ids, 'cd-500') for k, v in q.items()}
     cfg = config()
     r = geo.geometry(exports, cfg)
+    assert r['consensus']['metric_triangle_violations'] == 0
     assert r == geo.geometry(exports, cfg)  # deterministic
     pair = {(p['a'], p['b']): p for p in r['pairs']}
     assert pair['m1', 'm2']['same_family'] and pair['m1', 'm2']['triplet'] == 1.0
     assert pair['m1', 'm3']['spearman'] > pair['m1', 'm4']['spearman']
     assert abs(r['chance']['triplet']['mean'] - 0.5) < 0.05
     assert sorted(r['larger_models']['vs_other_families']) == ['m1', 'm2', 'm3', 'm4']
-    assert len(r['larger_models']['two_models_vs_group']) == 6
+    two = r['larger_models']['two_models']
+    assert len(two) == 6 and all(not {p['a'], p['b']} & set(p['rest']) for p in two)
     for m in r['models'].values():
+        assert 0 <= m['mds_quality']['negative_eigenvalue_fraction'] < .5 and m['mds_quality']['stress_3d'] < m['mds_quality']['stress_2d']
         assert sum(m['mds_variance_share']) <= 1 + 1e-12 and np.mean(list(m['centrality'].values())) == pytest.approx(1)
     paths = geo.figures(exports, r, tmp_path / 'fig', 'test', cfg)
     assert all(Path(p).read_bytes()[:4] == b'\x89PNG' for p in paths)

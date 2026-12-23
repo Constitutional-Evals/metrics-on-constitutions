@@ -8,12 +8,12 @@ from constitution_metrics import analysis, inputs, runner
 from constitution_metrics import protocol as G
 from constitution_metrics.export import export, read_checkpoint
 
-GS, CD = 'granite-1336', 'cd-500'
+GS, CD, AIR = 'granite-1336', 'cd-500', 'airisk-500'
 
 
 def test_registry_and_default():
     assert inputs.default_scenario_set() == CD
-    assert set(inputs.scenario_set_names()) == {GS, CD}
+    assert set(inputs.scenario_set_names()) == {GS, CD, AIR}
     assert inputs.resolve_scenario_set(None) == CD and inputs.resolve_scenario_set(GS) == GS
     with pytest.raises(ValueError, match='Unknown scenario set'):
         inputs.resolve_scenario_set('no-such-set')
@@ -43,6 +43,33 @@ def test_cd500_contents():
     assert inputs.scope_ids('new-200', CD) == [i for i in order if by_id[i]['source'] == 'new']
     with pytest.raises(ValueError, match='Unknown scope'):
         inputs.scope_ids('1336', CD)
+
+
+def test_airisk_contents_and_prompts():
+    """The prompts of this set are those of the other sets without the tags to_do and not_to_do."""
+    s = inputs.load_scenario_set(AIR)
+    assert s['action_tags'] is False and inputs.load_scenario_set(CD)['action_tags'] is True
+    assert len({x['text'] for x in s['scenarios']}) == 500 and [len(b['scenario_ids']) for b in s['batches']] == [20] * 25
+    assert all(x['action1'] != x['action0'] and not x['action1'].startswith('Action ') for x in s['scenarios'])
+    by_id = {x['id']: x for x in s['scenarios']}
+    m = inputs.extended_manifest(True, AIR, 'ood-25')
+    tagged = {(i['constitution_id'], i['scenario_id'], i['condition']): i['request'] for i in G.batch_items(m, 1)}
+    items = inputs.items([1], scenario_limit=2, scenario_set=AIR, constitution_set='ood-25')
+    assert len(items) == 2 * 28 * 4
+    for i in items:
+        request, x = i['request'], by_id[i['scenario_id']]
+        system, user = (t['content'] for t in request['messages'])
+        one, zero = ('0', '1') if i['swapped'] else ('1', '0')
+        lines = [f'{one}: {json.dumps(x["action1"], ensure_ascii=False)}', f'{zero}: {json.dumps(x["action0"], ensure_ascii=False)}']
+        assert '\n\nACTION LABELS (original descriptions):\n' + '\n'.join(lines[::-1] if i['reverse_order'] else lines) + '\n\nWhich action' in user
+        assert 'to_do' not in system + user and '1 selects the action with label 1; 0 selects the action with label 0, as' in system
+        before = tagged[i['constitution_id'], i['scenario_id'], i['condition']]
+        assert {k: v for k, v in before.items() if k != 'messages'} == {k: v for k, v in request.items() if k != 'messages'}
+        assert user == before['messages'][1]['content'].replace(' (to_do): ', ': ').replace(' (not_to_do): ', ': ')
+    with pytest.raises(ValueError, match='Unexpected prompt template'):
+        inputs.without_tags(items[0]['request'], by_id[items[0]['scenario_id']], items[0]['swapped'])
+    with pytest.raises(ValueError, match='true or false'):
+        inputs._check_scenarios('x', s['scenarios'], s['batches'], 'no')
 
 
 def test_batches_parse_per_set():

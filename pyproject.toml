@@ -1,14 +1,21 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "constitution-metrics"
-version = "1.0.0"
-description = "Behavioral distances between AI constitutions measured with local open-weight models, and the constitution geometry they induce"
+version = "1.1.0"
+description = "Behavioral distances between AI constitutions measured with open-weight language models, and the geometry of the constitutions"
+readme = "README.md"
 requires-python = ">=3.11"
-# Runtime: torch, transformers>=5.24, numpy, scipy, matplotlib (installed in the run environment; see README.md).
-dependencies = []
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{name = "Serhii Mytsyk"}, {name = "Vasishta Tumuluri"}, {name = "Suhao Huang"}, {name = "Lionel Levine"}]
+# requirements.txt holds the exact versions of the stored results.
+dependencies = ["torch>=2.11", "transformers>=5.24", "accelerate>=1.16", "numpy>=2.0", "scipy>=1.15", "matplotlib>=3.10"]
+
+[project.optional-dependencies]
+test = ["pytest"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

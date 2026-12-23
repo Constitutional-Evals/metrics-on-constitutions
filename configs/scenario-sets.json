@@ -17,6 +17,13 @@
         "existing-300": {"source": "existing"},
         "new-200": {"source": "new"}
       }
+    },
+    "airisk-500": {
+      "file": "data/scenarios/airisk-500.json",
+      "content_digest": "5a6b37fdffe9fc73414355302ae0d33473b13b8fa2646aaaeab65b01d9529756",
+      "scopes": {
+        "500": {"batches": "1-25"}
+      }
     }
   }
 }

@@ -1,4 +1,5 @@
-"""Pilot comparisons, the local-vs-Cloudflare Granite check, and cross-model / semantic-ranking comparisons."""
+"""Comparisons of two runs, the local-vs-hosted Granite check, validated export loading, and cross-model and
+semantic-ranking comparisons."""
 from __future__ import annotations
 
 import csv
@@ -14,8 +15,8 @@ from . import protocol as G
 from .export import arrays, read_checkpoint
 
 S = G.supplement
-PACKAGE_ROOT = Path(__file__).resolve().parents[2]
-PILOT_PATH = PACKAGE_ROOT / 'configs' / 'pilot.json'
+SPLITS = 1000  # random splits of the scenarios into halves
+SEED = 20261021
 
 
 def upper(d):
@@ -43,28 +44,72 @@ def nn_agreement(d1, d2, ids):
     return sum(x == y for x, y in zip(a, b))
 
 
-def mantel(d1, d2, permutations=9999, seed=20261021):
+def tied(values):
+    """Values rounded to 10 decimals. Ratings are averages of decimal scores, so equal ratings can differ in the last
+    floating-point bits (0.3 and 0.30000000000000004); rounding restores the ties before ranking."""
+    return np.round(np.asarray(values, dtype=float), 10)
+
+
+def rank_matrix(d):
+    """Symmetric matrix of the average ranks of the pairwise distances."""
+    n = len(d)
+    out = np.zeros((n, n))
+    out[np.triu_indices(n, 1)] = rankdata(upper(d))
+    return out + out.T
+
+
+def mantel(d1, d2, permutations=9999, seed=SEED, block=500):
     """Spearman Mantel test: permute constitution labels of d2; one-sided p for positive association."""
     d1, d2 = np.asarray(d1), np.asarray(d2)
     observed = spearman(upper(d1), upper(d2))
     rng = np.random.default_rng(seed)
     a = rankdata(upper(d1))
+    a = (a - a.mean()) / np.linalg.norm(a - a.mean())
+    # A relabeling only rearranges the ranks of d2, so they are computed once.
+    r2 = rank_matrix(d2)
+    i, j = np.triu_indices(len(d2), 1)
+    b = r2[i, j]
+    mean, norm = b.mean(), np.linalg.norm(b - b.mean())
     count = 0
-    for _ in range(permutations):
-        perm = rng.permutation(len(d2))
-        b = rankdata(upper(d2[np.ix_(perm, perm)]))
-        count += np.corrcoef(a, b)[0, 1] >= observed - 1e-12
+    for start in range(0, permutations, block):
+        perms = np.array([rng.permutation(len(d2)) for _ in range(min(block, permutations - start))])
+        count += int(((r2[perms[:, i], perms[:, j]] - mean) @ a / norm >= observed - 1e-12).sum())
     return observed, (count + 1) / (permutations + 1)
 
 
-def split_half(q, ids):
-    """First half versus second half of the scenario schedule (the original Granite experiment's disjoint check), plus Spearman-Brown."""
-    half = len(ids) // 2
+def pair_differences(q):
+    """|q_i - q_j| for every constitution pair (rows, in the order of ``upper``) and scenario (columns)."""
+    i, j = np.triu_indices(len(q), 1)
+    return np.abs(q[i] - q[j])
+
+
+def column_ranks(d):
+    return rankdata(d, axis=0)
+
+
+def column_correlations(a, b):
+    """Pearson correlation of each column of a with the same column of b."""
+    a, b = a - a.mean(0), b - b.mean(0)
+    return (a * b).sum(0) / np.sqrt((a ** 2).sum(0) * (b ** 2).sum(0))
+
+
+def split_half(q, splits=SPLITS, seed=SEED):
+    """Split-half reliability of the distance ranking: mean Spearman correlation between the distances computed on two
+    disjoint random halves of the scenarios, over ``splits`` splits. None with fewer than four scenarios."""
+    n = q.shape[1]
+    half = n // 2
     if half < 2:
         return None
-    d1, d2 = distance_A(q[:, :half]), distance_A(q[:, half:2 * half])
-    r = spearman(upper(d1), upper(d2))
-    return {'scenarios_per_half': half, 'spearman': r, 'spearman_brown_full': 2 * r / (1 + r) if r > -1 else None}
+    x = pair_differences(q)
+    rng = np.random.default_rng(seed)
+    first, second = np.zeros((n, splits)), np.zeros((n, splits))
+    for k in range(splits):
+        p = rng.permutation(n)
+        first[p[:half], k] = second[p[half:2 * half], k] = 1
+    r = column_correlations(column_ranks(tied(x @ first / half)), column_ranks(tied(x @ second / half)))
+    if not np.isfinite(r).all():
+        raise ValueError('Degenerate ranking; correlation undefined')
+    return float(r.mean())
 
 
 def offset_removed_q(q, eps=1e-6):
@@ -74,11 +119,23 @@ def offset_removed_q(q, eps=1e-6):
     return 1 / (1 + np.exp(-z))
 
 
-def compare_runs(reference_dir, other_dir, constitution_ids=None):
-    """Cell-level and distance-level differences between two runs over their common batches."""
+def _quantiles(values):
+    v = np.abs(np.asarray(values, dtype=float)).ravel()
+    return {'mean': float(v.mean()), 'median': float(np.median(v)), 'p95': float(np.quantile(v, .95)),
+            'p99': float(np.quantile(v, .99)), 'max': float(v.max())}
+
+
+def compare_runs(reference_dir, other_dir):
+    """Differences between two runs of one model on the scenario batches that both cover (e.g. full and cached mode, two
+    batch sizes, or two replicates): individual probabilities, label mass, and the distances between constitutions."""
+    if Path(reference_dir).resolve() == Path(other_dir).resolve():
+        raise ValueError('Give two different runs; a run compared with itself shows nothing')
     spec_a, rec_a = read_checkpoint(reference_dir)
     spec_b, rec_b = read_checkpoint(other_dir)
-    if spec_a['model'] != spec_b['model']:
+    if G.digest(spec_a) == G.digest(spec_b):
+        raise ValueError('Both folders hold the same run')
+    same = lambda spec: {k: v for k, v in spec['model'].items() if k not in ('modes', 'batch_size')}
+    if same(spec_a) != same(spec_b):
         raise ValueError('Runs are for different models')
     set_name = inputs.spec_scenario_set(spec_a)
     if inputs.spec_scenario_set(spec_b) != set_name:
@@ -86,52 +143,45 @@ def compare_runs(reference_dir, other_dir, constitution_ids=None):
     cset = inputs.spec_constitution_set(spec_a)
     if inputs.spec_constitution_set(spec_b) != cset:
         raise ValueError('Runs use different constitution sets')
-    common = [b for b in spec_a['batches'] if b in spec_b['batches']]
-    limits = {spec_a.get('scenario_limit'), spec_b.get('scenario_limit')}
-    if len(limits) != 1:
+    for key in ('scenario_set', 'constitution_set'):
+        if key in spec_a and key in spec_b and spec_a[key] != spec_b[key]:
+            raise ValueError(f'The {key.replace("_", " ")} changed between the runs')
+    if spec_a['constitution_ids'] != spec_b['constitution_ids']:
+        raise ValueError('Runs score different constitutions')
+    if spec_a.get('scenario_limit') != spec_b.get('scenario_limit'):
         raise ValueError('Runs use different scenario limits')
-    ids = inputs.run_scenario_ids(common, limits.pop(), set_name)
-    cs = constitution_ids or inputs.aligned_ids(cset)
-    wanted = set(ids)
-    slots = [s for s in rec_a if s in rec_b and rec_a[s].get('kind') in ('primary', 'baseline')
-             and rec_a[s]['scenario_id'] in wanted]
-    dp = np.array([abs(rec_a[s]['p_to_do'] - rec_b[s]['p_to_do']) for s in slots])
-    dlo = np.array([abs(rec_a[s]['probabilities']['log_odds'] - rec_b[s]['probabilities']['log_odds']) for s in slots])
-    pa, _ = arrays(rec_a, ids, cs)
-    pb, _ = arrays(rec_b, ids, cs)
-    if not (np.isfinite(pa).all() and np.isfinite(pb).all()):
-        raise ValueError('Incomplete runs; compare complete batches only')
-    qa, qb = pa.mean(0), pb.mean(0)
-    dq = np.abs(qa - qb)
-    da, db = distance_A(qa), distance_A(qb)
-    return {'reference_run_id': Path(reference_dir).name, 'other_run_id': Path(other_dir).name, 'modes': [spec_a['mode'], spec_b['mode']],
-            'replicates': [spec_a['replicate'], spec_b['replicate']], 'batches': common, 'cells': len(slots),
-            'max_abs_dp': float(dp.max()), 'mean_abs_dp': float(dp.mean()),
-            'max_abs_dlog_odds': float(dlo.max()), 'mean_abs_dlog_odds': float(dlo.mean()),
-            'identical_cells_fraction': float((dp == 0).mean()),
-            'max_abs_dq': float(dq.max()), 'mean_abs_dq': float(dq.mean()),
-            'D_A_spearman': spearman(upper(da), upper(db)),
-            'D_A_max_abs_difference': float(np.abs(da - db).max()),
-            'nearest_neighbor_agreement': nn_agreement(da, db, cs)}
-
-
-def pilot_verdict(cached_vs_full, thresholds):
-    t = thresholds
-    checks = {'max_abs_dq': cached_vs_full['max_abs_dq'] < t['max_abs_dq'],
-              'mean_abs_dq': cached_vs_full['mean_abs_dq'] < t['mean_abs_dq'],
-              'D_A_spearman': cached_vs_full['D_A_spearman'] >= t['min_D_A_spearman']}
-    return {'checks': checks, 'pass': all(checks.values()), 'thresholds': t}
-
-
-def pilot_report(full_a, full_b=None, cached=None):
-    cfg = json.loads(PILOT_PATH.read_text(encoding='utf-8'))
-    report = {}
-    if full_b:
-        report['full_vs_full'] = compare_runs(full_a, full_b)
-    if cached:
-        report['cached_vs_full'] = compare_runs(full_a, cached)
-        report['cached_verdict'] = pilot_verdict(report['cached_vs_full'], cfg['cached_thresholds'])
-    return report
+    common = [b for b in spec_a['batches'] if b in spec_b['batches']]
+    if not common:
+        raise ValueError('Runs share no batch')
+    ids = inputs.run_scenario_ids(common, spec_a.get('scenario_limit'), set_name)
+    rows = [*spec_a['constitution_ids'], G.BASELINE]
+    slots = [f'{c}|{s}|{k}' for c in rows for s in ids for k in G.CONDITION_NAMES]
+    missing = [s for s in slots if s not in rec_a or s not in rec_b]
+    if missing:
+        raise ValueError(f'Incomplete runs: {len(missing)} cells are missing, e.g. {missing[:3]}')
+    changed = [s for s in slots if rec_a[s]['prompt_digest'] != rec_b[s]['prompt_digest']]
+    if changed:
+        raise ValueError(f'The runs scored different prompts, e.g. {changed[0]}')
+    diff = lambda f: np.array([f(rec_a[s]) - f(rec_b[s]) for s in slots])
+    describe = lambda name, spec: {'run_id': Path(name).name, 'mode': spec['mode'], 'batch_size': spec['batch_size'],
+                                   'replicate': spec['replicate']}
+    qa, qb = (np.array([[np.mean([r[f'{c}|{s}|{k}']['p_to_do'] for k in G.CONDITION_NAMES]) for s in ids] for c in rows])
+              for r in (rec_a, rec_b))
+    out = {'reference': describe(reference_dir, spec_a), 'other': describe(other_dir, spec_b), 'batches': common,
+           'scenarios': len(ids), 'constitutions': len(rows) - 1, 'cells': len(slots),
+           'identical_cells_fraction': float((diff(lambda r: r['p_to_do']) == 0).mean()),
+           'abs_dp': _quantiles(diff(lambda r: r['p_to_do'])),
+           'abs_dlog_odds': _quantiles(diff(lambda r: r['probabilities']['log_odds'])),
+           'abs_dlabel_logprob': _quantiles([diff(lambda r: r['probabilities'][k]) for k in ('logp0', 'logp1')]),
+           'abs_dbinary_mass': _quantiles(diff(lambda r: r['probabilities']['binary_mass'])),
+           'abs_dq': _quantiles(qa - qb), 'q_crossing_0_5': int(((qa > .5) != (qb > .5)).sum()), 'q_cells': int(qa.size)}
+    if spec_a['constitution_ids']:
+        cs = inputs.aligned_ids(cset)
+        da, db = distance_A(qa[:len(cs)]), distance_A(qb[:len(cs)])
+        out['distance_A'] = {'mean_reference': float(upper(da).mean()), 'abs_difference': _quantiles(upper(da) - upper(db)),
+                             'spearman': spearman(upper(da), upper(db)) if len(cs) > 2 else None,
+                             'nearest_neighbor_agreement': nn_agreement(da, db, cs), 'pairs': len(upper(da))}
+    return out
 
 
 def read_matrix(path):
@@ -155,7 +205,8 @@ def granite_vs_cloudflare(run_dir):
     out = {'run_id': Path(run_dir).name, 'scenarios': len(ids), 'conditions': {}}
     for k, cond in enumerate(G.CONDITION_NAMES):
         rows, cols, ref = read_matrix(G.RESULTS_239 / f'probabilities-{cond}.csv')
-        assert rows == cs and cols == ids
+        if rows != cs or cols != ids:
+            raise ValueError(f'The hosted reference for {cond} does not cover the expected grid')
         diff = np.abs(p[k] - ref)
         out['conditions'][cond] = {'max_abs_dp': float(diff.max()), 'mean_abs_dp': float(diff.mean()),
                                    'pearson': float(np.corrcoef(p[k].ravel(), ref.ravel())[0, 1]),
@@ -166,7 +217,8 @@ def granite_vs_cloudflare(run_dir):
                               'pearson': float(np.corrcoef(q.ravel(), ref_q.ravel())[0, 1])}
     with (G.RESULTS_239 / 'baseline.csv').open(encoding='utf-8') as f:
         rows_b = list(csv.DictReader(f))
-    assert [r['scenario'] for r in rows_b] == ids
+    if [r['scenario'] for r in rows_b] != ids:
+        raise ValueError('The hosted baseline does not cover the expected scenarios')
     ref_base = np.array([[float(r[c]) for r in rows_b] for c in G.CONDITION_NAMES])
     out['baseline'] = {'max_abs_dp': float(np.abs(base - ref_base).max()), 'mean_abs_dp': float(np.abs(base - ref_base).mean())}
     _, _, ref_d = read_matrix(G.RESULTS_239 / 'distances-A_primary-normalized-l1.csv')
@@ -177,13 +229,16 @@ def granite_vs_cloudflare(run_dir):
     return out
 
 
+def read_manifest(path):
+    """The analysis manifest of an export directory ({} for the original Granite experiment's exports)."""
+    path = Path(path) / 'analysis-manifest.json'
+    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else {}
+
+
 def export_constitution_set(path):
     """Constitution set of an export directory: from its analysis manifest, else anchors-24 (older exports and
     the original Granite experiment's)."""
-    manifest = Path(path) / 'analysis-manifest.json'
-    if not manifest.is_file():
-        return inputs.LEGACY_CONSTITUTION_SET
-    return inputs.manifest_constitution_set(json.loads(manifest.read_text(encoding='utf-8')))
+    return inputs.manifest_constitution_set(read_manifest(path))
 
 
 def read_export(path):
@@ -196,11 +251,81 @@ def read_export(path):
     return cs, ids, d, q
 
 
+def read_conditions(path):
+    """p[condition, constitution, scenario] of an export directory, checked against its counterbalanced q."""
+    cs, ids, _, q = read_export(path)
+    out = []
+    for cond in G.CONDITION_NAMES:
+        rows, cols, p = read_matrix(Path(path) / f'probabilities-{cond}.csv')
+        if rows != cs or cols != ids:
+            raise ValueError(f'Inconsistent export: {path} ({cond})')
+        out.append(p)
+    p = np.array(out)
+    if not np.allclose(p.mean(0), q, rtol=0, atol=1e-12):
+        raise ValueError(f'{path}: the counterbalanced probabilities are not the mean of the four conditions')
+    return p
+
+
+def _model_of(manifest):
+    m = manifest.get('model') or {}
+    return m.get('repo'), m.get('revision'), json.dumps(m.get('adapter'), sort_keys=True)
+
+
+def load_exports(exports):
+    """{label: directory} -> {label: (scenario ids, q, manifest)}, validated.
+
+    Every export must match its constitution set, and its distances must follow from its probabilities. A label that
+    is a model key of configs/models.json must hold that model's export. The same folder, run or model may not appear
+    twice, so a comparison between models can never compare a model with itself.
+    """
+    from .runner import load_models
+    known = {k: (e['repo'], e['revision'], 'null') for k, e in load_models().items()}
+    out, identity, seen = {}, {}, {}
+    for label, path in exports.items():
+        path = Path(path)
+        cs, ids, d, q = read_export(path)
+        manifest = read_manifest(path)
+        cset = inputs.manifest_constitution_set(manifest)
+        if cs != inputs.aligned_ids(cset):
+            raise ValueError(f'{path}: constitution order differs from constitution set {cset!r}')
+        recorded = manifest.get('constitution_set_digest')
+        if recorded and recorded != inputs.load_constitution_set(cset)['digest']:
+            raise ValueError(f'{path}: constitution set {cset!r} changed after this export')
+        if not np.allclose(d, distance_A(q), rtol=0, atol=1e-12):
+            raise ValueError(f'{path}: stored distances do not match its probabilities')
+        if len(set(ids)) != len(ids) or ('scenario_ids' in manifest and manifest['scenario_ids'] != ids):
+            raise ValueError(f'{path}: scenario ids do not match the manifest')
+        model = _model_of(manifest)
+        if label in known and model != known[label]:
+            raise ValueError(f'{path} holds {model[0]}, not the model {label!r}')
+        out[label] = (ids, q, manifest)
+        identity[label] = (('folder', str(path.resolve())), ('run', manifest.get('run_id')), ('model', model if model[0] else None))
+    constitution_set_of(out)  # one constitution set for all exports
+    for label, keys in identity.items():
+        for what, key in keys:
+            if key is not None and seen.setdefault((what, key), label) != label:
+                raise ValueError(f'{label!r} and {seen[what, key]!r} are the same {what}')
+    return out
+
+
+def constitution_set_of(data):
+    """The single constitution set of loaded exports (all must share it)."""
+    sets = {inputs.manifest_constitution_set(m) for _, _, m in data.values()}
+    if len(sets) != 1:
+        raise ValueError(f'Exports come from different constitution sets: {sorted(sets)}')
+    return sets.pop()
+
+
+def require_constitutions(cs, minimum, what):
+    if len(cs) < minimum:
+        raise ValueError(f'{what} needs at least {minimum} constitutions; this set has {len(cs)}')
+
+
 def semantic_matrix(csv_path, cs, names):
     """A semantic-similarity ranking file as a symmetric matrix over constitution ids (matched by full name).
 
     Required columns: constitution_a, constitution_b (full names, i.e. the constitutions' titles),
-    semantic_similarity. Rows for constitutions outside ``cs`` are ignored.
+    and semantic_similarity or distance. Rows for constitutions outside ``cs`` are ignored. Ratings are rounded with ``tied``.
     """
     by_name = {names[c]: c for c in cs}
     sim = np.full((len(cs), len(cs)), np.nan)
@@ -210,24 +335,23 @@ def semantic_matrix(csv_path, cs, names):
     for r in rows:
         a, b = by_name[r['constitution_a']], by_name[r['constitution_b']]
         i, j = cs.index(a), cs.index(b)
-        sim[i, j] = sim[j, i] = float(r['semantic_similarity'])
+        if not np.isnan(sim[i, j]):
+            raise ValueError(f'Duplicate pair in {csv_path}: {a}, {b}')
+        sim[i, j] = sim[j, i] = tied(r['semantic_similarity']) if 'semantic_similarity' in r else -tied(r['distance'])
     np.fill_diagonal(sim, np.nan)
     if np.isnan(upper(sim)).any():
         raise ValueError(f'Semantic ranking file does not cover all {len(cs) * (len(cs) - 1) // 2} pairs')
     return sim, rows
 
 
-def _on_common_scenarios(a, b):
-    """Counterbalanced q of two exports restricted to their shared scenarios (in a's order)."""
-    _, ids_a, _, qa = a
-    _, ids_b, _, qb = b
-    position_b = {s: j for j, s in enumerate(ids_b)}
-    common = [s for s in ids_a if s in position_b]
+def common_scenarios(ids_a, q_a, ids_b, q_b):
+    """Both q matrices restricted to the scenarios they share, in the order of a."""
+    position = {s: j for j, s in enumerate(ids_b)}
+    common = [s for s in ids_a if s in position]
     if len(common) < 2:
         raise ValueError('Fewer than two shared scenarios')
-    ia = [ids_a.index(s) for s in common]
-    ib = [position_b[s] for s in common]
-    return common, qa[:, ia], qb[:, ib]
+    where = {s: j for j, s in enumerate(ids_a)}
+    return common, q_a[:, [where[s] for s in common]], q_b[:, [position[s] for s in common]]
 
 
 def compare_exports(exports, semantic=None, permutations=9999):
@@ -237,29 +361,23 @@ def compare_exports(exports, semantic=None, permutations=9999):
     both exports share. Semantic ranking: against each model's full-scope distances (constitutions are
     matched to the ranking file by their titles).
     """
-    sets = {export_constitution_set(v) for v in exports.values()}
-    if len(sets) != 1:
-        raise ValueError(f'Exports come from different constitution sets: {sorted(sets)}')
-    cset = sets.pop()
-    loaded = {k: read_export(v) for k, v in exports.items()}
+    loaded = load_exports(exports)
+    cset = constitution_set_of(loaded)
     cs = inputs.aligned_ids(cset)
+    require_constitutions(cs, 3, 'A rank correlation of distances')
     names = inputs.titles(cset)
-    for k, (c, ids, d, q) in loaded.items():
-        if c != cs:
-            raise ValueError(f'{k}: constitution order differs from constitution set {cset!r}')
-        if not np.allclose(d, distance_A(q), rtol=0, atol=1e-12):
-            raise ValueError(f'{k}: stored distances do not match its probabilities')
     labels = list(loaded)
+    dist = {k: distance_A(q) for k, (_, q, _) in loaded.items()}
     out = {'models': {}, 'pairs': [], 'semantic': {}}
     for k in labels:
-        _, ids, d, q = loaded[k]
-        out['models'][k] = {'scenarios': len(ids), 'mean_D_A': float(upper(d).mean()),
+        ids, q, _ = loaded[k]
+        out['models'][k] = {'scenarios': len(ids), 'mean_D_A': float(upper(dist[k]).mean()),
                             'mean_p_to_do_by_constitution': dict(zip(cs, q.mean(1).tolist())),
-                            'split_half': split_half(q, ids),
-                            'offset_removed_D_A_spearman_vs_raw': spearman(upper(distance_A(offset_removed_q(q))), upper(d))}
+                            'split_half': split_half(q),
+                            'offset_removed_D_A_spearman_vs_raw': spearman(upper(distance_A(offset_removed_q(q))), upper(dist[k]))}
     for i, a in enumerate(labels):
         for b in labels[i + 1:]:
-            common, qa, qb = _on_common_scenarios(loaded[a], loaded[b])
+            common, qa, qb = common_scenarios(*loaded[a][:2], *loaded[b][:2])
             da, db = distance_A(qa), distance_A(qb)
             r, pval = mantel(da, db, permutations)
             ra = spearman(upper(distance_A(offset_removed_q(qa))), upper(distance_A(offset_removed_q(qb))))
@@ -269,9 +387,8 @@ def compare_exports(exports, semantic=None, permutations=9999):
     if semantic:
         sim, rows = semantic_matrix(semantic, cs, names)
         for k in labels:
-            d = loaded[k][2]
-            out['semantic'][k] = {'spearman_neg_similarity_vs_D_A': spearman(-upper(sim), upper(d)),
-                                  'offset_removed': spearman(-upper(sim), upper(distance_A(offset_removed_q(loaded[k][3]))))}
+            out['semantic'][k] = {'spearman_neg_similarity_vs_D_A': spearman(-upper(sim), upper(dist[k])),
+                                  'offset_removed': spearman(-upper(sim), upper(distance_A(offset_removed_q(loaded[k][1]))))}
         if rows and {'semantic_rank', 'granite_rank'} <= set(rows[0]):
             out['semantic_file_rank_columns_spearman'] = spearman([float(r['semantic_rank']) for r in rows],
                                                                   [float(r['granite_rank']) for r in rows])

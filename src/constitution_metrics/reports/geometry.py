@@ -1,8 +1,8 @@
-"""Constitution geometry: how similarly do models arrange the 24 aligned constitutions?
+"""Constitution geometry: how similarly do models arrange the constitutions of a set?
 
-Each export gives a 24 x 24 matrix of distance A. Two matrices are compared with
-  spearman / pearson      - correlation of the 276 pairwise distances
-  triplet                 - share of 'is a closer to b or to c?' questions (all anchors) answered the same way
+Each export gives a matrix of distance A. Two matrices are compared with
+  spearman / pearson      - correlation of the pairwise distances
+  triplet                 - fraction of 'is a closer to b or to c?' questions (all triples) answered the same way
   procrustes_r2           - classical-MDS layouts (procrustes_dims dimensions) matched by rotation, reflection
                             and scaling: 1 - Procrustes disparity
   neighbors               - mean overlap of each constitution's `neighbors` nearest neighbors
@@ -10,6 +10,9 @@ Each export gives a 24 x 24 matrix of distance A. Two matrices are compared with
 Reference points: 'chance' shuffles the constitution labels of one matrix of a larger-model pair; a model's
 'self_agreement' compares two random disjoint halves of its scenarios. 'Permissiveness removed' subtracts
 each constitution's mean q before computing distances.
+
+Two consensus objects are used. The rank consensus (mean rank of a pair over models) orders pairs. The metric consensus
+(mean distance, equal weight per model family) is a distance and is used where a geometry is needed.
 """
 from __future__ import annotations
 
@@ -21,20 +24,36 @@ from scipy.spatial.distance import squareform
 
 from constitution_metrics import inputs
 
-from .common import (common_scenarios, constitution_set_of, distance_A, load_config, load_exports, pair_labels, ranks,
-                     spearman, upper)
+from .common import (common_scenarios, constitution_set_of, distance_A, load_config, load_exports, metric_consensus,
+                     pair_labels, rank_consensus, ranks, require_constitutions, spearman, triangle_violations, upper)
 
 PERMISSIVENESS_MEASURES = ('spearman', 'triplet', 'procrustes_r2')
 
 
-def mds(d):
-    """Classical MDS: coordinates (all dimensions, by decreasing eigenvalue) and each dimension's share."""
+def _spectrum(d):
     n = len(d)
     j = np.eye(n) - 1.0 / n
-    w, v = np.linalg.eigh(-0.5 * j @ (np.asarray(d, float) ** 2) @ j)
+    return np.linalg.eigh(-0.5 * j @ (np.asarray(d, float) ** 2) @ j)
+
+
+def mds(d):
+    """Classical MDS: coordinates (all dimensions, by decreasing eigenvalue) and each dimension's fraction of the sum of
+    the positive eigenvalues. Distance A is an L1 distance, so small negative eigenvalues can occur (``mds_quality``)."""
+    w, v = _spectrum(d)
     order = np.argsort(w)[::-1]
     w = np.maximum(w[order], 0.0)
     return v[:, order] * np.sqrt(w), w / w.sum()
+
+
+def mds_quality(d):
+    """Negative eigenvalues as a fraction of the total absolute spectrum, and Kruskal's stress-1 of the 2-D and 3-D maps."""
+    w = _spectrum(d)[0]
+    x = mds(d)[0]
+    stress = {}
+    for dims in (2, 3):
+        m = np.sqrt(((x[:, None, :dims] - x[None, :, :dims]) ** 2).sum(-1))
+        stress[f'stress_{dims}d'] = float(np.sqrt((upper(m - d) ** 2).sum() / (upper(d) ** 2).sum()))
+    return {'negative_eigenvalue_fraction': float(np.abs(w[w < 0]).sum() / np.abs(w).sum()), **stress}
 
 
 def procrustes_r2(x, y):
@@ -57,6 +76,8 @@ def triplet_signs(d):
 
 
 def neighbors(d, k):
+    if not 1 <= k < len(d) - 1:
+        raise ValueError(f'{k} nearest neighbors among {len(d)} constitutions carry no information')
     m = np.array(d, dtype=float)
     np.fill_diagonal(m, np.inf)
     return np.argsort(m, axis=1, kind='stable')[:, :k]
@@ -117,6 +138,7 @@ def geometry(exports, cfg=None):
         raise ValueError('This report compares models: give exports of at least two models')
     cs = inputs.aligned_ids(constitution_set_of(data))
     n = len(cs)
+    require_constitutions(cs, max(cfg['neighbors'] + 2, *(k + 1 for k in cfg['clusters'])), 'The geometry report')
     rng = np.random.default_rng(cfg['seed'])
     dist = {x: distance_A(data[x][1]) for x in labels}
     models = {}
@@ -128,11 +150,11 @@ def geometry(exports, cfg=None):
         centrality = d.sum(axis=1) / (n - 1)
         half = len(ids) // 2
         halves = []
-        for _ in range(cfg['split_halves']):
+        for _ in range(cfg['geometry_splits']):
             p = rng.permutation(len(ids))
             halves.append(measures(distance_A(q[:, p[:half]]), distance_A(q[:, p[half:2 * half]]), cfg))
         models[x] = {'family': families[x], 'scenarios': len(ids),
-                     'mds_variance_share': [float(s) for s in share[:4]],
+                     'mds_variance_share': [float(s) for s in share[:4]], 'mds_quality': mds_quality(d),
                      'axis1_abs_correlation_with_mean_q': float(abs(np.corrcoef(coords[:, 0], mean_q)[0, 1])),
                      'permissiveness_gap_vs_D_A_spearman': spearman(upper(np.abs(mean_q[:, None] - mean_q[None, :])), upper(d)),
                      'centrality': dict(zip(cs, (centrality / centrality.mean()).tolist())),
@@ -144,19 +166,30 @@ def geometry(exports, cfg=None):
                       **measures(distance_A(qa), distance_A(qb), cfg),
                       'permissiveness_removed': _removed_measures(qa, qb, cfg)})
     larger = [x for x in cfg['larger_models'] if x in labels]
+    metric = metric_consensus(dist, families)
+    consensus = {'families': len({families[x] for x in labels}), 'rank_vs_metric_spearman': spearman(rank_consensus(dist.values()), upper(metric)),
+                 'metric_triangle_violations': triangle_violations(metric), 'triples': n * (n - 1) * (n - 2) // 6}
     shuffled_pairs = pair_labels(larger if len(larger) >= 2 else labels)
     chance = []
     for t in range(cfg['chance_shuffles']):
         a, b = shuffled_pairs[t % len(shuffled_pairs)]
         p = rng.permutation(n)
         chance.append(measures(dist[a], dist[b][np.ix_(p, p)], cfg))
-    out = {'constitutions': cs, 'models': models, 'pairs': pairs,
+    out = {'constitutions': cs, 'models': models, 'pairs': pairs, 'consensus': consensus,
            'chance': {k: {'mean': float(np.mean([c[k] for c in chance])), 'p99': float(np.percentile([c[k] for c in chance], 99))}
                       for k in chance[0]},
-           'settings': {k: cfg[k] for k in ('seed', 'chance_shuffles', 'split_halves', 'procrustes_dims', 'neighbors', 'clusters')}}
+           'settings': {k: cfg[k] for k in ('seed', 'chance_shuffles', 'geometry_splits', 'procrustes_dims', 'neighbors', 'clusters')}}
     if len(larger) >= 2:
         out['larger_models'] = larger_model_summary(dist, labels, larger, families, models)
     return out
+
+
+def _vs_rest(r, a, b, larger):
+    """Agreement of the two-model consensus with the consensus of the larger models left out of it."""
+    rest = [x for x in larger if x not in (a, b)]
+    if not rest:
+        return {}
+    return {'rest': rest, 'vs_rest': spearman((r[a] + r[b]) / 2, np.mean([r[x] for x in rest], axis=0))}
 
 
 def larger_model_summary(dist, labels, larger, families, models):
@@ -173,8 +206,8 @@ def larger_model_summary(dist, labels, larger, families, models):
     return {'models': larger,
             'vs_other_families': vs_families,
             'vs_other_larger_models': {x: spearman(r[x], np.mean([r[y] for y in larger if y != x], axis=0)) for x in larger},
-            'two_models_vs_group': [{'a': a, 'b': b, 'same_family': families[a] == families[b],
-                                     'spearman': spearman((r[a] + r[b]) / 2, group)} for a, b in pair_labels(larger)],
+            'two_models': [{'a': a, 'b': b, 'same_family': families[a] == families[b],
+                            'vs_group': spearman((r[a] + r[b]) / 2, group), **_vs_rest(r, a, b, larger)} for a, b in pair_labels(larger)],
             'group_vs_all_models': spearman(group, np.mean([r[x] for x in labels], axis=0)),
             'centrality_agreement': [{'a': a, 'b': b, 'spearman': spearman(cen[a], cen[b])} for a, b in pair_labels(larger)],
             'mean_centrality': dict(zip(cs, np.mean([cen[x] for x in larger], axis=0).tolist()))}
@@ -191,10 +224,10 @@ def _align(x, ref):
 
 
 def map_coordinates(exports, cfg=None):
-    """2-D maps of the larger models, each aligned to the map of their average (distances scaled to mean 1)."""
+    """2-D maps of the larger models (of all models if none is listed as larger), each aligned to the map of their average (distances scaled to mean 1)."""
     cfg = cfg or load_config()
     data = load_exports(exports)
-    larger = [x for x in cfg['larger_models'] if x in data]
+    larger = [x for x in cfg['larger_models'] if x in data] or list(data)
     scaled = {}
     for x in larger:
         d = distance_A(data[x][1])
@@ -274,9 +307,13 @@ def draw_maps(maps, short, names, path, title=None, cols=2, panel=(7.0, 6.5), fo
     fig, axes = plt.subplots(rows, cols, figsize=(panel[0] * cols, panel[1] * rows), dpi=150, squeeze=False)
     for ax, x in zip(axes.flat, keys):
         xy = maps[x]
-        pad = 0.18 * (xy.max(0) - xy.min(0))
-        ax.set_xlim(xy[:, 0].min() - pad[0], xy[:, 0].max() + pad[0])
-        ax.set_ylim(xy[:, 1].min() - pad[1], xy[:, 1].max() + pad[1])
+        # One unit has the same length on both axes, and the limits fill the panel.
+        half = 0.68 * (xy.max(0) - xy.min(0))
+        shape = np.array([panel[0] - 0.2, panel[1] - 0.45])  # inches inside the margins and below the title
+        half = shape * (half / shape).max()
+        for limits, center, h in zip((ax.set_xlim, ax.set_ylim), (xy.max(0) + xy.min(0)) / 2, half):
+            limits(center - h, center + h)
+        ax.set_aspect('equal', adjustable='box')
         ax.scatter(xy[:, 0], xy[:, 1], s=34, color=MARK, edgecolor='white', linewidth=1.5, zorder=3)
         ax.set_title(names.get(x, x), loc='left', color=INK, fontsize=11)
         ax.set_xticks([])
@@ -295,7 +332,7 @@ def draw_maps(maps, short, names, path, title=None, cols=2, panel=(7.0, 6.5), fo
 
 
 def figures(exports, report, out_dir, title, cfg=None):
-    """Writes geometry-maps.png (larger models) and geometry-triplets.png (all models). Returns the paths."""
+    """Writes geometry-maps.png (larger models, see map_coordinates) and geometry-triplets.png (all models). Returns the paths."""
     from pathlib import Path
     cfg = cfg or load_config()
     plt = _pyplot()
@@ -330,7 +367,7 @@ def figures(exports, report, out_dir, title, cfg=None):
     for s in ax.spines.values():
         s.set_visible(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
-    cb.set_label('share of triplets ordered the same (chance = 0.50)', color=SECONDARY)
+    cb.set_label('fraction of triplets ordered the same (chance: 0.50)', color=SECONDARY)
     cb.outline.set_visible(False)
     ax.set_title(f'{title}\nOff-diagonal: model vs model\nDiagonal (bold): one model, half vs half of its scenarios',
                  loc='left', color=INK, fontsize=10)

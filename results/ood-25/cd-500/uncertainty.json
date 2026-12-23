@@ -1,0 +1,831 @@
+{
+  "scenario_set": "cd-500",
+  "constitution_set": "ood-25",
+  "scenarios": 500,
+  "subset_size": 400,
+  "strata": 16,
+  "statistics": {
+    "mean_distance|smollm3-3b": {
+      "estimate": 0.05875260495025739,
+      "se": 0.00042815761212571814,
+      "low": 0.05791341603049098,
+      "high": 0.05959179387002379
+    },
+    "mean_distance|granite-4.0-h-micro": {
+      "estimate": 0.13236236759055553,
+      "se": 0.0024962621125162623,
+      "low": 0.12746969385002366,
+      "high": 0.1372550413310874
+    },
+    "mean_distance|llama-3.1-8b": {
+      "estimate": 0.07508134216727022,
+      "se": 0.0008295896898332306,
+      "low": 0.07345534637519709,
+      "high": 0.07670733795934336
+    },
+    "mean_distance|gemma-4-12b": {
+      "estimate": 0.3022441342584909,
+      "se": 0.00503350545717468,
+      "low": 0.2923784635624285,
+      "high": 0.31210980495455326
+    },
+    "mean_distance|phi-4": {
+      "estimate": 0.24035403804132302,
+      "se": 0.003591823194823812,
+      "low": 0.23331406457946835,
+      "high": 0.2473940115031777
+    },
+    "mean_distance|gemma-4-26b-a4b": {
+      "estimate": 0.2534969763258593,
+      "se": 0.0048736613560897415,
+      "low": 0.24394460006792343,
+      "high": 0.2630493525837952
+    },
+    "mean_distance|olmo-3.1-32b": {
+      "estimate": 0.1984076609727727,
+      "se": 0.0027662798923462043,
+      "low": 0.19298575238377416,
+      "high": 0.20382956956177126
+    },
+    "agreement|smollm3-3b|granite-4.0-h-micro": {
+      "estimate": 0.30161535128168093,
+      "se": 0.01594774909363204,
+      "low": 0.2703577630581621,
+      "high": 0.33287293950519975,
+      "without_one_constitution": [
+        0.2655367360625562,
+        0.35510566344658323
+      ]
+    },
+    "agreement|smollm3-3b|llama-3.1-8b": {
+      "estimate": 0.017249524994722164,
+      "se": 0.010548217705635226,
+      "low": -0.0034249817083228766,
+      "high": 0.0379240316977672,
+      "without_one_constitution": [
+        -0.04618256018036272,
+        0.06396198684379503
+      ]
+    },
+    "agreement|smollm3-3b|gemma-4-12b": {
+      "estimate": 0.2359892887698752,
+      "se": 0.016361997017003877,
+      "low": 0.20391977461654762,
+      "high": 0.26805880292320283,
+      "without_one_constitution": [
+        0.19891782366119204,
+        0.29502661206318403
+      ]
+    },
+    "agreement|smollm3-3b|phi-4": {
+      "estimate": 0.2533201480016445,
+      "se": 0.015024799951130749,
+      "low": 0.2238715400974282,
+      "high": 0.28276875590586076,
+      "without_one_constitution": [
+        0.21525491930765828,
+        0.3269085772177908
+      ]
+    },
+    "agreement|smollm3-3b|gemma-4-26b-a4b": {
+      "estimate": 0.24104623384704274,
+      "se": 0.01478130278058109,
+      "low": 0.21207488039710382,
+      "high": 0.27001758729698166,
+      "without_one_constitution": [
+        0.20523166050712746,
+        0.29449751002411495
+      ]
+    },
+    "agreement|smollm3-3b|olmo-3.1-32b": {
+      "estimate": 0.13423838042644917,
+      "se": 0.01528776315262216,
+      "low": 0.10427436464730974,
+      "high": 0.1642023962055886,
+      "without_one_constitution": [
+        0.10567200810490718,
+        0.1997973773205291
+      ]
+    },
+    "agreement|granite-4.0-h-micro|llama-3.1-8b": {
+      "estimate": 0.34869987444304934,
+      "se": 0.01761731946845125,
+      "low": 0.3141699282848849,
+      "high": 0.3832298206012138,
+      "without_one_constitution": [
+        0.2978165265906594,
+        0.40338408413121957
+      ]
+    },
+    "agreement|granite-4.0-h-micro|gemma-4-12b": {
+      "estimate": 0.6093658818431316,
+      "se": 0.02566782667540912,
+      "low": 0.5590569415593297,
+      "high": 0.6596748221269334,
+      "without_one_constitution": [
+        0.5639525691699605,
+        0.668085215679
+      ]
+    },
+    "agreement|granite-4.0-h-micro|phi-4": {
+      "estimate": 0.6497654418382427,
+      "se": 0.02142073618635647,
+      "low": 0.607780798912984,
+      "high": 0.6917500847635014,
+      "without_one_constitution": [
+        0.6064702273084003,
+        0.7074647907421412
+      ]
+    },
+    "agreement|granite-4.0-h-micro|gemma-4-26b-a4b": {
+      "estimate": 0.5337903754486161,
+      "se": 0.028143632703492672,
+      "low": 0.47862885534977045,
+      "high": 0.5889518955474617,
+      "without_one_constitution": [
+        0.4754538319944065,
+        0.5946781581313052
+      ]
+    },
+    "agreement|granite-4.0-h-micro|olmo-3.1-32b": {
+      "estimate": 0.5606831187013189,
+      "se": 0.026527485461910135,
+      "low": 0.5086892471959751,
+      "high": 0.6126769902066628,
+      "without_one_constitution": [
+        0.5042148371170503,
+        0.6331376549992151
+      ]
+    },
+    "agreement|llama-3.1-8b|gemma-4-12b": {
+      "estimate": 0.38201091123234704,
+      "se": 0.01564838147563721,
+      "low": 0.3513400835400981,
+      "high": 0.412681738924596,
+      "without_one_constitution": [
+        0.329341190907664,
+        0.44856494627645155
+      ]
+    },
+    "agreement|llama-3.1-8b|phi-4": {
+      "estimate": 0.3045633840376004,
+      "se": 0.015623947438352995,
+      "low": 0.27394044705842857,
+      "high": 0.33518632101677226,
+      "without_one_constitution": [
+        0.25748148570939344,
+        0.36529216192691316
+      ]
+    },
+    "agreement|llama-3.1-8b|gemma-4-26b-a4b": {
+      "estimate": 0.2588015422393582,
+      "se": 0.01536858658615891,
+      "low": 0.22867911253048673,
+      "high": 0.28892397194822966,
+      "without_one_constitution": [
+        0.18413321727715073,
+        0.3130982719995434
+      ]
+    },
+    "agreement|llama-3.1-8b|olmo-3.1-32b": {
+      "estimate": 0.2808146757186191,
+      "se": 0.01628108996003653,
+      "low": 0.24890373939694752,
+      "high": 0.3127256120402907,
+      "without_one_constitution": [
+        0.21788958490889115,
+        0.34938599620439204
+      ]
+    },
+    "agreement|gemma-4-12b|phi-4": {
+      "estimate": 0.8376510850120557,
+      "se": 0.011933279240010787,
+      "low": 0.8142618577016345,
+      "high": 0.8610403123224768,
+      "without_one_constitution": [
+        0.8246817254320001,
+        0.8681942323882365
+      ]
+    },
+    "agreement|gemma-4-12b|gemma-4-26b-a4b": {
+      "estimate": 0.9100554450605006,
+      "se": 0.007867741331836675,
+      "low": 0.8946346720501007,
+      "high": 0.9254762180709005,
+      "without_one_constitution": [
+        0.88898788544684,
+        0.9417565388621738
+      ]
+    },
+    "agreement|gemma-4-12b|olmo-3.1-32b": {
+      "estimate": 0.8069307436749297,
+      "se": 0.012438167983513139,
+      "low": 0.7825519344272439,
+      "high": 0.8313095529226154,
+      "without_one_constitution": [
+        0.7782560180362723,
+        0.8459907820950043
+      ]
+    },
+    "agreement|phi-4|gemma-4-26b-a4b": {
+      "estimate": 0.8194717719085768,
+      "se": 0.011730607308956496,
+      "low": 0.796479781583022,
+      "high": 0.8424637622341316,
+      "without_one_constitution": [
+        0.8061049357172415,
+        0.8528862316462379
+      ]
+    },
+    "agreement|phi-4|olmo-3.1-32b": {
+      "estimate": 0.880675118612429,
+      "se": 0.007630278490918763,
+      "low": 0.8657197727702282,
+      "high": 0.8956304644546298,
+      "without_one_constitution": [
+        0.8700863286768168,
+        0.89305574977526
+      ]
+    },
+    "agreement|gemma-4-26b-a4b|olmo-3.1-32b": {
+      "estimate": 0.8077378637540417,
+      "se": 0.012700415331389795,
+      "low": 0.7828450497045176,
+      "high": 0.8326306778035657,
+      "without_one_constitution": [
+        0.7809323497096218,
+        0.8477561678629015
+      ]
+    },
+    "agreement|all pairs": {
+      "estimate": 0.48449886480220145,
+      "se": 0.00925941761386564,
+      "low": 0.4663504062790248,
+      "high": 0.5026473233253781,
+      "without_one_constitution": [
+        0.45453692020322056,
+        0.5107758980934306
+      ]
+    },
+    "agreement|larger models": {
+      "estimate": 0.843753671337089,
+      "se": 0.007948698467661245,
+      "low": 0.828174222340473,
+      "high": 0.859333120333705,
+      "without_one_constitution": [
+        0.8254196334717446,
+        0.8660646014373844
+      ]
+    },
+    "two models vs the other larger models|gemma-4-12b|phi-4": {
+      "estimate": 0.9332746425691283,
+      "se": 0.004521736024359937,
+      "low": 0.9244120399613828,
+      "high": 0.9421372451768738,
+      "without_one_constitution": [
+        0.9240794248915183,
+        0.9553575607536849
+      ]
+    },
+    "two models vs the other larger models|gemma-4-12b|gemma-4-26b-a4b": {
+      "estimate": 0.8591470967732368,
+      "se": 0.007954799832897921,
+      "low": 0.8435556891007568,
+      "high": 0.8747385044457167,
+      "without_one_constitution": [
+        0.84556861777729,
+        0.8929829135172249
+      ]
+    },
+    "two models vs the other larger models|gemma-4-12b|olmo-3.1-32b": {
+      "estimate": 0.9414820748336795,
+      "se": 0.0035433862597315856,
+      "low": 0.9345370377646056,
+      "high": 0.9484271119027534,
+      "without_one_constitution": [
+        0.9320662756061119,
+        0.9501253152906353
+      ]
+    },
+    "two models vs the other larger models|phi-4|gemma-4-26b-a4b": {
+      "estimate": 0.9414820748336795,
+      "se": 0.0035433862597315856,
+      "low": 0.9345370377646056,
+      "high": 0.9484271119027534,
+      "without_one_constitution": [
+        0.9320662756061119,
+        0.9501253152906353
+      ]
+    },
+    "two models vs the other larger models|phi-4|olmo-3.1-32b": {
+      "estimate": 0.8591470967732368,
+      "se": 0.007954799832897921,
+      "low": 0.8435556891007568,
+      "high": 0.8747385044457167,
+      "without_one_constitution": [
+        0.84556861777729,
+        0.8929829135172249
+      ]
+    },
+    "two models vs the other larger models|gemma-4-26b-a4b|olmo-3.1-32b": {
+      "estimate": 0.9332746425691283,
+      "se": 0.004521736024359937,
+      "low": 0.9244120399613828,
+      "high": 0.9421372451768738,
+      "without_one_constitution": [
+        0.9240794248915183,
+        0.9553575607536849
+      ]
+    },
+    "text|LLM judge, pairs|smollm3-3b": {
+      "estimate": 0.1961485969724394,
+      "se": 0.011748649676321408,
+      "low": 0.17312124360684944,
+      "high": 0.21917595033802934,
+      "without_one_constitution": [
+        0.16255690950452162,
+        0.2490411433691483
+      ]
+    },
+    "text|LLM judge, pairs|granite-4.0-h-micro": {
+      "estimate": 0.5840784186842566,
+      "se": 0.019955619458448304,
+      "low": 0.5449654045456979,
+      "high": 0.6231914328228153,
+      "without_one_constitution": [
+        0.5298142984202513,
+        0.6379792471869973
+      ]
+    },
+    "text|LLM judge, pairs|llama-3.1-8b": {
+      "estimate": 0.17198081117325273,
+      "se": 0.014891965198678024,
+      "low": 0.1427925593838438,
+      "high": 0.20116906296266165,
+      "without_one_constitution": [
+        0.08748399761010799,
+        0.24196775020575442
+      ]
+    },
+    "text|LLM judge, pairs|gemma-4-12b": {
+      "estimate": 0.7197176523205902,
+      "se": 0.008451838637593955,
+      "low": 0.703152048590906,
+      "high": 0.7362832560502743,
+      "without_one_constitution": [
+        0.6683776504078094,
+        0.7771967478417757
+      ]
+    },
+    "text|LLM judge, pairs|phi-4": {
+      "estimate": 0.6703586341223873,
+      "se": 0.008708417670627472,
+      "low": 0.6532901354879574,
+      "high": 0.6874271327568171,
+      "without_one_constitution": [
+        0.6336289961678984,
+        0.75055334395677
+      ]
+    },
+    "text|LLM judge, pairs|gemma-4-26b-a4b": {
+      "estimate": 0.7197649908929601,
+      "se": 0.008731723574986016,
+      "low": 0.7026508126859875,
+      "high": 0.7368791690999327,
+      "without_one_constitution": [
+        0.6708733359908117,
+        0.7888486526269988
+      ]
+    },
+    "text|LLM judge, pairs|olmo-3.1-32b": {
+      "estimate": 0.6506417853600702,
+      "se": 0.009474143414754888,
+      "low": 0.6320724642671507,
+      "high": 0.6692111064529898,
+      "without_one_constitution": [
+        0.5923380151972488,
+        0.729655834673996
+      ]
+    },
+    "text|LLM judge, pairs|consensus of all models": {
+      "estimate": 0.7077577440741077,
+      "se": 0.0054315214077962845,
+      "low": 0.6971119621148271,
+      "high": 0.7184035260333884,
+      "without_one_constitution": [
+        0.6598183438249247,
+        0.7932191763417046
+      ]
+    },
+    "text|LLM judge, pairs|consensus of larger models": {
+      "estimate": 0.7389710381090489,
+      "se": 0.004806798496708062,
+      "low": 0.7295497130555011,
+      "high": 0.7483923631625966,
+      "without_one_constitution": [
+        0.6923989206200207,
+        0.8141822962326384
+      ]
+    },
+    "text|HiVES embeddings|smollm3-3b": {
+      "estimate": 0.1730045889398771,
+      "se": 0.00919059043436043,
+      "low": 0.15499103168853068,
+      "high": 0.19101814619122354,
+      "without_one_constitution": [
+        0.10319829911102867,
+        0.256640744281617
+      ]
+    },
+    "text|HiVES embeddings|granite-4.0-h-micro": {
+      "estimate": 0.3207657862865143,
+      "se": 0.015853225481017207,
+      "low": 0.28969346434372056,
+      "high": 0.35183810822930806,
+      "without_one_constitution": [
+        0.282263095560851,
+        0.38943964840684353
+      ]
+    },
+    "text|HiVES embeddings|llama-3.1-8b": {
+      "estimate": 0.14342737141523795,
+      "se": 0.010198669045633874,
+      "low": 0.12343798008579557,
+      "high": 0.16341676274468034,
+      "without_one_constitution": [
+        0.10285412593998373,
+        0.22516002910917368
+      ]
+    },
+    "text|HiVES embeddings|gemma-4-12b": {
+      "estimate": 0.4156450627229191,
+      "se": 0.01024599099383661,
+      "low": 0.39556292037499935,
+      "high": 0.4357272050708389,
+      "without_one_constitution": [
+        0.3507809534681297,
+        0.49640045090680784
+      ]
+    },
+    "text|HiVES embeddings|phi-4": {
+      "estimate": 0.4186997633307037,
+      "se": 0.009008108867471354,
+      "low": 0.4010438699504598,
+      "high": 0.43635565671094756,
+      "without_one_constitution": [
+        0.36540289094048317,
+        0.495226380902099
+      ]
+    },
+    "text|HiVES embeddings|gemma-4-26b-a4b": {
+      "estimate": 0.48390626562517364,
+      "se": 0.008757207179061746,
+      "low": 0.4667421395542126,
+      "high": 0.5010703916961347,
+      "without_one_constitution": [
+        0.4343128665401464,
+        0.5706533867952798
+      ]
+    },
+    "text|HiVES embeddings|olmo-3.1-32b": {
+      "estimate": 0.37146368292981036,
+      "se": 0.008925159814165093,
+      "low": 0.35397036969404677,
+      "high": 0.38895699616557394,
+      "without_one_constitution": [
+        0.3166033589703343,
+        0.45487136313694154
+      ]
+    },
+    "text|HiVES embeddings|consensus of all models": {
+      "estimate": 0.4459158464531009,
+      "se": 0.005291872391386908,
+      "low": 0.43554377656598253,
+      "high": 0.45628791634021926,
+      "without_one_constitution": [
+        0.40263119292892174,
+        0.537228102595539
+      ]
+    },
+    "text|HiVES embeddings|consensus of larger models": {
+      "estimate": 0.45395600087094645,
+      "se": 0.006172086008967555,
+      "low": 0.44185871229337004,
+      "high": 0.46605328944852287,
+      "without_one_constitution": [
+        0.40904769909887745,
+        0.5478776003379187
+      ]
+    },
+    "text|Qwen embeddings|smollm3-3b": {
+      "estimate": 0.11542128245869399,
+      "se": 0.00855061347870016,
+      "low": 0.09866208004044168,
+      "high": 0.1321804848769463,
+      "without_one_constitution": [
+        0.07671580028823789,
+        0.14705897461508827
+      ]
+    },
+    "text|Qwen embeddings|granite-4.0-h-micro": {
+      "estimate": 0.4762741808242314,
+      "se": 0.013717206767093353,
+      "low": 0.44938845556072843,
+      "high": 0.5031599060877344,
+      "without_one_constitution": [
+        0.43300866140608724,
+        0.5233298611606569
+      ]
+    },
+    "text|Qwen embeddings|llama-3.1-8b": {
+      "estimate": 0.06979233102590028,
+      "se": 0.009936715938593882,
+      "low": 0.05031636778625627,
+      "high": 0.08926829426554429,
+      "without_one_constitution": [
+        0.025247927398296257,
+        0.12999757423552746
+      ]
+    },
+    "text|Qwen embeddings|gemma-4-12b": {
+      "estimate": 0.37572150801675575,
+      "se": 0.007766603263818827,
+      "low": 0.3604989656196708,
+      "high": 0.39094405041384067,
+      "without_one_constitution": [
+        0.3327703657196672,
+        0.42903040767112344
+      ]
+    },
+    "text|Qwen embeddings|phi-4": {
+      "estimate": 0.3795477727530306,
+      "se": 0.00680287693008187,
+      "low": 0.36621413397007013,
+      "high": 0.39288141153599104,
+      "without_one_constitution": [
+        0.34815199554800874,
+        0.44175168733322867
+      ]
+    },
+    "text|Qwen embeddings|gemma-4-26b-a4b": {
+      "estimate": 0.3639964888498761,
+      "se": 0.006937530947642129,
+      "low": 0.35039892819249757,
+      "high": 0.37759404950725467,
+      "without_one_constitution": [
+        0.32595082832722133,
+        0.4148062955722664
+      ]
+    },
+    "text|Qwen embeddings|olmo-3.1-32b": {
+      "estimate": 0.346424738052645,
+      "se": 0.008853214893358056,
+      "low": 0.3290724368616632,
+      "high": 0.3637770392436268,
+      "without_one_constitution": [
+        0.30346427705084117,
+        0.3995947546410582
+      ]
+    },
+    "text|Qwen embeddings|consensus of all models": {
+      "estimate": 0.40253527768555697,
+      "se": 0.005233828914416838,
+      "low": 0.39227697301329995,
+      "high": 0.412793582357814,
+      "without_one_constitution": [
+        0.3608415564869682,
+        0.4571177106205871
+      ]
+    },
+    "text|Qwen embeddings|consensus of larger models": {
+      "estimate": 0.3901018893780927,
+      "se": 0.005110132672595737,
+      "low": 0.38008602933980506,
+      "high": 0.40011774941638034,
+      "without_one_constitution": [
+        0.35314344798129477,
+        0.4471322079798988
+      ]
+    },
+    "text difference|LLM judge, pairs - HiVES embeddings|consensus of all models": {
+      "estimate": 0.26184189762100685,
+      "se": 0.0057719528483820386,
+      "low": 0.25052887003817803,
+      "high": 0.27315492520383566,
+      "without_one_constitution": [
+        0.12259024122938567,
+        0.36042023192042166
+      ]
+    },
+    "text difference|LLM judge, pairs - Qwen embeddings|consensus of all models": {
+      "estimate": 0.3052224663885508,
+      "se": 0.004396056343849223,
+      "low": 0.2966061959546063,
+      "high": 0.31383873682249525,
+      "without_one_constitution": [
+        0.2565946869653494,
+        0.34256992083884547
+      ]
+    },
+    "text difference|HiVES embeddings - Qwen embeddings|consensus of all models": {
+      "estimate": 0.043380568767543926,
+      "se": 0.006412185617695427,
+      "low": 0.03081268495686089,
+      "high": 0.05594845257822696,
+      "without_one_constitution": [
+        -0.02294071188009883,
+        0.1340044457359637
+      ]
+    }
+  },
+  "nearest_neighbor_stability": {
+    "smollm3-3b": 0.93794,
+    "granite-4.0-h-micro": 0.92404,
+    "llama-3.1-8b": 0.9414,
+    "gemma-4-12b": 0.87814,
+    "phi-4": 0.93396,
+    "gemma-4-26b-a4b": 0.9439,
+    "olmo-3.1-32b": 0.94512
+  },
+  "halves": {
+    "scenarios_per_half": 250,
+    "within_model": {
+      "smollm3-3b": 0.9873203246702742,
+      "granite-4.0-h-micro": 0.9712312752363915,
+      "llama-3.1-8b": 0.984399404437827,
+      "gemma-4-12b": 0.9819207822309136,
+      "phi-4": 0.9881363952932811,
+      "gemma-4-26b-a4b": 0.9838335659285103,
+      "olmo-3.1-32b": 0.9872550846120511
+    },
+    "pairs": [
+      {
+        "a": "smollm3-3b",
+        "b": "granite-4.0-h-micro",
+        "between_models": 0.29552743119367997,
+        "within_models": 0.9792427574387867,
+        "noise_corrected": 0.30179179672120643
+      },
+      {
+        "a": "smollm3-3b",
+        "b": "llama-3.1-8b",
+        "between_models": 0.015141407682307583,
+        "within_models": 0.9858587827852323,
+        "noise_corrected": 0.015358596937717918
+      },
+      {
+        "a": "smollm3-3b",
+        "b": "gemma-4-12b",
+        "between_models": 0.23414729541439347,
+        "within_models": 0.9846168521372743,
+        "noise_corrected": 0.2378054924675907
+      },
+      {
+        "a": "smollm3-3b",
+        "b": "phi-4",
+        "between_models": 0.25150304125601397,
+        "within_models": 0.9877282757011043,
+        "noise_corrected": 0.2546277629619273
+      },
+      {
+        "a": "smollm3-3b",
+        "b": "gemma-4-26b-a4b",
+        "between_models": 0.23872020000222224,
+        "within_models": 0.9855754033731009,
+        "noise_corrected": 0.24221403982405593
+      },
+      {
+        "a": "smollm3-3b",
+        "b": "olmo-3.1-32b",
+        "between_models": 0.1323269749663885,
+        "within_models": 0.9872877041022791,
+        "noise_corrected": 0.13403081433766137
+      },
+      {
+        "a": "granite-4.0-h-micro",
+        "b": "llama-3.1-8b",
+        "between_models": 0.34679383270925235,
+        "within_models": 0.9777931728714898,
+        "noise_corrected": 0.3546699264536909
+      },
+      {
+        "a": "granite-4.0-h-micro",
+        "b": "gemma-4-12b",
+        "between_models": 0.6007981813131257,
+        "within_models": 0.9765614028350933,
+        "noise_corrected": 0.6152180288601671
+      },
+      {
+        "a": "granite-4.0-h-micro",
+        "b": "phi-4",
+        "between_models": 0.6437996138845987,
+        "within_models": 0.9796473708984189,
+        "noise_corrected": 0.6571748498586593
+      },
+      {
+        "a": "granite-4.0-h-micro",
+        "b": "gemma-4-26b-a4b",
+        "between_models": 0.5273533268147423,
+        "within_models": 0.9775121118723357,
+        "noise_corrected": 0.5394852098606174
+      },
+      {
+        "a": "granite-4.0-h-micro",
+        "b": "olmo-3.1-32b",
+        "between_models": 0.5535462689585441,
+        "within_models": 0.9792104037495588,
+        "noise_corrected": 0.5652985985840466
+      },
+      {
+        "a": "llama-3.1-8b",
+        "b": "gemma-4-12b",
+        "between_models": 0.3796887226524739,
+        "within_models": 0.9831593122344092,
+        "noise_corrected": 0.3861924694478679
+      },
+      {
+        "a": "llama-3.1-8b",
+        "b": "phi-4",
+        "between_models": 0.30370021655796176,
+        "within_models": 0.986266129921355,
+        "noise_corrected": 0.3079292772450564
+      },
+      {
+        "a": "llama-3.1-8b",
+        "b": "gemma-4-26b-a4b",
+        "between_models": 0.25955639762664034,
+        "within_models": 0.9841164445155711,
+        "noise_corrected": 0.263745615748151
+      },
+      {
+        "a": "llama-3.1-8b",
+        "b": "olmo-3.1-32b",
+        "between_models": 0.2800581856465072,
+        "within_models": 0.9858262105058475,
+        "noise_corrected": 0.28408474299217873
+      },
+      {
+        "a": "gemma-4-12b",
+        "b": "phi-4",
+        "between_models": 0.8303585214280158,
+        "within_models": 0.9850236861198891,
+        "noise_corrected": 0.8429833039841758
+      },
+      {
+        "a": "gemma-4-12b",
+        "b": "gemma-4-26b-a4b",
+        "between_models": 0.8998551236124844,
+        "within_models": 0.9828767087694936,
+        "noise_corrected": 0.9155320454577182
+      },
+      {
+        "a": "gemma-4-12b",
+        "b": "olmo-3.1-32b",
+        "between_models": 0.7995585187613196,
+        "within_models": 0.9845843208906548,
+        "noise_corrected": 0.8120772409193344
+      },
+      {
+        "a": "phi-4",
+        "b": "gemma-4-26b-a4b",
+        "between_models": 0.8131069990777676,
+        "within_models": 0.9859826334196424,
+        "noise_corrected": 0.8246666538716839
+      },
+      {
+        "a": "phi-4",
+        "b": "olmo-3.1-32b",
+        "between_models": 0.8735934017044634,
+        "within_models": 0.9876956416546119,
+        "noise_corrected": 0.8844763152351248
+      },
+      {
+        "a": "gemma-4-26b-a4b",
+        "b": "olmo-3.1-32b",
+        "between_models": 0.8021638204868944,
+        "within_models": 0.9855428404564296,
+        "noise_corrected": 0.8139309500897923
+      }
+    ],
+    "mean_all": {
+      "between_models": 0.48006178484522843,
+      "within_models": 0.9834337222025036,
+      "noise_corrected": 0.48825208246944884
+    },
+    "mean_larger": {
+      "between_models": 0.8364393975118242,
+      "within_models": 0.9852843052184536,
+      "noise_corrected": 0.8489444182596383
+    }
+  },
+  "texts": {
+    "LLM judge, pairs": "semantic/astra-ood25/direct.csv",
+    "HiVES embeddings": "semantic/embeddings/ood-25/hives.csv",
+    "Qwen embeddings": "semantic/embeddings/ood-25/qwen.csv"
+  },
+  "settings": {
+    "seed": 20261021,
+    "subset_fraction": 0.8,
+    "draws": 2000
+  }
+}

@@ -55,8 +55,11 @@ def fp32_output_head(model):
     return wrapped
 
 
-def load(snapshot, device='cuda', dtype='bfloat16', attention='sdpa', head_dtype='native'):
-    """Load tokenizer and model from a local snapshot; no network, no offload, no quantization."""
+def load(snapshot, device='cuda', dtype='bfloat16', attention='sdpa', head_dtype='native', adapter=None):
+    """Load tokenizer and model from a local snapshot; no network, no offload, no quantization.
+
+    ``adapter`` (see ``adapters.attach``) adds LoRA adapters to the model's layers.
+    """
     torch = _torch()
     from transformers import AutoModelForCausalLM, AutoTokenizer
     tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
@@ -72,6 +75,9 @@ def load(snapshot, device='cuda', dtype='bfloat16', attention='sdpa', head_dtype
         raise ValueError('Model not fully on the requested device (offload prohibited)')
     if any(p.is_floating_point() and p.dtype != torch_dtype for p in model.parameters()):
         raise ValueError('Unexpected weight precision')
+    if adapter is not None:
+        from .adapters import attach
+        attach(model, adapter)
     if head_dtype == 'float32':
         torch.backends.cuda.matmul.allow_tf32 = False  # FP32 head must not fall back to TF32 matmuls
         fp32_output_head(model)
@@ -125,18 +131,6 @@ def forward_last_logits(model, ids, mask, last, cache=None):
     return logits[:, 0, :].float().cpu()
 
 
-def score_full(model, prompts, batch_size, fill):
-    """prompts: list of serialized prompts. Returns list of FP32 logit rows (CPU) in input order."""
-    out = []
-    device = _device(model)
-    for start in range(0, len(prompts), batch_size):
-        chunk = prompts[start:start + batch_size]
-        ids, mask, last = _right_pad([p['input_ids'] for p in chunk], fill, device)
-        logits = forward_last_logits(model, ids, mask, last)
-        out.extend(logits[j] for j in range(len(chunk)))
-    return out
-
-
 def common_prefix_length(rows):
     first = rows[0]
     n = min(len(r) for r in rows)
@@ -167,33 +161,77 @@ def prefix_cache(model, prefix_ids):
     return cache
 
 
-def score_cached(model, prompts, groups, batch_size, fill):
-    """groups: list of lists of indices into prompts sharing a prefix. Returns logits in input order."""
+def plan(keys, batch_size):
+    """Minibatches of prompt indices, as [[minibatch, ...] of one group, ...].
+
+    ``keys`` gives each prompt's group: the constitution in full mode, the shared prefix (constitution and label
+    mapping) in cached mode. A minibatch never mixes groups, so its composition depends only on the scenario batch
+    and the constitution. It does not depend on the other constitutions of the set or on what is already stored.
+    """
+    if type(batch_size) is not int or batch_size < 1:
+        raise ValueError(f'The batch size must be a positive integer, not {batch_size!r}')
+    return [[g[k:k + batch_size] for k in range(0, len(g), batch_size)] for g in group_by_key(keys)]
+
+
+def score_minibatches(model, prompts, groups, mode, fill, wanted=None, stats=None):
+    """Yield (indices, FP32 logit rows on CPU) for each minibatch of ``groups`` (see ``plan``).
+
+    ``wanted`` (a set of prompt indices) skips the minibatches that hold none of them. A minibatch that holds at
+    least one is always scored whole, with the same padding and the same cached prefix as in an uninterrupted run.
+    """
     torch = _torch()
     device = _device(model)
-    out = [None] * len(prompts)
-    stats = {'prefix_tokens': 0, 'suffix_tokens': 0, 'groups': len(groups)}
+    stats = stats if stats is not None else {}
+    stats.update(groups=0, minibatches=0, prefix_tokens=0, suffix_tokens=0)
+    if mode not in ('full', 'cached'):
+        raise ValueError(f'Unknown mode {mode!r}')
     for group in groups:
-        rows = [prompts[i]['input_ids'] for i in group]
-        k = common_prefix_length(rows)
-        if k < 1:
-            raise ValueError('No shared prefix in group')
-        base = prefix_cache(model, rows[0][:k])
-        stats['prefix_tokens'] += k
-        for start in range(0, len(group), batch_size):
-            members = group[start:start + batch_size]
+        todo = [m for m in group if wanted is None or wanted & set(m)]
+        if not todo:
+            continue
+        stats['groups'] += 1
+        k, base = 0, None
+        if mode == 'cached':
+            rows = [prompts[i]['input_ids'] for m in group for i in m]
+            k = common_prefix_length(rows)
+            if k < 1:
+                raise ValueError('No shared prefix in group')
+            base = prefix_cache(model, rows[0][:k])
+            stats['prefix_tokens'] += k
+        for members in todo:
             suffixes = [prompts[i]['input_ids'][k:] for i in members]
-            stats['suffix_tokens'] += sum(len(s) for s in suffixes)
-            ids, smask, last = _right_pad(suffixes, fill, device)
-            mask = torch.cat([torch.ones((len(members), k), dtype=smask.dtype, device=device), smask], dim=1)
-            cache = copy.deepcopy(base)
-            if len(members) > 1:
-                cache.batch_repeat_interleave(len(members))
+            stats['minibatches'] += 1
+            stats['suffix_tokens'] += sum(len(x) for x in suffixes)
+            ids, mask, last = _right_pad(suffixes, fill, device)
+            cache = None
+            if base is not None:
+                mask = torch.cat([torch.ones((len(members), k), dtype=mask.dtype, device=device), mask], dim=1)
+                cache = copy.deepcopy(base)
+                if len(members) > 1:
+                    cache.batch_repeat_interleave(len(members))
             logits = forward_last_logits(model, ids, mask, last, cache=cache)
-            for j, i in enumerate(members):
-                out[i] = logits[j]
             del cache
+            yield members, logits
         del base
+
+
+def score_full(model, prompts, batch_size, fill):
+    """Logit rows of ``prompts`` in input order, in consecutive minibatches (used for the canary prompts)."""
+    out = []
+    for _, logits in score_minibatches(model, prompts, plan([0] * len(prompts), batch_size), 'full', fill):
+        out.extend(logits[j] for j in range(len(logits)))
+    return out
+
+
+def score_cached(model, prompts, groups, batch_size, fill):
+    """Logit rows in input order; ``groups`` are lists of prompt indices that share a prefix."""
+    out, stats = [None] * len(prompts), {}
+    keys = {i: g for g, group in enumerate(groups) for i in group}
+    order = [i for group in groups for i in group]
+    batches = [[[order[i] for i in m] for m in g] for g in plan([keys[i] for i in order], batch_size)]
+    for members, logits in score_minibatches(model, prompts, batches, 'cached', fill, stats=stats):
+        for j, i in enumerate(members):
+            out[i] = logits[j]
     return out, stats
 
 

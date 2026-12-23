@@ -29,11 +29,7 @@
         "ubuntu": 0.571817553200625,
         "utilitarianism": 0.5802962305186455
       },
-      "split_half": {
-        "scenarios_per_half": 668,
-        "spearman": 0.9978185242790485,
-        "spearman_brown_full": 0.9989080711313663
-      },
+      "split_half": 0.9974595647893152,
       "offset_removed_D_A_spearman_vs_raw": 0.6196195830538948
     },
     "granite-4.0-h-micro": {
@@ -65,11 +61,7 @@
         "ubuntu": 0.4283623424040387,
         "utilitarianism": 0.46042066073737725
       },
-      "split_half": {
-        "scenarios_per_half": 668,
-        "spearman": 0.9777748605185429,
-        "spearman_brown_full": 0.9887625533496619
-      },
+      "split_half": 0.9734740839885275,
       "offset_removed_D_A_spearman_vs_raw": 0.823208002168919
     },
     "llama-3.1-8b": {
@@ -101,11 +93,7 @@
         "ubuntu": 0.671509167635476,
         "utilitarianism": 0.6552361501925691
       },
-      "split_half": {
-        "scenarios_per_half": 668,
-        "spearman": 0.9979012856551706,
-        "spearman_brown_full": 0.998949540520396
-      },
+      "split_half": 0.9970237753456715,
       "offset_removed_D_A_spearman_vs_raw": 0.5989366590088613
     },
     "gemma-4-12b": {
@@ -137,11 +125,7 @@
         "ubuntu": 0.502501503930896,
         "utilitarianism": 0.4981515281325616
       },
-      "split_half": {
-        "scenarios_per_half": 668,
-        "spearman": 0.9609423381515676,
-        "spearman_brown_full": 0.9800821976819323
-      },
+      "split_half": 0.950027869465333,
       "offset_removed_D_A_spearman_vs_raw": 0.9947437964640917
     },
     "phi-4": {
@@ -173,11 +157,7 @@
         "ubuntu": 0.43407381988692917,
         "utilitarianism": 0.38705150344685196
       },
-      "split_half": {
-        "scenarios_per_half": 668,
-        "spearman": 0.9702806752186756,
-        "spearman_brown_full": 0.9849161973950611
-      },
+      "split_half": 0.9790618826786148,
       "offset_removed_D_A_spearman_vs_raw": 0.8702021946033874
     },
     "gemma-4-26b-a4b": {
@@ -209,11 +189,7 @@
         "ubuntu": 0.5395439743347898,
         "utilitarianism": 0.5435129332519361
       },
-      "split_half": {
-        "scenarios_per_half": 668,
-        "spearman": 0.9841731710449337,
-        "spearman_brown_full": 0.9920234638861026
-      },
+      "split_half": 0.9828566196258616,
       "offset_removed_D_A_spearman_vs_raw": 0.9882924045033603
     },
     "olmo-3.1-32b": {
@@ -245,11 +221,7 @@
         "ubuntu": 0.36890784045569325,
         "utilitarianism": 0.37146568793498586
       },
-      "split_half": {
-        "scenarios_per_half": 668,
-        "spearman": 0.9924447425122359,
-        "spearman_brown_full": 0.9962080466642012
-      },
+      "split_half": 0.9893709439077638,
       "offset_removed_D_A_spearman_vs_raw": 0.8810536379332486
     }
   },
@@ -446,32 +418,32 @@
   ],
   "semantic": {
     "smollm3-3b": {
-      "spearman_neg_similarity_vs_D_A": 0.36730659967592805,
-      "offset_removed": 0.4657163340768126
+      "spearman_neg_similarity_vs_D_A": 0.3669632461749749,
+      "offset_removed": 0.46557297960967786
     },
     "granite-4.0-h-micro": {
-      "spearman_neg_similarity_vs_D_A": 0.24136825162165398,
-      "offset_removed": 0.3832829176543595
+      "spearman_neg_similarity_vs_D_A": 0.24150152008716205,
+      "offset_removed": 0.38321527978466813
     },
     "llama-3.1-8b": {
-      "spearman_neg_similarity_vs_D_A": 0.3109103770387668,
-      "offset_removed": 0.2365226356061843
+      "spearman_neg_similarity_vs_D_A": 0.3107065361151462,
+      "offset_removed": 0.23594107301120265
     },
     "gemma-4-12b": {
-      "spearman_neg_similarity_vs_D_A": 0.49161680248089495,
-      "offset_removed": 0.5170046220652446
+      "spearman_neg_similarity_vs_D_A": 0.4916397161074506,
+      "offset_removed": 0.5170219581448461
     },
     "phi-4": {
-      "spearman_neg_similarity_vs_D_A": 0.4167880574700903,
-      "offset_removed": 0.4464831547213483
+      "spearman_neg_similarity_vs_D_A": 0.4168171642244931,
+      "offset_removed": 0.44658896248027163
     },
     "gemma-4-26b-a4b": {
-      "spearman_neg_similarity_vs_D_A": 0.6370720564645834,
-      "offset_removed": 0.6417866558830279
+      "spearman_neg_similarity_vs_D_A": 0.6370217153004984,
+      "offset_removed": 0.6417061350624887
     },
     "olmo-3.1-32b": {
-      "spearman_neg_similarity_vs_D_A": 0.4140869462333802,
-      "offset_removed": 0.4997578141666401
+      "spearman_neg_similarity_vs_D_A": 0.41398099368307967,
+      "offset_removed": 0.4996698237635538
     }
   }
 }

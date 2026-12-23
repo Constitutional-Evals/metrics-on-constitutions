@@ -4,12 +4,10 @@ import argparse
 import collections
 import csv
 import gzip
-import io
 import itertools
 import json
 from pathlib import Path
 import statistics
-import subprocess
 
 import numpy as np
 from scipy.stats import kendalltau, rankdata, spearmanr
@@ -66,18 +64,12 @@ def archive_matrix(plan, records):
 
 def behavior(edges):
     refs = {}
-    prefix = "results/anchors-24/cd-500"
-    tree = subprocess.check_output(["git", "-C", str(ROOT), "ls-tree", "-r", "--name-only", "HEAD", prefix], text=True)
-    for p in tree.splitlines():
-        parts = p.removeprefix(prefix + "/").split("/")
-        if len(parts) != 3 or parts[-1] != "distances-A_primary-normalized-l1.csv":
-            continue
-        data = subprocess.check_output(["git", "-C", str(ROOT), "show", f"HEAD:{p}"], text=True)
-        reader = csv.reader(io.StringIO(data))
-        header = next(reader)
+    for p in sorted((ROOT / "results/anchors-24/cd-500").glob("*/*/distances-A_primary-normalized-l1.csv")):
+        with p.open(encoding="utf-8", newline="") as stream:
+            header, *rows = csv.reader(stream)
         values = {tuple(sorted((row[0], header[j]))): float(row[j])
-                  for i, row in enumerate(reader, 1) for j in range(i+1, len(header))}
-        refs[parts[0]] = np.asarray([values[pair] for pair in edges])
+                  for i, row in enumerate(rows, 1) for j in range(i+1, len(header))}
+        refs[p.parent.parent.name] = np.asarray([values[pair] for pair in edges])
     if len(refs) != 7:
         raise ValueError("Expected seven behavioral matrices")
     refs["behavioral-consensus"] = np.mean([rankdata(v) for v in refs.values()], axis=0)

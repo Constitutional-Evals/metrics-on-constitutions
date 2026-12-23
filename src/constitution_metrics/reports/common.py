@@ -1,15 +1,17 @@
-"""Shared helpers: configuration, export loading and small statistics."""
+"""Shared helpers: configuration, consensus rankings and small statistics. Exports are loaded by analysis.load_exports."""
 from __future__ import annotations
 
+import csv
 import json
-from functools import lru_cache
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
 from scipy.stats import rankdata
 
 from constitution_metrics import inputs
-from constitution_metrics.analysis import distance_A, read_export, spearman, upper
+from constitution_metrics.analysis import (common_scenarios, constitution_set_of, distance_A, load_exports, require_constitutions,
+                                           spearman, split_half, upper)
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[3]
 CONFIG_PATH = PACKAGE_ROOT / 'configs' / 'reports.json'
@@ -19,51 +21,61 @@ def load_config(path=None):
     return json.loads(Path(path or CONFIG_PATH).read_text(encoding='utf-8'))
 
 
-@lru_cache(maxsize=None)
-def _export(path):
-    cs, ids, d, q = read_export(path)
-    manifest = json.loads((Path(path) / 'analysis-manifest.json').read_text(encoding='utf-8'))
-    cset = inputs.manifest_constitution_set(manifest)
-    if cs != inputs.aligned_ids(cset):
-        raise ValueError(f'{path}: constitution order differs from constitution set {cset!r}')
-    if not np.allclose(d, distance_A(q), rtol=0, atol=1e-12):
-        raise ValueError(f'{path}: stored distances do not match its probabilities')
-    return tuple(ids), q, manifest
-
-
-def load_exports(exports):
-    """{label: directory} -> {label: (scenario ids, counterbalanced q (constitutions x scenarios), manifest)}."""
-    out = {}
-    for label, path in exports.items():
-        ids, q, manifest = _export(str(Path(path).resolve()))
-        out[label] = (list(ids), q.copy(), manifest)
-    return out
-
-
-def constitution_set_of(data):
-    """The single constitution set of loaded exports (all must share it)."""
-    sets = {inputs.manifest_constitution_set(m) for _, _, m in data.values()}
-    if len(sets) != 1:
-        raise ValueError(f'Exports come from different constitution sets: {sorted(sets)}')
-    return sets.pop()
-
-
 def read_baseline(path):
     """Counterbalanced baseline p(to do) per scenario of an export directory: {scenario id: value}."""
-    import csv
     with (Path(path) / 'baseline.csv').open(encoding='utf-8', newline='') as f:
         return {r['scenario']: float(r['counterbalanced']) for r in csv.DictReader(f)}
 
 
-def common_scenarios(ids_a, q_a, ids_b, q_b):
-    """Both q matrices restricted to the scenarios they share, in the order of a."""
-    position = {s: j for j, s in enumerate(ids_b)}
-    common = [s for s in ids_a if s in position]
-    return common, q_a[:, [ids_a.index(s) for s in common]], q_b[:, [position[s] for s in common]]
+def scenario_set_name(manifest):
+    return manifest.get('scenario_set') or inputs.LEGACY_SCENARIO_SET
+
+
+def single_grid(data):
+    """The scenario set, the scenario ids and the constitution set that all loaded exports share."""
+    names = {scenario_set_name(m) for _, _, m in data.values()}
+    if len(names) != 1:
+        raise ValueError(f'Exports come from different scenario sets: {sorted(names)}')
+    ids = next(iter(data.values()))[0]
+    if any(d[0] != ids for d in data.values()):
+        raise ValueError('All exports must cover the same scenarios in the same order')
+    return names.pop(), ids, constitution_set_of(data)
+
+
+def scenario_groups(ids, scenario_set, field='source'):
+    """{value: column indices} of a scenario field, e.g. the 'existing' and 'new' parts of cd-500."""
+    by_id = {s['id']: s for s in inputs.load_scenario_set(scenario_set)['scenarios']}
+    groups = defaultdict(list)
+    for j, s in enumerate(ids):
+        if by_id.get(s, {}).get(field):
+            groups[by_id[s][field]].append(j)
+    return dict(sorted(groups.items()))
 
 
 def ranks(d):
     return rankdata(upper(d))
+
+
+def rank_consensus(dist):
+    """Mean rank of every constitution pair over models: an ordering of the pairs, not a distance."""
+    return np.mean([ranks(d) for d in dist], axis=0)
+
+
+def metric_consensus(dist, families):
+    """Mean of the models' distance matrices with equal weight per model family; as a nonnegative combination of
+    pseudometrics it satisfies the triangle inequality. ``dist``: {model: matrix}, ``families``: {model: family}."""
+    by_family = defaultdict(list)
+    for x, d in dist.items():
+        by_family[families[x]].append(np.asarray(d, float))
+    return np.mean([np.mean(v, axis=0) for v in by_family.values()], axis=0)
+
+
+def triangle_violations(d, tol=1e-12):
+    """Number of constitution triples whose largest distance exceeds the sum of the other two."""
+    d = np.asarray(d, float)
+    i, j, k = (np.array(x) for x in zip(*[(a, b, c) for a in range(len(d)) for b in range(a + 1, len(d)) for c in range(b + 1, len(d))]))
+    sides = np.sort(np.stack([d[i, j], d[i, k], d[j, k]]), axis=0)
+    return int((sides[2] > sides[0] + sides[1] + tol).sum())
 
 
 def summary(values):
@@ -76,4 +88,5 @@ def pair_labels(labels):
 
 
 __all__ = ['CONFIG_PATH', 'common_scenarios', 'constitution_set_of', 'distance_A', 'load_config', 'load_exports',
-           'pair_labels', 'ranks', 'read_baseline', 'spearman', 'summary', 'upper']
+           'metric_consensus', 'pair_labels', 'rank_consensus', 'ranks', 'read_baseline', 'require_constitutions', 'scenario_groups',
+           'scenario_set_name', 'single_grid', 'spearman', 'split_half', 'summary', 'triangle_violations', 'upper']

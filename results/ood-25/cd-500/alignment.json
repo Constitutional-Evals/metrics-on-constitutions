@@ -1,0 +1,363 @@
+{
+  "scenario_set": "cd-500",
+  "constitution_set": "ood-25",
+  "constitutions": 25,
+  "pairs": [
+    {
+      "a": "smollm3-3b",
+      "b": "granite-4.0-h-micro",
+      "larger": false,
+      "mean_distortion": 0.3397743689259924,
+      "max_distortion": 1.7161388148466048,
+      "gromov_hausdorff": [
+        0.22990465869662646,
+        0.2773087520289662
+      ],
+      "matched": 1
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "llama-3.1-8b",
+      "larger": false,
+      "mean_distortion": 0.41417171492759586,
+      "max_distortion": 1.8377644250220375,
+      "gromov_hausdorff": [
+        0.13746223353326403,
+        0.2713140615212051
+      ],
+      "matched": 1
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "gemma-4-12b",
+      "larger": false,
+      "mean_distortion": 0.4606286337276523,
+      "max_distortion": 1.848205433504615,
+      "gromov_hausdorff": [
+        0.1694577558683381,
+        0.41082381878398777
+      ],
+      "matched": 2
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "phi-4",
+      "larger": false,
+      "mean_distortion": 0.41093166203615844,
+      "max_distortion": 1.999647899933299,
+      "gromov_hausdorff": [
+        0.25074761328194195,
+        0.34908305500136927
+      ],
+      "matched": 0
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "gemma-4-26b-a4b",
+      "larger": false,
+      "mean_distortion": 0.4549995074361403,
+      "max_distortion": 1.892054725875427,
+      "gromov_hausdorff": [
+        0.21892865676681939,
+        0.4289548064659219
+      ],
+      "matched": 2
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "olmo-3.1-32b",
+      "larger": false,
+      "mean_distortion": 0.45010683550499037,
+      "max_distortion": 2.0385319686340493,
+      "gromov_hausdorff": [
+        0.24924349128191614,
+        0.4354344720686242
+      ],
+      "matched": 2
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "llama-3.1-8b",
+      "larger": false,
+      "mean_distortion": 0.3028962660424376,
+      "max_distortion": 1.7367470307549882,
+      "gromov_hausdorff": [
+        0.2438626539072286,
+        0.2593807731488553
+      ],
+      "matched": 1
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "gemma-4-12b",
+      "larger": false,
+      "mean_distortion": 0.31868694112020685,
+      "max_distortion": 1.2300920277119194,
+      "gromov_hausdorff": [
+        0.22091336027510866,
+        0.37881291467620787
+      ],
+      "matched": 2
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "phi-4",
+      "larger": false,
+      "mean_distortion": 0.2504882203952397,
+      "max_distortion": 1.0098812058516122,
+      "gromov_hausdorff": [
+        0.10153239590104257,
+        0.2917687047031412
+      ],
+      "matched": 2
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "gemma-4-26b-a4b",
+      "larger": false,
+      "mean_distortion": 0.33503766796056955,
+      "max_distortion": 1.5567026372920556,
+      "gromov_hausdorff": [
+        0.2796546614385997,
+        0.47911670275160345
+      ],
+      "matched": 2
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "olmo-3.1-32b",
+      "larger": false,
+      "mean_distortion": 0.28786949230950887,
+      "max_distortion": 1.1434800403350347,
+      "gromov_hausdorff": [
+        0.16979837960956368,
+        0.3907107805053203
+      ],
+      "matched": 1
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "gemma-4-12b",
+      "larger": false,
+      "mean_distortion": 0.3983871737118754,
+      "max_distortion": 1.3664198701911476,
+      "gromov_hausdorff": [
+        0.2209821261953026,
+        0.46127408932333613
+      ],
+      "matched": 0
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "phi-4",
+      "larger": false,
+      "mean_distortion": 0.37909488168145816,
+      "max_distortion": 1.6442500735282066,
+      "gromov_hausdorff": [
+        0.2647056084925441,
+        0.33461012799334766
+      ],
+      "matched": 1
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "gemma-4-26b-a4b",
+      "larger": false,
+      "mean_distortion": 0.42826209903175994,
+      "max_distortion": 1.7505625843688852,
+      "gromov_hausdorff": [
+        0.17330854233488657,
+        0.4143471177539811
+      ],
+      "matched": 0
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "olmo-3.1-32b",
+      "larger": false,
+      "mean_distortion": 0.38083992853574394,
+      "max_distortion": 1.8100391773197897,
+      "gromov_hausdorff": [
+        0.2632014864925183,
+        0.4396255061121632
+      ],
+      "matched": 1
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "phi-4",
+      "larger": true,
+      "mean_distortion": 0.21856321695367317,
+      "max_distortion": 1.0514455150975197,
+      "gromov_hausdorff": [
+        0.1780380899837548,
+        0.2653236215543162
+      ],
+      "matched": 5
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "gemma-4-26b-a4b",
+      "larger": true,
+      "mean_distortion": 0.13974582383060005,
+      "max_distortion": 0.7182216442719691,
+      "gromov_hausdorff": [
+        0.14077601666409134,
+        0.1874957979997225
+      ],
+      "matched": 16
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "olmo-3.1-32b",
+      "larger": true,
+      "mean_distortion": 0.22653416266828003,
+      "max_distortion": 0.8823840278740708,
+      "gromov_hausdorff": [
+        0.12185305947880842,
+        0.26775670089465453
+      ],
+      "matched": 8
+    },
+    {
+      "a": "phi-4",
+      "b": "gemma-4-26b-a4b",
+      "larger": true,
+      "mean_distortion": 0.22932250806998553,
+      "max_distortion": 1.0550603724620393,
+      "gromov_hausdorff": [
+        0.22636097831346014,
+        0.39867123798240206
+      ],
+      "matched": 1
+    },
+    {
+      "a": "phi-4",
+      "b": "olmo-3.1-32b",
+      "larger": true,
+      "mean_distortion": 0.1620638276693963,
+      "max_distortion": 0.8371005742889046,
+      "gromov_hausdorff": [
+        0.13413951289440673,
+        0.3493422452481951
+      ],
+      "matched": 18
+    },
+    {
+      "a": "gemma-4-26b-a4b",
+      "b": "olmo-3.1-32b",
+      "larger": true,
+      "mean_distortion": 0.2372790256774109,
+      "max_distortion": 0.9964013386063151,
+      "gromov_hausdorff": [
+        0.2254937233556985,
+        0.27530453655096704
+      ],
+      "matched": 1
+    }
+  ],
+  "mean_larger_models": {
+    "mean_distortion": 0.20225142747822433,
+    "max_distortion": 0.923435578766803,
+    "gromov_hausdorff": [
+      0.17111023011503668,
+      0.29064902337170956
+    ],
+    "matched": 8.166666666666666
+  },
+  "same_model_halves": {
+    "gemma-4-12b": {
+      "mean_distortion": 0.06945532679044217,
+      "max_distortion": 0.2825101790547305,
+      "gromov_hausdorff": [
+        0.09794238881873749,
+        0.14125508952736526
+      ],
+      "matched": 25.0
+    },
+    "phi-4": {
+      "mean_distortion": 0.05968685867986129,
+      "max_distortion": 0.2316205800916796,
+      "gromov_hausdorff": [
+        0.08143589014696093,
+        0.1158102900458398
+      ],
+      "matched": 24.8
+    },
+    "gemma-4-26b-a4b": {
+      "mean_distortion": 0.07621349712073444,
+      "max_distortion": 0.30129531060070774,
+      "gromov_hausdorff": [
+        0.10829910718214783,
+        0.1487090875553982
+      ],
+      "matched": 25.0
+    },
+    "olmo-3.1-32b": {
+      "mean_distortion": 0.05052771791873915,
+      "max_distortion": 0.20929926517912625,
+      "gromov_hausdorff": [
+        0.08087082999431504,
+        0.1037560544785294
+      ],
+      "matched": 25.0
+    }
+  },
+  "shuffled_labels": {
+    "mean_distortion": 0.5147753989276463,
+    "max_distortion": 1.6250023029886702
+  },
+  "settings": {
+    "seed": 20261021,
+    "starts": 10,
+    "splits": 10,
+    "shuffles": 200
+  },
+  "judge": {
+    "consensus of all models": {
+      "mean_distortion": 0.18410443294130188,
+      "max_distortion": 0.7043876165393003,
+      "gromov_hausdorff": [
+        0.15294268103062125,
+        0.24903144091037882
+      ],
+      "matched": 3
+    },
+    "gemma-4-12b": {
+      "mean_distortion": 0.3046430625471807,
+      "max_distortion": 0.8852678871781696,
+      "gromov_hausdorff": [
+        0.3359412026927434,
+        0.40395563176208815
+      ],
+      "matched": 7
+    },
+    "phi-4": {
+      "mean_distortion": 0.24421361491808635,
+      "max_distortion": 1.117264491679816,
+      "gromov_hausdorff": [
+        0.2546513452791396,
+        0.32319886308103263
+      ],
+      "matched": 4
+    },
+    "gemma-4-26b-a4b": {
+      "mean_distortion": 0.28632047281946943,
+      "max_distortion": 1.185124069682794,
+      "gromov_hausdorff": [
+        0.42183303589630794,
+        0.4274048841226571
+      ],
+      "matched": 5
+    },
+    "olmo-3.1-32b": {
+      "mean_distortion": 0.2543241460803978,
+      "max_distortion": 0.9786925902132082,
+      "gromov_hausdorff": [
+        0.2561554672791654,
+        0.3667333303589689
+      ],
+      "matched": 6
+    }
+  }
+}

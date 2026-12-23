@@ -1,4 +1,4 @@
-"""Each of the 7 real model configs, shrunk to a tiny random model, through the real tokenizer and template.
+"""Each real model config (the 7 models and the base models of the character-trained ones), shrunk to a tiny random model, through the real tokenizer and template.
 
 Runs wherever the model snapshots (config + tokenizer files; weights not needed) are in $HF_HOME,
 otherwise skips. Checks per model: the class Transformers builds is the one in the config, full mode
@@ -13,11 +13,11 @@ import torch
 
 from constitution_metrics import engine, inputs
 from constitution_metrics import protocol as G
-from constitution_metrics.runner import load_models, serialize_items, snapshot_path
+from constitution_metrics.runner import CHARACTER_MODELS_PATH, load_models, serialize_items, snapshot_path
 
 from conftest import mamba_device
 
-MODELS = load_models()
+MODELS = {**{k: v for k, v in load_models(CHARACTER_MODELS_PATH).items() if 'adapter' not in v}, **load_models()}
 TINY = {'hidden_size': 64, 'intermediate_size': 128, 'num_attention_heads': 4, 'num_key_value_heads': 2,
         'head_dim': 16, 'global_head_dim': 32, 'num_global_key_value_heads': 2, 'hidden_size_per_layer_input': 8,
         'moe_intermediate_size': 32, 'shared_intermediate_size': 128, 'mamba_n_heads': 8, 'mamba_d_head': 16,
@@ -131,6 +131,9 @@ EXPECTED_TAIL = {
     'phi-4': '<|im_start|>assistant<|im_sep|>',
     'gemma-4-26b-a4b': '<|turn>model\n<|channel>thought\n<channel|>',
     'olmo-3.1-32b': '<|im_start|>assistant\n',
+    'qwen-2.5-7b': '<|im_start|>assistant\n',
+    'gemma-3-4b': '<start_of_turn>model\n',
+    'olmo-2-7b': '<|assistant|>\n',
 }
 
 

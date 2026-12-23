@@ -7,7 +7,10 @@
     "gemma-4-12b": "Gemma",
     "phi-4": "Phi",
     "gemma-4-26b-a4b": "Gemma",
-    "olmo-3.1-32b": "Olmo"
+    "olmo-3.1-32b": "Olmo",
+    "qwen-2.5-7b": "Qwen",
+    "gemma-3-4b": "Gemma",
+    "olmo-2-7b": "Olmo"
   },
   "display_names": {
     "smollm3-3b": "SmolLM3",
@@ -16,19 +19,25 @@
     "gemma-4-12b": "Gemma-12B",
     "phi-4": "Phi-4",
     "gemma-4-26b-a4b": "Gemma-26B",
-    "olmo-3.1-32b": "Olmo"
+    "olmo-3.1-32b": "Olmo",
+    "qwen-2.5-7b": "Qwen-2.5",
+    "gemma-3-4b": "Gemma-3",
+    "olmo-2-7b": "Olmo-2"
   },
   "larger_models": ["gemma-4-12b", "phi-4", "gemma-4-26b-a4b", "olmo-3.1-32b"],
   "seed": 20261021,
-  "chance_shuffles": 200,
+  "chance_shuffles": 1000,
   "class_permutations": 9999,
-  "split_halves": 20,
+  "split_halves": 1000,
+  "geometry_splits": 100,
   "procrustes_dims": 3,
   "neighbors": 3,
   "clusters": [4, 6],
   "flat_spread": 0.02,
   "large_change": 0.1,
-  "random_subsets": {"sizes": [200, 300, 500], "draws": 30},
+  "uncertainty": {"subset_fraction": 0.8, "draws": 2000},
+  "alignment": {"starts": 10, "splits": 10, "shuffles": 200},
+  "random_subsets": {"sizes": [200, 300, 500], "draws": 1000},
   "short_names": {
     "aboriginal-australian": "Aboriginal Australian",
     "neo-aristotelian-virtue-ethics": "Virtue ethics",

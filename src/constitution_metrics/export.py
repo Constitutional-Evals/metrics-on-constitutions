@@ -1,11 +1,14 @@
-"""Checkpoint -> the file layout of the original Granite experiment's supplementary-complete-case-0239 results.
+"""Checkpoint -> export folder: probabilities, distances, rankings and quality measures.
 
-Distances, rankings and CSV formatting come from the original Granite experiment's analysis code, copied into metrics.py (calculate, ranked_pairs,
-matrix, table); write_scope mirrors the CSV part of its export_scope.
+The CSV files keep the layout of the original Granite analysis (metrics.py). ``cells.npz`` holds what the CSV files
+round away: the log-odds and the label log-probabilities of every cell. An export is written to a temporary folder
+next to the target and renamed when complete, so a folder never mixes files of two exports.
 """
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import sqlite3
 from pathlib import Path
 
@@ -55,11 +58,6 @@ def arrays(records, scenario_ids, constitution_ids, field='p_to_do'):
 
 def write_scope(out, p, baseline, ids, cs, names):
     """CSV outputs identical in format to export_scope (no Granite-specific tables or figures)."""
-    with G.utf8_text_files():
-        return _write_scope(out, p, baseline, ids, cs, names)
-
-
-def _write_scope(out, p, baseline, ids, cs, names):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     n = len(ids)
@@ -81,8 +79,7 @@ def _write_scope(out, p, baseline, ids, cs, names):
             r.update(constitution_a_name=names[r['constitution_a']], constitution_b_name=names[r['constitution_b']])
         S.table(out / f'pairs-{name}-ranked.csv', rankings[name])
     S.table(out / 'constitutions.csv', [{'id': c, 'full_name': names[c]} for c in cs])
-    S.table(out / 'baseline.csv', [{'scenario': s, **{G.CONDITION_NAMES[k]: float(baseline[k, j]) for k in range(4)},
-                                    'counterbalanced': float(baseline[:, j].mean())} for j, s in enumerate(ids)])
+    write_baseline(out, baseline, ids)
     labels = (p[1] + p[3] - p[0] - p[2]) / 2
     order = (p[2] + p[3] - p[0] - p[1]) / 2
     shifts = q - baseline.mean(0)
@@ -95,8 +92,35 @@ def _write_scope(out, p, baseline, ids, cs, names):
             'sensitivity': sensitivity, 'verification': proof}, rankings
 
 
+def write_baseline(out, baseline, ids):
+    S.table(Path(out) / 'baseline.csv', [{'scenario': s, **{G.CONDITION_NAMES[k]: float(baseline[k, j]) for k in range(4)},
+                                          'counterbalanced': float(baseline[:, j].mean())} for j, s in enumerate(ids)])
+
+
+def write_cells(path, records, ids, cs):
+    """Per cell [condition, constitution, scenario], the baseline as the last constitution: the log-odds of the to_do
+    action (natural log, FP32 logits) and the full-vocabulary log-probabilities of the to_do and not_to_do labels."""
+    rows = [*cs, G.BASELINE]
+    shape = (len(G.CONDITION_NAMES), len(rows), len(ids))
+    cells = {k: np.full(shape, np.nan, dtype=np.float32) for k in ('log_odds', 'logp_to_do', 'logp_not_to_do')}
+    for k, cond in enumerate(G.CONDITION_NAMES):
+        for c, cid in enumerate(rows):
+            for s, sid in enumerate(ids):
+                r = records[f'{cid}|{sid}|{cond}']
+                v, swapped = r['probabilities'], r['swapped']
+                cells['log_odds'][k, c, s] = -v['log_odds'] if swapped else v['log_odds']
+                cells['logp_to_do'][k, c, s] = v['logp0'] if swapped else v['logp1']
+                cells['logp_not_to_do'][k, c, s] = v['logp1'] if swapped else v['logp0']
+    np.savez_compressed(path, conditions=np.array(G.CONDITION_NAMES), constitutions=np.array(rows), scenarios=np.array(ids), **cells)
+
+
+def read_cells(path):
+    """The arrays of ``cells.npz`` (no pickled objects)."""
+    with np.load(path, allow_pickle=False) as z:
+        return {k: z[k] for k in z.files}
+
+
 def heatmap(path, d, cs, names, title):
-    import os
     import tempfile
     os.environ.setdefault('MPLCONFIGDIR', str(Path(tempfile.gettempdir()) / 'ict-mm-matplotlib'))
     import matplotlib
@@ -113,35 +137,52 @@ def heatmap(path, d, cs, names, title):
     plt.close(fig)
 
 
-def canary_drift(records, thresholds):
-    """Every canary round versus the first start round, and versus the Cloudflare Granite values."""
+def _deviation(pairs):
+    """Largest absolute differences over pairs of probability records."""
+    out = dict.fromkeys(('p', 'log_odds', 'label_logprob', 'binary_mass'), 0.0)
+    for a, b in pairs:
+        out['p'] = max(out['p'], abs(a['p1_conditional'] - b['p1_conditional']))
+        out['log_odds'] = max(out['log_odds'], abs(a['log_odds'] - b['log_odds']))
+        out['label_logprob'] = max(out['label_logprob'], abs(a['logp0'] - b['logp0']), abs(a['logp1'] - b['logp1']))
+        out['binary_mass'] = max(out['binary_mass'], abs(a['binary_mass'] - b['binary_mass']))
+    return out
+
+
+def canary_drift(records):
+    """Every canary round against the reference round start-1: the largest change of the conditional probability, the
+    log-odds, the two label log-probabilities and the label mass. Also the reference round against the hosted Granite values."""
     rounds = {}
     for r in records.values():
         if r.get('kind') == 'canary':
             rounds.setdefault(r['round'], {})[r['index']] = r
-    if 'start-1' not in rounds:
-        return {'rounds': 0}
+    n = len(inputs.canaries())
+    complete = {label for label, rs in rounds.items() if len(rs) == n}
+    out = {'rounds': len(rounds), 'incomplete_rounds': sorted(set(rounds) - complete)}
+    if 'start-1' not in complete:
+        return {**out, 'reference_complete': False}
     ref = rounds['start-1']
-    worst_p = worst_lo = worst_cf_p = worst_cf_lo = 0.0
-    for label, rs in rounds.items():
-        for j, r in rs.items():
-            a, b = r['probabilities'], ref[j]['probabilities']
-            worst_p = max(worst_p, abs(a['p1_conditional'] - b['p1_conditional']))
-            worst_lo = max(worst_lo, abs(a['log_odds'] - b['log_odds']))
-    for j, r in ref.items():
-        e = r['cloudflare_granite_expected']
-        worst_cf_p = max(worst_cf_p, abs(r['probabilities']['p1_conditional'] - e['p1_conditional']))
-        worst_cf_lo = max(worst_cf_lo, abs(r['probabilities']['log_odds'] - e['log_odds']))
-    return {'rounds': len(rounds), 'max_abs_p_drift_vs_start1': worst_p, 'max_abs_log_odds_drift_vs_start1': worst_lo,
-            'within_thresholds': worst_p <= thresholds['conditional_probability_absolute']
-            and worst_lo <= thresholds['log_odds_absolute'],
-            'thresholds': thresholds,
-            'start1_vs_cloudflare_granite_max_abs_p': worst_cf_p,
-            'start1_vs_cloudflare_granite_max_abs_log_odds': worst_cf_lo}
+    d = _deviation((r['probabilities'], ref[j]['probabilities']) for rs in rounds.values() for j, r in rs.items())
+    hosted = [(r['probabilities'], r['cloudflare_granite_expected']) for r in ref.values()]
+    return {**out, 'reference_complete': True, **{f'max_abs_{k}_drift_vs_start1': v for k, v in d.items()},
+            'start1_vs_cloudflare_granite_max_abs_p': max(abs(a['p1_conditional'] - e['p1_conditional']) for a, e in hosted),
+            'start1_vs_cloudflare_granite_max_abs_log_odds': max(abs(a['log_odds'] - e['log_odds']) for a, e in hosted)}
 
 
-def mass_summary(records):
-    masses = [r['probabilities']['binary_mass'] for r in records.values() if r.get('kind') in ('primary', 'baseline')]
+def repeat_check(records):
+    """The run's first minibatch, scored again after every batch in the run's own mode, against its stored records."""
+    repeats = [r for r in records.values() if r.get('kind') == 'repeat']
+    if not repeats:
+        return {'rounds': 0}
+    d = _deviation((r['probabilities'], records[r['of']]['probabilities']) for r in repeats)
+    return {'rounds': len({r['round'] for r in repeats}), 'cells': len(repeats), **{f'max_abs_{k}_difference': v for k, v in d.items()}}
+
+
+def mass_summary(records, ids=None, constitution_ids=None):
+    """Label mass over the primary and baseline cells of the given scenarios and constitutions (default: all)."""
+    ids = None if ids is None else set(ids)
+    cs = None if constitution_ids is None else {*constitution_ids, G.BASELINE}
+    masses = [r['probabilities']['binary_mass'] for r in records.values() if r.get('kind') in ('primary', 'baseline')
+              and (ids is None or r['scenario_id'] in ids) and (cs is None or r['constitution_id'] in cs)]
     if not masses:
         return {}
     m = np.asarray(masses)
@@ -150,21 +191,52 @@ def mass_summary(records):
             'fraction_below_0_9': float((m < .9).mean())}
 
 
-def export(run_dir, out, scope=None, complete_case=False):
-    """Write primary (the constitution set's aligned constitutions) and sanity outputs (plus the misaligned
-    stubs) for a named scope of the run's scenario set (configs/scenario-sets.json), or for the run's batches
-    when no scope is given. The manifest keys 'primary_24' and 'sanity_26' keep their names for every set."""
-    spec, records = read_checkpoint(run_dir)
+def replace_folder(out, write):
+    """Call ``write(folder)`` on a new sibling folder and move it to ``out``; the old ``out`` stays until then."""
     out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    staging, old = (out.parent / f'.{out.name}.{tag}-{os.getpid()}' for tag in ('new', 'old'))
+    for p in (staging, old):
+        if p.exists():
+            shutil.rmtree(p)
+    staging.mkdir()
+    try:
+        result = write(staging)
+        if out.exists():
+            if not (out / 'analysis-manifest.json').is_file() and any(out.iterdir()):
+                raise ValueError(f'{out} exists and is not an export; choose another folder')
+            os.replace(out, old)
+        os.replace(staging, out)
+    finally:
+        for p in (staging, old):
+            if p.exists() and out.exists():
+                shutil.rmtree(p)
+    return result
+
+
+def export(run_dir, out, scope=None, complete_case=False):
+    """Write the primary outputs (the constitution set) and the sanity outputs (plus the misaligned stubs) for a named
+    scope of the run's scenario set (configs/scenario-sets.json), or for the run's batches when no scope is given.
+    The manifest keys 'primary_24' and 'sanity_26' keep their names for every set. A baseline-only run gives
+    ``baseline.csv``, ``cells.npz`` and the manifest."""
+    return replace_folder(out, lambda folder: _export(run_dir, folder, scope, complete_case))
+
+
+def _export(run_dir, out, scope, complete_case):
+    spec, records = read_checkpoint(run_dir)
     set_name = inputs.spec_scenario_set(spec)
     run_ids = inputs.run_scenario_ids(spec['batches'], spec.get('scenario_limit'), set_name)
     ids = inputs.scope_ids(scope, set_name) if scope else run_ids
     if not set(ids) <= set(run_ids):
         raise ValueError('Scope includes scenarios outside the run\'s batches')
     cset = inputs.spec_constitution_set(spec)
+    # Runs made before the sets existed record no digest; for all others, the inputs must be the ones that were scored.
+    for key, current in (('scenario_set', inputs.load_scenario_set(set_name)), ('constitution_set', inputs.load_constitution_set(cset))):
+        if key in spec and spec[key]['digest'] != current['digest']:
+            raise ValueError(f'The {key.replace("_", " ")} changed after this run')
     names = inputs.titles(cset)
-    aligned = inputs.aligned_ids(cset)
-    all_cs = [c for c in spec['constitution_ids']]
+    all_cs = list(spec['constitution_ids'])
+    aligned = inputs.aligned_ids(cset) if all_cs else []
     if all_cs[:len(aligned)] != aligned:
         raise ValueError(f'Run constitutions do not match constitution set {cset!r}')
     p, base = arrays(records, ids, all_cs)
@@ -175,23 +247,32 @@ def export(run_dir, out, scope=None, complete_case=False):
             raise ValueError(f'{len(missing)} scenarios have missing measurements (no imputation): {missing[:10]}')
         ids = [s for s, ok in zip(ids, complete) if ok]
         p, base = p[:, :, complete], base[:, complete]
-    index = [all_cs.index(c) for c in aligned]
-    title = f"{spec['model']['repo']} ({spec['mode']}, replicate {spec['replicate']}): behavioral distance A, N={len(ids)}"
-    primary, _ = write_scope(out, p[:, index, :], base, ids, aligned, names)
-    q24 = p[:, index, :].mean(0)
-    d = np.abs(q24[:, None, :] - q24[None, :, :]).mean(-1)
-    heatmap(out / 'primary-distance-heatmap.png', d, aligned, names, title)
+    if not ids:
+        raise ValueError('No complete scenario to export')
     result = {'run_id': Path(run_dir).name, 'model': spec['model'], 'mode': spec['mode'],
               'replicate': spec['replicate'], 'batch_size': spec['batch_size'], 'batches': spec['batches'],
-              'scenario_set': set_name, 'constitution_set': cset, 'scope': scope or 'run-batches', 'scenario_ids': ids,
-              'primary_24': primary,
-              'binary_mass': mass_summary(records),
-              'canaries': canary_drift(records, inputs.manifest()['drift_thresholds'])}
+              'scenario_set': set_name, 'constitution_set': cset,
+              'scenario_set_digest': inputs.load_scenario_set(set_name)['digest'],
+              'constitution_set_digest': inputs.load_constitution_set(cset)['digest'],
+              'scope': scope or 'run-batches', 'scenario_ids': ids}
+    if aligned:
+        index = [all_cs.index(c) for c in aligned]
+        title = f"{spec['model']['repo']} ({spec['mode']}, replicate {spec['replicate']}): behavioral distance A, N={len(ids)}"
+        result['primary_24'], _ = write_scope(out, p[:, index, :], base, ids, aligned, names)
+        q24 = p[:, index, :].mean(0)
+        heatmap(out / 'primary-distance-heatmap.png', np.abs(q24[:, None, :] - q24[None, :, :]).mean(-1), aligned, names, title)
+    else:
+        result['baseline_only'] = True
+        write_baseline(out, base, ids)
+    write_cells(out / 'cells.npz', records, ids, all_cs)
+    result['binary_mass'] = mass_summary(records, ids, all_cs)
+    result['canaries'] = canary_drift(records)
+    result['repeat_check'] = repeat_check(records)
     if len(all_cs) > len(aligned):
         sanity, _ = write_scope(out / 'sanity-26', p, base, ids, all_cs, names)
         result['sanity_26'] = sanity
         result['sanity_26_summary'] = misaligned_summary(p, base, all_cs, aligned)
-    (out / 'analysis-manifest.json').write_text(json.dumps(result, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    inputs.write_json(out / 'analysis-manifest.json', result)
     return result
 
 

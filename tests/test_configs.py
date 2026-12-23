@@ -1,7 +1,6 @@
-import json
 import re
 
-from constitution_metrics import analysis, inputs, runner
+from constitution_metrics import inputs, runner
 
 
 def test_models_config():
@@ -17,13 +16,18 @@ def test_models_config():
     assert models['granite-4.0-h-micro']['modes'] == ['full']
 
 
-def test_pilot_config():
-    cfg = json.loads(analysis.PILOT_PATH.read_text(encoding='utf-8'))
-    models = runner.load_models()
-    for key, runs in cfg['runs'].items():
-        for r in runs:
-            assert r['mode'] in models[key]['modes']
-            for name in inputs.scenario_set_names():
-                inputs.parse_batches(r['batches'], name)
-        assert {(r['mode'], r['replicate']) for r in runs} >= {('full', 'A'), ('full', 'B')}
-    assert cfg['cached_thresholds'] == {'max_abs_dq': 0.01, 'mean_abs_dq': 0.002, 'min_D_A_spearman': 0.99}
+def test_character_models_config():
+    models = runner.load_models(runner.CHARACTER_MODELS_PATH)
+    bases = [k for k in models if '+' not in k]
+    assert bases == ['llama-3.1-8b', 'qwen-2.5-7b', 'gemma-3-4b', 'olmo-2-7b']
+    assert models['llama-3.1-8b'] == runner.load_models()['llama-3.1-8b']
+    personas = set(inputs.aligned_ids('oct-personas'))
+    for key, e in models.items():
+        assert re.fullmatch('[0-9a-f]{40}', e['revision']), key
+        base, _, persona = key.partition('+')
+        if persona:
+            a = e['adapter']
+            assert a['persona'] == persona and persona in personas and re.fullmatch('[0-9a-f]{40}', a['revision'])
+            assert {k: v for k, v in e.items() if k != 'adapter'} == models[base]
+            assert [p['weight'] for p in a['parts']] == ([1.0, 0.25] if base == 'olmo-2-7b' else [1.0])
+    assert len(models) == 4 + 3 * 10 + 11

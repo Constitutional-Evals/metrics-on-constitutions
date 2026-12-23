@@ -17,6 +17,7 @@ import argparse
 import csv
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 REPO = Path(__file__).resolve().parents[1]
 OOD_DIR = REPO / 'semantic' / 'astra-ood25'
@@ -25,6 +26,9 @@ RESULTS = {'ood-25': REPO / 'results' / 'ood-25' / 'cd-500', 'anchors-24': REPO 
 
 
 def _modules():
+    # The judge's modules are written to be changed at import time, so every replay gets fresh copies.
+    for name in ('experiment', 'replay_raw', 'score_text', 'anchor_protocol'):
+        sys.modules.pop(name, None)
     for d in (OOD_DIR, ANCHOR_DIR):
         if str(d) not in sys.path:
             sys.path.insert(0, str(d))
@@ -34,6 +38,9 @@ def _modules():
     # The configs, data and results the judge read now live at the repository root.
     experiment.ROOT = experiment.MULTIMODEL = REPO
     score_text.ROOT = REPO
+    if not (REPO / '.git').exists():
+        # The protocol records the commit; a copy without version control (such as an archive) has none.
+        experiment.subprocess = SimpleNamespace(check_output=lambda *args, **kwargs: 'no version control')
     return experiment, replay_raw, score_text
 
 

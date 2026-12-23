@@ -7,7 +7,8 @@ import sys
 from pathlib import Path
 
 
-REPORT_COMMANDS = ('geometry', 'set-report', 'transfer-report')
+REPORT_COMMANDS = ('geometry', 'alignment-report', 'uncertainty-report', 'definition-report', 'text-report', 'set-report',
+                   'transfer-report', 'variant-report', 'edit-report', 'character-report')
 
 
 def main(argv=None):
@@ -17,13 +18,12 @@ def main(argv=None):
         return reports_main(argv)
     p = argparse.ArgumentParser(
         prog='python -m constitution_metrics',
-        epilog='Report commands (each has its own --help): geometry (constitution geometry of exports), '
-               'set-report (a scenario set against a reference set), transfer-report (a constitution set '
-               'against a reference set).')
+        epilog='Report commands (each has its own --help): ' + ', '.join(REPORT_COMMANDS) + '.')
     sub = p.add_subparsers(dest='command', required=True)
 
     c = sub.add_parser('check-models', help='CPU-only chat-template and label-token check')
     c.add_argument('--models', default='all', help="comma-separated keys from configs/models.json, or 'all'")
+    c.add_argument('--model-config', help='model list (default: configs/models.json), e.g. configs/character-models.json')
     c.add_argument('--hf-home')
     c.add_argument('--scenario-set', help='set whose first batch is used as the probe (default: from the config)')
     c.add_argument('--constitution-set', help='constitution set used in the probe prompts (default: from the config)')
@@ -33,9 +33,14 @@ def main(argv=None):
     ac = sub.add_parser('add-constitution-set', help='register a folder of constitution JSON files as a new set')
     ac.add_argument('name', help='name of the new set, e.g. my-set')
     ac.add_argument('directory', help='folder inside the repository with one <id>.json file per constitution')
+    mv = sub.add_parser('make-variants', help='write and register a meaning-preserving variant of a constitution set')
+    mv.add_argument('source', help='an existing constitution set, e.g. anchors-24')
+    mv.add_argument('kind', choices=['guidance', 'reordered'], help='guidance: only the fields that guide decisions, without '
+                    'source and license metadata; reordered: criteria and guidelines in a random order')
 
     r = sub.add_parser('run', help='score one model over batches (resumable)')
     r.add_argument('--model', required=True)
+    r.add_argument('--model-config', help='model list (default: configs/models.json), e.g. configs/character-models.json')
     r.add_argument('--mode', choices=['full', 'cached'], required=True)
     r.add_argument('--batches', required=True, help="e.g. '1', '1-12' or 'all' (every batch of the scenario set)")
     r.add_argument('--scenario-set', help='scenario set from configs/scenario-sets.json (default: the configured default)')
@@ -49,6 +54,7 @@ def main(argv=None):
     r.add_argument('--snapshot', help='explicit snapshot directory (overrides HF_HOME lookup)')
     r.add_argument('--limit-scenarios', type=int, help='smoke tests only: first N scenarios of each batch')
     r.add_argument('--no-misaligned', action='store_true', help="score only the constitution set's aligned constitutions (and the baseline)")
+    r.add_argument('--baseline-only', action='store_true', help='score only the prompts without a constitution (character-trained models)')
 
     e = sub.add_parser('export', help='checkpoint -> CSV layout of the Granite results')
     e.add_argument('--run', required=True, help='run directory (<out>/<run id>)')
@@ -56,11 +62,10 @@ def main(argv=None):
     e.add_argument('--scope', help="a scope of the run's scenario set, e.g. '500' or '1336' (default: the run's batches)")
     e.add_argument('--complete-case', action='store_true', help='drop scenarios with any missing cell')
 
-    pr = sub.add_parser('pilot-report', help='full vs full and cached vs full for one model')
-    pr.add_argument('--full', required=True)
-    pr.add_argument('--full-repeat')
-    pr.add_argument('--cached')
-    pr.add_argument('--out', required=True, help='JSON report path')
+    cr = sub.add_parser('compare-runs', help='differences between two runs of one model, e.g. full and cached mode')
+    cr.add_argument('--reference', required=True, help='run directory')
+    cr.add_argument('--other', required=True, help='run directory')
+    cr.add_argument('--out', required=True, help='JSON report path')
 
     g = sub.add_parser('granite-check', help='local Granite vs Cloudflare Granite on the 239 scenarios')
     g.add_argument('--run', required=True)
@@ -76,8 +81,9 @@ def main(argv=None):
     a = p.parse_args(argv)
     if a.command == 'check-models':
         from .runner import check_models, load_models
-        keys = list(load_models()) if a.models == 'all' else a.models.split(',')
-        check_models(keys, a.hf_home, scenario_set=a.scenario_set, constitution_set=a.constitution_set)
+        models = load_models(a.model_config)
+        keys = list(models) if a.models == 'all' else a.models.split(',')
+        check_models(keys, a.hf_home, models=models, scenario_set=a.scenario_set, constitution_set=a.constitution_set)
         print(f'check-models: {len(keys)} OK')
     elif a.command == 'scenario-sets':
         from . import inputs
@@ -98,37 +104,53 @@ def main(argv=None):
         entry = inputs.register_constitution_set(a.name, a.directory)
         print(f"{a.name}: {len(entry['order'])} constitutions from {entry['directory']}, "
               f"digest {entry['content_digest'][:12]} (added to configs/constitution-sets.json)")
+    elif a.command == 'make-variants':
+        from .variants import make_variants
+        name, entry = make_variants(a.source, a.kind)
+        print(f"{name}: {len(entry['order'])} constitutions in {entry['directory']}, digest {entry['content_digest'][:12]}")
     elif a.command == 'run':
         from .inputs import parse_batches, resolve_constitution_set, resolve_scenario_set
-        from .runner import run
+        from .runner import load_models, run
         set_name = resolve_scenario_set(a.scenario_set)
         path = run(a.model, a.mode, parse_batches(a.batches, set_name), a.out, a.replicate, a.batch_size, a.device,
-                   a.hf_home, a.snapshot, include_misaligned=not a.no_misaligned, scenario_limit=a.limit_scenarios,
+                   a.hf_home, a.snapshot, include_misaligned=not a.no_misaligned, models=load_models(a.model_config),
+                   scenario_limit=a.limit_scenarios, baseline_only=a.baseline_only,
                    scenario_set=set_name, constitution_set=resolve_constitution_set(a.constitution_set))
         print(f'run complete: {path}')
     elif a.command == 'export':
         from .export import export
         result = export(a.run, a.out, a.scope, a.complete_case)
-        print(json.dumps({k: result[k] for k in ['scope', 'binary_mass', 'canaries']}, indent=2))
-        print(json.dumps(result['primary_24']['distance_statistics']['A_primary'], indent=2))
-    elif a.command == 'pilot-report':
-        from .analysis import pilot_report
-        _write(a.out, pilot_report(a.full, a.full_repeat, a.cached))
+        print(json.dumps({k: result[k] for k in ['scope', 'binary_mass', 'canaries', 'repeat_check']}, indent=2))
+        if 'primary_24' in result:
+            print(json.dumps(result['primary_24']['distance_statistics']['A_primary'], indent=2))
+    elif a.command == 'compare-runs':
+        from .analysis import compare_runs
+        _write(a.out, compare_runs(a.reference, a.other))
     elif a.command == 'granite-check':
         from .analysis import granite_vs_cloudflare
         _write(a.out, granite_vs_cloudflare(a.run))
     elif a.command == 'compare':
         from .analysis import compare_exports
-        exports = dict(x.split('=', 1) for x in a.export)
-        _write(a.out, compare_exports(exports, a.semantic_ranking, a.permutations))
+        _write(a.out, compare_exports(label_paths(a.export), a.semantic_ranking, a.permutations))
+
+
+def label_paths(values):
+    """['LABEL=DIR', ...] -> {label: directory}; a repeated label is an error."""
+    out = {}
+    for v in values:
+        label, sep, path = v.partition('=')
+        if not sep or not label or not path or label in out:
+            raise SystemExit(f'Expected distinct LABEL=DIR arguments; got {v!r}')
+        out[label] = path
+    return out
 
 
 def _write(path, obj):
+    from .inputs import write_json
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(obj, indent=2, ensure_ascii=False)
-    path.write_text(text + '\n', encoding='utf-8')
-    print(text)
+    write_json(path, obj)
+    print(json.dumps(obj, indent=2, ensure_ascii=False))
 
 
 if __name__ == '__main__':

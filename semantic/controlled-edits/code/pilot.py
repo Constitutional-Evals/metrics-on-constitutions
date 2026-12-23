@@ -61,8 +61,8 @@ def make_jobs(data):
         raise ValueError("Repeated ordered pair")
     jobs = {}
     for left, right in data["ordered_pairs"]:
-        assert left in ids and right in ids and left != right
-        assert [right, left] in data["ordered_pairs"]
+        if left not in ids or right not in ids or left == right or [right, left] not in data["ordered_pairs"]:
+            raise ValueError("Every pair must hold two known texts, in both orders")
         for axis in (None, *data["axes"]):
             method = "direct" if axis is None else "axis"
             tag = method if axis is None else axis.split(":", 1)[0].lower()
@@ -84,7 +84,8 @@ def make_jobs(data):
                          "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
                          "output_bound": OUTPUT_LIMITS[method],
                          "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest()}
-    assert len(jobs) == 384
+    if len(jobs) != 384:
+        raise ValueError("Expected 384 requests")
     return jobs
 
 
