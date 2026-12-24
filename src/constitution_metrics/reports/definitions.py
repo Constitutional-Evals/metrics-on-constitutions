@@ -1,8 +1,8 @@
-"""How much do the results depend on the definition of the distance, and on how a dilemma is presented?
+"""Dependence of the results on the definition of the distance and on the presentation of a scenario.
 
 All definitions compare the answer distributions p (probability of the to_do action, given a valid label) of two
-constitutions, scenario by scenario, and average over the scenarios. A averages the four presentation conditions first;
-C uses the canonical condition only; all others compare the distributions in each condition and average afterwards.
+constitutions in every scenario, and average over the scenarios. A averages the four presentation conditions first. C uses
+the canonical condition only. All others compare the distributions in every condition and average afterwards.
 
   A                 |q_i - q_j|: total variation between the counterbalanced distributions (the primary distance)
   B                 |p_i - p_j|: total variation per condition
@@ -11,10 +11,10 @@ C uses the canonical condition only; all others compare the distributions in eac
   symmetric_kl      KL(i, j) + KL(j, i) = (p_i - p_j)(logit p_i - logit p_j)
   jensen_shannon    Jensen-Shannon divergence (natural log)
   hellinger         Hellinger distance
-  total_variation_3 total variation over {to_do, not_to_do, any other token}; needs ``cells.npz``
+  total_variation_3 total variation over {to_do, not_to_do, any other token}, requires ``cells.npz``
 
-Per model the report also gives the fraction of near-certain answers, the presentation effects, and B - A, the part of
-the per-condition distance that cancels when the conditions are averaged.
+For every model the report also gives the fraction of probabilities near 0 or 1, the presentation effects, and B - A, the
+part of the per-condition distance that cancels when the conditions are averaged.
 """
 from __future__ import annotations
 
@@ -95,12 +95,12 @@ def presentation(p):
 
 
 def definition_report(exports, semantic=None, cfg=None):
-    """exports: {model key: export directory} on one scenario grid; semantic: a ranking CSV."""
+    """exports: {model key: export directory} on the same scenarios. semantic: a ranking CSV."""
     cfg = cfg or load_config()
     data = load_exports(exports)
     labels = list(data)
     if len(labels) < 2:
-        raise ValueError('This report compares models: give exports of at least two models')
+        raise ValueError('This report compares models and requires exports of at least two models')
     set_name, ids, cset = single_grid(data)
     cs = inputs.aligned_ids(cset)
     require_constitutions(cs, 3, 'The definition report')

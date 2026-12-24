@@ -1,5 +1,4 @@
-"""Analyses of finished exports: constitution geometry and scenario-set comparisons.
+"""Analyses of finished exports: geometry of the constitutions and comparisons between sets, models and texts.
 
-A subpackage on purpose: the runner hashes only the files directly in constitution_metrics/ into every
-run's specification, so analysis code here can change without changing run ids.
+A run ID depends on the measurement files (runner.MEASUREMENT_FILES) and not on the files of this folder.
 """

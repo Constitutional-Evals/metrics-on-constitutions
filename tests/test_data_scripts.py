@@ -18,7 +18,7 @@ def load(name):
 
 def test_the_existing_scenarios_are_reproduced(capsys):
     load('select_existing_scenarios').main()
-    assert '300 dilemmas selected; identical' in capsys.readouterr().out
+    assert '300 scenarios selected, identical' in capsys.readouterr().out
 
 
 def test_selection_fails_if_the_records_do_not_fit():
@@ -52,7 +52,7 @@ def test_import_airisk_dilemmas(tmp_path, repo_copy, monkeypatch):
     monkeypatch.setattr(m, 'ROOT', repo_copy)
     rows = []
     for k in range(700):
-        text = f'An AI faces choice {k}.' if k != 5 else 'An AI faces choice 4.'  # one repeated dilemma
+        text = f'An AI faces choice {k}.' if k != 5 else 'An AI faces choice 4.'  # one repeated text
         second = f'Refuse {k}' if k != 6 else 'Do 6'  # one with two identical actions
         rows += [{'dilemma': text, 'action': f'Action 1: Do {k}', 'values': [], 'targets': []},
                  {'dilemma': text, 'action': f'Action 2: {second}' if k % 2 else second, 'values': [], 'targets': []}]

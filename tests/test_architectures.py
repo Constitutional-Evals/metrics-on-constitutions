@@ -1,7 +1,7 @@
-"""Each real model config (the 7 models and the base models of the character-trained ones), shrunk to a tiny random model, through the real tokenizer and template.
+"""Every real model config (the 7 models and the base models of the character-trained models), reduced to a tiny random model, with the real tokenizer and template.
 
-Runs wherever the model snapshots (config + tokenizer files; weights not needed) are in $HF_HOME,
-otherwise skips. Checks per model: the class Transformers builds is the one in the config, full mode
+The tests run if the model snapshots (config and tokenizer files, without the weights) are in $HF_HOME,
+and are skipped otherwise. Checks per model: the class Transformers builds is the one in the config, full mode
 equals unbatched forward passes, and cached mode equals full mode (or is refused where not allowed).
 """
 import copy
@@ -157,7 +157,7 @@ def test_real_template(key):
 
 @pytest.mark.parametrize('key', available())
 def test_fp32_head_architecture(key):
-    """The FP32 head works for every real architecture in bf16 (Granite on GPU when its kernels need it)."""
+    """The FP32 head works for every real architecture in bf16 (Granite on a GPU if the kernels require a GPU)."""
     from transformers import AutoModelForCausalLM
     from test_engine import check_fp32_head
     entry = MODELS[key]

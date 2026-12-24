@@ -5,12 +5,12 @@
   uncertainty-report  standard errors, noise against model differences, leave-one-constitution-out ranges
   definition-report   other definitions of the distance, and presentation effects
   text-report         text-based distances (LLM judge, embeddings) against the behavioral distances
-  set-report          one scenario set's exports compared with a reference set's exports for the same models
-  transfer-report     one constitution set's exports compared with a reference constitution set's exports on the same
-                      scenarios and models
-  variant-report      a constitution set and a reworded or reordered variant of it
+  set-report          the exports of one scenario set compared with the exports of a reference set for the same models
+  transfer-report     the exports of one constitution set compared with the exports of a reference constitution set
+                      on the same scenarios and models
+  variant-report      a constitution set and a reworded or reordered variant of the set
   edit-report         triplets of an original, a paraphrase and a policy edit
-  character-report    prompted distances against the distances between character-trained models
+  character-report    distances between constitutions in the prompt against distances between character-trained models
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ COMMANDS = {
     'transfer-report': 'constitution-set comparison against a reference set',
     'variant-report': 'a constitution set against a reworded or reordered variant',
     'edit-report': 'original, paraphrase and policy-edit triplets',
-    'character-report': 'prompted distances against character-trained models',
+    'character-report': 'distances between constitutions in the prompt against distances between character-trained models',
 }
 
 
@@ -105,7 +105,7 @@ def main(argv=None):
             base, _, persona = key.partition('+')
             trained.setdefault(base, {})[persona] = path
         if set(trained) != set(exports):
-            raise SystemExit(f'--export and --trained must cover the same base models; got {sorted(exports)} and {sorted(trained)}')
+            raise SystemExit(f'--export and --trained must cover the same base models, not {sorted(exports)} and {sorted(trained)}')
         report = character_report(exports, trained, label_paths(a.other), label_paths(a.text), cfg)
     _write(a.out, report)
 

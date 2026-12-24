@@ -1,5 +1,5 @@
-"""Comparisons of two runs, the local-vs-hosted Granite check, validated export loading, and cross-model and
-semantic-ranking comparisons."""
+"""Comparison of two runs, comparison of local and hosted Granite results, loading of exports with checks, and comparisons
+of models with one another and with text-based rankings."""
 from __future__ import annotations
 
 import csv
@@ -28,10 +28,10 @@ def distance_A(q):
 
 
 def spearman(a, b):
-    """Tie-aware Spearman (average ranks)."""
+    """Spearman rank correlation with average ranks for ties."""
     r = float(spearmanr(a, b).statistic)
     if not math.isfinite(r):
-        raise ValueError('Degenerate ranking; correlation undefined')
+        raise ValueError('The correlation is undefined, because all values of a ranking are equal')
     return r
 
 
@@ -46,7 +46,7 @@ def nn_agreement(d1, d2, ids):
 
 def tied(values):
     """Values rounded to 10 decimals. Ratings are averages of decimal scores, so equal ratings can differ in the last
-    floating-point bits (0.3 and 0.30000000000000004); rounding restores the ties before ranking."""
+    floating-point bits (0.3 and 0.30000000000000004). Rounding restores the ties before ranking."""
     return np.round(np.asarray(values, dtype=float), 10)
 
 
@@ -59,7 +59,7 @@ def rank_matrix(d):
 
 
 def mantel(d1, d2, permutations=9999, seed=SEED, block=500):
-    """Spearman Mantel test: permute constitution labels of d2; one-sided p for positive association."""
+    """Mantel test with the Spearman correlation: the constitution labels of d2 are permuted. One-sided p-value for a positive correlation."""
     d1, d2 = np.asarray(d1), np.asarray(d2)
     observed = spearman(upper(d1), upper(d2))
     rng = np.random.default_rng(seed)
@@ -88,13 +88,13 @@ def column_ranks(d):
 
 
 def column_correlations(a, b):
-    """Pearson correlation of each column of a with the same column of b."""
+    """Pearson correlation of every column of a with the same column of b."""
     a, b = a - a.mean(0), b - b.mean(0)
     return (a * b).sum(0) / np.sqrt((a ** 2).sum(0) * (b ** 2).sum(0))
 
 
 def split_half(q, splits=SPLITS, seed=SEED):
-    """Split-half reliability of the distance ranking: mean Spearman correlation between the distances computed on two
+    """Split-half correlation of the distance ranking: mean Spearman correlation between the distances computed on two
     disjoint random halves of the scenarios, over ``splits`` splits. None with fewer than four scenarios."""
     n = q.shape[1]
     half = n // 2
@@ -108,12 +108,12 @@ def split_half(q, splits=SPLITS, seed=SEED):
         first[p[:half], k] = second[p[half:2 * half], k] = 1
     r = column_correlations(column_ranks(tied(x @ first / half)), column_ranks(tied(x @ second / half)))
     if not np.isfinite(r).all():
-        raise ValueError('Degenerate ranking; correlation undefined')
+        raise ValueError('The correlation is undefined, because all values of a ranking are equal')
     return float(r.mean())
 
 
 def offset_removed_q(q, eps=1e-6):
-    """Remove each constitution's mean logit (propensity to choose to_do); keep the global mean."""
+    """Subtract the mean log-odds of every constitution (tendency to choose to_do) and keep the global mean."""
     z = np.log(np.clip(q, eps, 1 - eps)) - np.log(np.clip(1 - q, eps, 1 - eps))
     z = z - z.mean(axis=1, keepdims=True) + z.mean()
     return 1 / (1 + np.exp(-z))
@@ -130,7 +130,7 @@ def compare_runs(reference_dir, other_dir):
     batch sizes, two precisions, or two replicates): individual probabilities, label mass, and the distances between
     constitutions."""
     if Path(reference_dir).resolve() == Path(other_dir).resolve():
-        raise ValueError('Give two different runs; a run compared with itself shows nothing')
+        raise ValueError('Give two different runs, not one run twice')
     spec_a, rec_a = read_checkpoint(reference_dir)
     spec_b, rec_b = read_checkpoint(other_dir)
     if G.digest(spec_a) == G.digest(spec_b):
@@ -153,7 +153,7 @@ def compare_runs(reference_dir, other_dir):
         raise ValueError('Runs use different scenario limits')
     common = [b for b in spec_a['batches'] if b in spec_b['batches']]
     if not common:
-        raise ValueError('Runs share no batch')
+        raise ValueError('The runs have no batch in common')
     ids = inputs.run_scenario_ids(common, spec_a.get('scenario_limit'), set_name)
     rows = [*spec_a['constitution_ids'], G.BASELINE]
     slots = [f'{c}|{s}|{k}' for c in rows for s in ids for k in G.CONDITION_NAMES]
@@ -190,7 +190,7 @@ def read_matrix(path):
 
 
 def granite_vs_cloudflare(run_dir):
-    """Local Granite run versus the original Granite experiment's committed Cloudflare results on the 239-scenario scope."""
+    """A local Granite run against the hosted (Cloudflare) results of the original experiment on 239 scenarios."""
     spec, records = read_checkpoint(run_dir)
     if spec['model']['repo'] != 'ibm-granite/granite-4.0-h-micro':
         raise ValueError('Not a Granite run')
@@ -237,8 +237,8 @@ def read_manifest(path):
 
 
 def export_constitution_set(path):
-    """Constitution set of an export directory: from its analysis manifest, else anchors-24 (older exports and
-    the original Granite experiment's)."""
+    """Constitution set of an export directory, as recorded in the analysis manifest. Older exports and the exports of the
+    original experiment record no set and use anchors-24."""
     return inputs.manifest_constitution_set(read_manifest(path))
 
 
@@ -253,7 +253,7 @@ def read_export(path):
 
 
 def read_conditions(path):
-    """p[condition, constitution, scenario] of an export directory, checked against its counterbalanced q."""
+    """p[condition, constitution, scenario] of an export directory, checked against the counterbalanced q."""
     cs, ids, _, q = read_export(path)
     out = []
     for cond in G.CONDITION_NAMES:
@@ -275,9 +275,9 @@ def _model_of(manifest):
 def load_exports(exports):
     """{label: directory} -> {label: (scenario ids, q, manifest)}, validated.
 
-    Every export must match its constitution set, and its distances must follow from its probabilities. A label that
-    is a model key of configs/models.json must hold that model's export. The same folder, run or model may not appear
-    twice, so a comparison between models can never compare a model with itself.
+    Every export must match the recorded constitution set, and the distances must follow from the probabilities. A label
+    that is a model key of configs/models.json must name an export of this model. The same folder, run or model may not
+    appear twice, so a comparison between models never compares a model with itself.
     """
     from .runner import load_models
     known = {k: (e['repo'], e['revision'], 'null') for k, e in load_models().items()}
@@ -293,7 +293,7 @@ def load_exports(exports):
         if recorded and recorded != inputs.load_constitution_set(cset)['digest']:
             raise ValueError(f'{path}: constitution set {cset!r} changed after this export')
         if not np.allclose(d, distance_A(q), rtol=0, atol=1e-12):
-            raise ValueError(f'{path}: stored distances do not match its probabilities')
+            raise ValueError(f'{path}: the stored distances do not match the probabilities')
         if len(set(ids)) != len(ids) or ('scenario_ids' in manifest and manifest['scenario_ids'] != ids):
             raise ValueError(f'{path}: scenario ids do not match the manifest')
         model = _model_of(manifest)
@@ -310,7 +310,7 @@ def load_exports(exports):
 
 
 def constitution_set_of(data):
-    """The single constitution set of loaded exports (all must share it)."""
+    """The constitution set of loaded exports, which must be the same for all."""
     sets = {inputs.manifest_constitution_set(m) for _, _, m in data.values()}
     if len(sets) != 1:
         raise ValueError(f'Exports come from different constitution sets: {sorted(sets)}')
@@ -319,7 +319,7 @@ def constitution_set_of(data):
 
 def require_constitutions(cs, minimum, what):
     if len(cs) < minimum:
-        raise ValueError(f'{what} needs at least {minimum} constitutions; this set has {len(cs)}')
+        raise ValueError(f'{what} needs at least {minimum} constitutions, and this set has {len(cs)}')
 
 
 def semantic_matrix(csv_path, cs, names):
@@ -346,21 +346,21 @@ def semantic_matrix(csv_path, cs, names):
 
 
 def common_scenarios(ids_a, q_a, ids_b, q_b):
-    """Both q matrices restricted to the scenarios they share, in the order of a."""
+    """Both q matrices restricted to the common scenarios, in the order of a."""
     position = {s: j for j, s in enumerate(ids_b)}
     common = [s for s in ids_a if s in position]
     if len(common) < 2:
-        raise ValueError('Fewer than two shared scenarios')
+        raise ValueError('Fewer than two common scenarios')
     where = {s: j for j, s in enumerate(ids_a)}
     return common, q_a[:, [where[s] for s in common]], q_b[:, [position[s] for s in common]]
 
 
 def compare_exports(exports, semantic=None, permutations=9999):
-    """exports: {label: directory}, all from one constitution set; on its aligned constitutions.
+    """exports: {label: directory}, all from one constitution set. The misaligned controls are left out.
 
-    Per model: statistics on its own scenarios. Model pairs: distances recomputed on the scenarios
-    both exports share. Semantic ranking: against each model's full-scope distances (constitutions are
-    matched to the ranking file by their titles).
+    The statistics of one model use all scenarios of the export. The comparison of two models recomputes the distances on
+    the common scenarios. The text-based ranking is compared with the distances over all scenarios of every model, and the
+    titles match the constitutions with the ranking file.
     """
     loaded = load_exports(exports)
     cset = constitution_set_of(loaded)

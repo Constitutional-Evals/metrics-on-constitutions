@@ -1,7 +1,7 @@
 """Consistency under rewording, and sensitivity to a changed policy.
 
-``variant_report``   a constitution set and a variant of it with the same ids (configs/constitution-sets.json, e.g.
-                     anchors-24 and anchors-24-reordered): the distance between each constitution and its own variant,
+``variant_report``   a constitution set and a variant with the same ids (configs/constitution-sets.json, e.g.
+                     anchors-24 and anchors-24-reordered): the distance between a constitution and the variant,
                      next to the distances between different constitutions.
 ``edit_report``      triplets of an original, a paraphrase and an edit that reverses a policy (a manifest names them):
                      D(original, paraphrase), D(original, edit), D(paraphrase, edit), and the contrasts
@@ -44,7 +44,7 @@ def _pair(a, b, what):
 
 
 def variant_report(exports, variants, cfg=None):
-    """exports: the source set; variants: the variant set; both {model key: export directory}."""
+    """exports: the source set. variants: the variant set. Both have the form {model key: export directory}."""
     cfg = cfg or load_config()
     data, var, set_name, ids, cset, vset = _pair(exports, variants, 'exports and variants')
     cs = inputs.aligned_ids(cset)
@@ -79,9 +79,9 @@ def _text_distances(path):
 
 
 def edit_report(exports, manifest, reference=None, texts=None, cfg=None):
-    """exports: {model key: export directory} of the triplet set; manifest: JSON with sources -> variants {original,
-    paraphrase, polarity}; reference: exports of an ordinary set, to place the distances on a scale; texts: a CSV of
-    distances between the same texts by other methods."""
+    """exports: {model key: export directory} of the triplet set. manifest: JSON with sources -> variants {original,
+    paraphrase, polarity}. reference: exports of another set, which give a scale for the distances. texts: a CSV with
+    distances between the same texts from other methods."""
     cfg = cfg or load_config()
     data = load_exports(exports)
     set_name, ids, cset = single_grid(data)

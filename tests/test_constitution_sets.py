@@ -1,4 +1,4 @@
-"""Constitution sets: the registry, the frozen ood-25 folder, items built from it, and the set recorded in runs
+"""Constitution sets: the registry, the ood-25 folder, items built from this folder, and the set recorded in runs
 and exports."""
 import json
 import shutil
@@ -151,5 +151,5 @@ def test_cli_lists_constitution_sets(capsys):
     from constitution_metrics.__main__ import main
     main(['constitution-sets'])
     out = capsys.readouterr().out
-    assert 'anchors-24 (default): 24 constitutions (+2 misaligned stubs)' in out
-    assert 'ood-25: 25 constitutions (+2 misaligned stubs)' in out
+    assert 'anchors-24 (default): 24 constitutions (+2 control constitutions)' in out
+    assert 'ood-25: 25 constitutions (+2 control constitutions)' in out

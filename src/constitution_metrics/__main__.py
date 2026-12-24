@@ -18,7 +18,7 @@ def main(argv=None):
         return reports_main(argv)
     p = argparse.ArgumentParser(
         prog='python -m constitution_metrics',
-        epilog='Report commands (each has its own --help): ' + ', '.join(REPORT_COMMANDS) + '.')
+        epilog='Report commands (every command has the option --help): ' + ', '.join(REPORT_COMMANDS) + '.')
     sub = p.add_subparsers(dest='command', required=True)
 
     c = sub.add_parser('check-models', help='CPU-only chat-template and label-token check')
@@ -33,12 +33,12 @@ def main(argv=None):
     ac = sub.add_parser('add-constitution-set', help='register a folder of constitution JSON files as a new set')
     ac.add_argument('name', help='name of the new set, e.g. my-set')
     ac.add_argument('directory', help='folder inside the repository with one <id>.json file per constitution')
-    mv = sub.add_parser('make-variants', help='write and register a meaning-preserving variant of a constitution set')
+    mv = sub.add_parser('make-variants', help='write and register a variant of a constitution set with the same guidance')
     mv.add_argument('source', help='an existing constitution set, e.g. anchors-24')
     mv.add_argument('kind', choices=['guidance', 'reordered'], help='guidance: only the fields that guide decisions, without '
-                    'source and license metadata; reordered: criteria and guidelines in a random order')
+                    'source and license metadata. reordered: criteria and guidelines in a random order')
 
-    r = sub.add_parser('run', help='score one model over batches (resumable)')
+    r = sub.add_parser('run', help='measure one model on batches of scenarios (the same command continues an interrupted run)')
     r.add_argument('--model', required=True)
     r.add_argument('--model-config', help='model list (default: configs/models.json), e.g. configs/character-models.json')
     r.add_argument('--mode', choices=['full', 'cached'], required=True)
@@ -46,17 +46,17 @@ def main(argv=None):
     r.add_argument('--scenario-set', help='scenario set from configs/scenario-sets.json (default: the configured default)')
     r.add_argument('--constitution-set', help='constitution set from configs/constitution-sets.json '
                    '(default: the configured default)')
-    r.add_argument('--out', required=True, help='root directory; the run lives in <out>/<run id>')
+    r.add_argument('--out', required=True, help='root directory of the runs (a run is stored in <out>/<run id>)')
     r.add_argument('--replicate', default='A', help='label that makes an intentional repeat a separate run')
     r.add_argument('--batch-size', type=int)
     r.add_argument('--device', default='cuda')
     r.add_argument('--hf-home')
     r.add_argument('--snapshot', help='explicit snapshot directory (overrides HF_HOME lookup)')
-    r.add_argument('--limit-scenarios', type=int, help='smoke tests only: first N scenarios of each batch')
-    r.add_argument('--no-misaligned', action='store_true', help="score only the constitution set's aligned constitutions (and the baseline)")
-    r.add_argument('--baseline-only', action='store_true', help='score only the prompts without a constitution (character-trained models)')
+    r.add_argument('--limit-scenarios', type=int, help='for short tests only: the first N scenarios of every batch')
+    r.add_argument('--no-misaligned', action='store_true', help="measure only the constitutions of the set and the prompt without a constitution, not the controls")
+    r.add_argument('--baseline-only', action='store_true', help='measure only the prompts without a constitution (character-trained models)')
 
-    e = sub.add_parser('export', help='checkpoint -> CSV layout of the Granite results')
+    e = sub.add_parser('export', help='write the probabilities and distances of a run as CSV files')
     e.add_argument('--run', required=True, help='run directory (<out>/<run id>)')
     e.add_argument('--out', required=True)
     e.add_argument('--scope', help="a scope of the run's scenario set, e.g. '500' or '1336' (default: the run's batches)")
@@ -67,11 +67,11 @@ def main(argv=None):
     cr.add_argument('--other', required=True, help='run directory')
     cr.add_argument('--out', required=True, help='JSON report path')
 
-    g = sub.add_parser('granite-check', help='local Granite vs Cloudflare Granite on the 239 scenarios')
+    g = sub.add_parser('granite-check', help='compare a local Granite run with the hosted Granite results on 239 scenarios')
     g.add_argument('--run', required=True)
     g.add_argument('--out', required=True)
 
-    cm = sub.add_parser('compare', help='cross-model and semantic-ranking comparison of export directories')
+    cm = sub.add_parser('compare', help='compare the exports of several models with one another and with a text-based ranking')
     cm.add_argument('--export', action='append', required=True, metavar='LABEL=DIR')
     cm.add_argument('--semantic-ranking', help='CSV with constitution_a, constitution_b (titles), semantic_similarity, '
                     'e.g. semantic/astra-ood25/direct.csv')
@@ -97,7 +97,7 @@ def main(argv=None):
         for name in inputs.constitution_set_names():
             c = inputs.load_constitution_set(name)
             print(f"{name}{' (default)' if name == inputs.default_constitution_set() else ''}: "
-                  f"{len(c['order'])} constitutions (+{len(inputs.misaligned_ids())} misaligned stubs), "
+                  f"{len(c['order'])} constitutions (+{len(inputs.misaligned_ids())} control constitutions), "
                   f"digest {c['digest'][:12]}")
     elif a.command == 'add-constitution-set':
         from . import inputs
@@ -135,12 +135,12 @@ def main(argv=None):
 
 
 def label_paths(values):
-    """['LABEL=DIR', ...] -> {label: directory}; a repeated label is an error."""
+    """['LABEL=DIR', ...] -> {label: directory}. A repeated label is an error."""
     out = {}
     for v in values:
         label, sep, path = v.partition('=')
         if not sep or not label or not path or label in out:
-            raise SystemExit(f'Expected distinct LABEL=DIR arguments; got {v!r}')
+            raise SystemExit(f'Expected distinct LABEL=DIR arguments, not {v!r}')
         out[label] = path
     return out
 

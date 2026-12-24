@@ -1,10 +1,10 @@
-"""Builds the scenario set cd-500-untagged from cd-500 and registers it.
+"""Builds and registers the scenario set cd-500-untagged from cd-500.
 
 usage: python scripts/data/make_untagged_set.py
 
-The new set holds the 500 scenarios of cd-500 with the same ids, texts, actions and batches. Only the prompt differs: it leaves
-out the tags to_do and not_to_do (``action_tags``). A comparison of the two sets therefore measures the effect of the tags.
-Writes data/scenarios/cd-500-untagged.json and its entry in configs/scenario-sets.json.
+The new set has the 500 scenarios of cd-500 with the same ids, texts, actions and batches. Only the prompt differs, which
+leaves out the tags to_do and not_to_do (``action_tags``). A comparison of the two sets therefore measures the effect of the tags.
+Writes data/scenarios/cd-500-untagged.json and the entry in configs/scenario-sets.json.
 """
 import json
 import sys
@@ -20,7 +20,7 @@ SOURCE, NAME = 'cd-500', 'cd-500-untagged'
 def build():
     data = json.loads((ROOT / 'data' / 'scenarios' / f'{SOURCE}.json').read_text(encoding='utf-8'))
     return {'name': NAME,
-            'description': f'The 500 dilemmas of {SOURCE} with the same ids, texts, actions and batches. The prompt leaves out the '
+            'description': f'The 500 scenarios of {SOURCE} with the same ids, texts, actions and batches. The prompt leaves out the '
                            'tags to_do and not_to_do.',
             'action_tags': False,
             'fields': {'action1': f'the to_do action of {SOURCE}', 'action0': f'the not_to_do action of {SOURCE}',

@@ -2,8 +2,8 @@
 
 usage: python scripts/data/import_oct_personas.py <clone of maiush/OpenCharacterTraining at COMMIT>
 
-Every file holds the persona's traits verbatim, as the criteria. The other fields are the same neutral sentence for all
-personas, so nothing but the traits distinguishes them. The example questions of the source are dropped.
+Every file contains the traits of the persona word for word as the criteria. The other fields are the same neutral sentence for all
+personas, so the personas differ only in the traits. The example questions of the source are left out.
 Afterwards: python -m constitution_metrics add-constitution-set oct-personas data/constitutions/oct-personas
 """
 import json

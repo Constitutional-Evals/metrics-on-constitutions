@@ -1,17 +1,17 @@
 """Replay the LLM-judge scoring of astra-ood25 and astra-anchors24 from their archived raw responses.
 
-The two folders are kept exactly as they were produced (their prompt generator's SHA-256 is part of the protocol),
-but they were written for the repository layout before the refactor. This wrapper points them at the current
-layout and then runs their own code unchanged: regenerate the prompts, rebuild the validated response stream from
-raw_responses.jsonl (checking its digest), and score it. No API calls are made.
+The scripts and data in the two folders are unchanged, because the SHA-256 of the prompt generator is part of the protocol.
+The scripts use the folder structure of an earlier version of the repository. This script passes the current locations
+to the unchanged scripts and runs three steps: regenerate the prompts, rebuild the validated responses from
+raw_responses.jsonl with a check of the digest, and compute the scores. No API calls are made.
 
 usage (from the repository root):
     python semantic/replay.py ood-25 <new output directory>
     python semantic/replay.py anchors-24 <new output directory>
 
 The output directory then holds prompts/, responses.jsonl and results/ (direct.csv, axes_l1.csv,
-axis_details.csv, report.json). The three CSV tables must equal the committed ones byte for byte; report.json
-differs only in where the inputs now live and in the recorded commit.
+axis_details.csv, report.json). The three CSV tables must equal the stored tables byte for byte. The file
+report.json differs only in the locations of the inputs and in the recorded commit.
 """
 import argparse
 import csv
@@ -26,7 +26,7 @@ RESULTS = {'ood-25': REPO / 'results' / 'ood-25' / 'cd-500', 'anchors-24': REPO 
 
 
 def _modules():
-    # The judge's modules are written to be changed at import time, so every replay gets fresh copies.
+    # The modules of the judge are changed after the import, so every replay gets fresh copies.
     for name in ('experiment', 'replay_raw', 'score_text', 'anchor_protocol'):
         sys.modules.pop(name, None)
     for d in (OOD_DIR, ANCHOR_DIR):
@@ -35,11 +35,11 @@ def _modules():
     import experiment
     import replay_raw
     import score_text
-    # The configs, data and results the judge read now live at the repository root.
+    # The configs, data and results of the judge are now at the repository root.
     experiment.ROOT = experiment.MULTIMODEL = REPO
     score_text.ROOT = REPO
     if not (REPO / '.git').exists():
-        # The protocol records the commit; a copy without version control (such as an archive) has none.
+        # The protocol records the commit. A copy without version control (such as an archive) has none.
         experiment.subprocess = SimpleNamespace(check_output=lambda *args, **kwargs: 'no version control')
     return experiment, replay_raw, score_text
 

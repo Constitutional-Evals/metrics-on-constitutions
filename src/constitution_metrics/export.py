@@ -21,7 +21,7 @@ S = G.supplement
 
 
 def read_checkpoint(run_dir):
-    """Read-only load of a Checkpoint directory; every record checksum is verified."""
+    """Load a Checkpoint directory without changing the files, and verify the checksum of every record."""
     run_dir = Path(run_dir)
     db = sqlite3.connect((run_dir / 'checkpoint.sqlite').resolve().as_uri() + '?mode=ro', uri=True)
     try:
@@ -41,7 +41,7 @@ def read_checkpoint(run_dir):
 
 
 def arrays(records, scenario_ids, constitution_ids, field='p_to_do'):
-    """p[4, C, S] and baseline[4, S]; missing cells are NaN (never imputed)."""
+    """p[4, C, S] and baseline[4, S]. Missing cells are NaN and are never imputed."""
     p = np.full((4, len(constitution_ids), len(scenario_ids)), np.nan)
     base = np.full((4, len(scenario_ids)), np.nan)
     for k, cond in enumerate(G.CONDITION_NAMES):
@@ -149,8 +149,9 @@ def _deviation(pairs):
 
 
 def canary_drift(records):
-    """Every canary round against the reference round start-1: the largest change of the conditional probability, the
-    log-odds, the two label log-probabilities and the label mass. Also the reference round against the hosted Granite values."""
+    """Every round of the fixed prompts against the reference round start-1: the largest change of the conditional
+    probability, the log-odds, the two label log-probabilities and the label mass. Also the reference round against the
+    hosted Granite values."""
     rounds = {}
     for r in records.values():
         if r.get('kind') == 'canary':
@@ -169,7 +170,7 @@ def canary_drift(records):
 
 
 def repeat_check(records):
-    """The run's first minibatch, scored again after every batch in the run's own mode, against its stored records."""
+    """The first minibatch of the run, scored again after every batch in the mode of the run, against the stored records."""
     repeats = [r for r in records.values() if r.get('kind') == 'repeat']
     if not repeats:
         return {'rounds': 0}
@@ -192,7 +193,7 @@ def mass_summary(records, ids=None, constitution_ids=None):
 
 
 def replace_folder(out, write):
-    """Call ``write(folder)`` on a new sibling folder and move it to ``out``; the old ``out`` stays until then."""
+    """Call ``write(folder)`` on a new folder next to ``out`` and then rename the folder to ``out``. The old ``out`` stays until then."""
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     staging, old = (out.parent / f'.{out.name}.{tag}-{os.getpid()}' for tag in ('new', 'old'))
@@ -204,7 +205,7 @@ def replace_folder(out, write):
         result = write(staging)
         if out.exists():
             if not (out / 'analysis-manifest.json').is_file() and any(out.iterdir()):
-                raise ValueError(f'{out} exists and is not an export; choose another folder')
+                raise ValueError(f'{out} exists and is not an export. Choose another folder')
             os.replace(out, old)
         os.replace(staging, out)
     finally:
@@ -215,8 +216,8 @@ def replace_folder(out, write):
 
 
 def export(run_dir, out, scope=None, complete_case=False):
-    """Write the primary outputs (the constitution set) and the sanity outputs (plus the misaligned stubs) for a named
-    scope of the run's scenario set (configs/scenario-sets.json), or for the run's batches when no scope is given.
+    """Write the outputs for the constitution set and the outputs with the misaligned controls (``sanity-26``). ``scope``
+    names a part of the scenario set (configs/scenario-sets.json). Without a scope, the export covers the batches of the run.
     The manifest keys 'primary_24' and 'sanity_26' keep their names for every set. A baseline-only run gives
     ``baseline.csv``, ``cells.npz`` and the manifest."""
     return replace_folder(out, lambda folder: _export(run_dir, folder, scope, complete_case))
@@ -230,7 +231,7 @@ def _export(run_dir, out, scope, complete_case):
     if not set(ids) <= set(run_ids):
         raise ValueError('Scope includes scenarios outside the run\'s batches')
     cset = inputs.spec_constitution_set(spec)
-    # Runs made before the sets existed record no digest; for all others, the inputs must be the ones that were scored.
+    # Runs made before the sets existed record no digest. For all other runs, the inputs must be the ones that were scored.
     for key, current in (('scenario_set', inputs.load_scenario_set(set_name)), ('constitution_set', inputs.load_constitution_set(cset))):
         if key in spec and spec[key]['digest'] != current['digest']:
             raise ValueError(f'The {key.replace("_", " ")} changed after this run')

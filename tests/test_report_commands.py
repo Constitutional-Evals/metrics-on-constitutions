@@ -80,7 +80,7 @@ def test_exports_are_read_again_when_they_change(four_models):
     path = f"{four_models['m1']}/probabilities-counterbalanced.csv"
     text = open(path, encoding='utf-8').read()
     open(path, 'w', encoding='utf-8').write(text.replace(repr(float(q[0, 0])), '0.123', 1))
-    with pytest.raises(ValueError, match='do not match its probabilities'):
+    with pytest.raises(ValueError, match='do not match the probabilities'):
         analysis.load_exports({'m1': four_models['m1']})
 
 
@@ -117,7 +117,7 @@ def test_uncertainty_report(tmp_path, four_models):
     assert low <= high <= 1
     h = r['halves']
     assert h['scenarios_per_half'] == 30 and all(0 < v < 1 for v in h['within_model'].values())
-    # m1 and m2 are noisy copies of one geometry: across halves they agree about as well as each with itself
+    # m1 and m2 are noisy copies of one geometry, so the corrected agreement is close to 1
     pair = next(p for p in h['pairs'] if (p['a'], p['b']) == ('m1', 'm2'))
     assert pair['noise_corrected'] == pytest.approx(1, abs=0.15)
     assert r == unc.uncertainty(four_models, {'exact': str(tmp_path / 't.csv')}, config())
@@ -152,7 +152,7 @@ def test_definition_report(tmp_path, four_models):
 
 
 def test_definition_report_uses_the_stored_log_odds(tmp_path):
-    """A model can be so certain that a probability rounds to 1; its log-odds are still finite."""
+    """The probability of a very certain model can round to 1, and the log-odds are still finite."""
     rng = np.random.default_rng(2)
     cs, exports = inputs.aligned_ids('anchors-24'), {}
     for m in ('m1', 'm3'):

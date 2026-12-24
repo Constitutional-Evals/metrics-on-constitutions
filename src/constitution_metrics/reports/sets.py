@@ -1,11 +1,10 @@
-"""Scenario-set report: the exports of one scenario set compared with a reference set's exports for the same models.
+"""Scenario-set report: the exports of one scenario set compared with the exports of a reference set for the same models.
 
-Per model: distance scale, split-half reliability (random halves), ranking agreement with the reference run, reproduction on the
-scenarios both sets share, separation by scenario group (the set's 'source' field, e.g. existing / new),
-misaligned-control ratios and label mass (from the analysis manifests). Across models: cross-model agreement
-for the whole set, each group and the reference, random reference subsets of the same sizes as a control, and
-the consensus ranking. With a semantic-ranking CSV (e.g. semantic/astra-anchors24/direct.csv), also the correlation of each
-model's distances with semantic dissimilarity.
+Per model: scale of the distances, split-half correlation, ranking agreement with the reference run, reproduction on the
+scenarios of both sets, separation by scenario group (the field 'source', e.g. existing / new), ratios of the misaligned
+controls and label mass (from the analysis manifests). Across models: agreement between models for the whole set, for
+every group and for the reference, random subsets of the reference set with the same sizes, and the consensus ranking. With a semantic-ranking CSV (e.g. semantic/astra-anchors24/direct.csv), also the correlation of the
+distances of every model with the text-based distances.
 """
 from __future__ import annotations
 
@@ -35,7 +34,7 @@ def _cross_summary(values, larger):
 
 
 def _misaligned(manifest):
-    """Distances of the misaligned controls relative to the aligned constitutions; None for runs without the controls."""
+    """Distances of the misaligned controls relative to the other constitutions. None for runs without the controls."""
     s = manifest.get('sanity_26_summary')
     if s is None:
         return None
@@ -46,14 +45,14 @@ def _misaligned(manifest):
 
 
 def set_report(exports, reference, semantic=None, cfg=None):
-    """exports, reference: {model key: export directory}, same keys. Returns the report (JSON-serializable)."""
+    """exports, reference: {model key: export directory}, with the same keys. Returns the report (JSON-serializable)."""
     cfg = cfg or load_config()
     if list(exports) != list(reference):
         raise ValueError('exports and reference must list the same models in the same order')
     data, ref = load_exports(exports), load_exports(reference)
     labels = list(data)
     if len(labels) < 2:
-        raise ValueError('This report compares models: give exports of at least two models')
+        raise ValueError('This report compares models and requires exports of at least two models')
     set_name, ids, cset = single_grid(data)
     ref_name, ref_ids, ref_cset = single_grid(ref)
     if ref_cset != cset:

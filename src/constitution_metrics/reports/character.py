@@ -1,11 +1,11 @@
-"""Does the distance between two constitutions, measured with the constitutions as system prompts, predict how far
-apart two models are after character training on them?
+"""Comparison of the distance between two constitutions, measured with the constitutions as system prompts, with the distance
+between two models that were trained on these constitutions.
 
 For every base model there are two distance matrices, both distance A over the same scenarios. In the prompted matrix the
-base model reads every constitution as its system prompt. In the trained matrix every character-trained model answers the
-same dilemmas without a constitution. A persona's name is the id of its constitution. The report correlates the two
-matrices over constitution pairs, with a label-permutation (Mantel) test, and does the same for the prompted distances of
-other models and for text-based distances.
+base model receives every constitution as the system prompt. In the trained matrix every character-trained model answers
+the same scenarios without a constitution. The name of a persona is the id of the constitution. The report correlates the two
+matrices over the pairs of constitutions, with a label-permutation (Mantel) test, and repeats the comparison for the
+prompted distances of other models and for text-based distances.
 """
 from __future__ import annotations
 
@@ -39,16 +39,16 @@ def load_trained(paths, ids, scenario_set, base):
 
 
 def character_report(prompted, trained, other=None, texts=None, cfg=None):
-    """prompted: {base key: export of the base model with the constitutions as system prompts};
-    trained: {base key: {persona: baseline-only export}}; other: {model key: export}, prompted distances of further
-    models; texts: {method: ranking CSV}. Personas without a trained model are left out for that base model."""
+    """prompted: {base key: export of the base model with the constitutions as system prompts}.
+    trained: {base key: {persona: baseline-only export}}. other: {model key: export}, prompted distances of further
+    models. texts: {method: ranking CSV}. Personas without a trained model are left out for this base model."""
     cfg = cfg or load_config()
     u = cfg['uncertainty']
     base = load_exports(prompted)
     set_name, ids, cset = single_grid(base)
     more = load_exports(other) if other else {}
     if more and single_grid(more) != (set_name, ids, cset):
-        raise ValueError('All prompted exports must share one scenario grid and one constitution set')
+        raise ValueError('All prompted exports must use the same scenarios and the same constitution set')
     cs = inputs.aligned_ids(cset)
     n = len(ids)
     m = round(u['subset_fraction'] * n)

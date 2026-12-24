@@ -156,14 +156,14 @@ def test_gpu_queue_script_is_valid_bash():
 
 
 def test_gpu_queue_exports_its_own_run_and_reports_failures(tmp_path, tiny_snapshot, tiny_models_config):
-    """One good and one bad task: the good run is exported under its input sets, and the exit status is 1."""
+    """One valid and one invalid task: the valid run is exported under the names of the input sets, and the exit status is 1."""
     bash = shutil.which('bash')
     if bash is None or sys.platform == 'win32':
         pytest.skip('bash not available')
     root, _ = tiny_snapshot
     models = tmp_path / 'models.json'
     models.write_text(json.dumps({'models': tiny_models_config}), encoding='utf-8')
-    # A newer folder next to the run must not be mistaken for it.
+    # The queue must not export a newer folder next to the run.
     task = tmp_path / 'runs' / 'q' / 'oct-personas' / 'cd-500' / 'tiny' / 'full-A-b1-limit1'
     (task / 'zzz').mkdir(parents=True)
     import os

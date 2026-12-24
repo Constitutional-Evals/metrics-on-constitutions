@@ -1,20 +1,20 @@
 """Constitution geometries as metric spaces: distortion and Gromov-Hausdorff distance.
 
-Every distance matrix is divided by its mean, so only shapes are compared. For two matrices X and Y over the same
+Every distance matrix is divided by the mean distance, so the comparison does not depend on the scale. For two matrices X and Y over the same
 constitutions the report gives:
 
-  mean_distortion, max_distortion  |X_ij - Y_ij| with each constitution matched to itself
+  mean_distortion, max_distortion  |X_ij - Y_ij| for the same constitutions in both matrices
   gromov_hausdorff                 bounds on d_GH(X, Y) = 1/2 min over correspondences of the maximum distortion, which
                                    does not use the constitutions' names:
                                    lower  1/2 of the largest, over constitutions x, of the smallest Hausdorff distance
                                           between the distance profile {X(x, .)} and a profile {Y(y, .)}, and vice versa
                                           (a correspondence of distortion e pairs every x with some y whose profiles
-                                          lie within e of each other), or half the difference of the diameters
+                                          lie within e of one another), or half the difference of the diameters
                                    upper  1/2 of the smallest maximum distortion found over one-to-one matchings
   matched                          constitutions matched to themselves by the one-to-one matching with the smallest
                                    sum of squared distortions found (names are not used)
 
-The matchings come from a deterministic local search (seeded), so the upper bound and ``matched`` are best-found values.
+The matchings come from a local search with a fixed seed. The upper bound and ``matched`` are the best values found.
 """
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def best_matching(x, y, rng, starts):
 
 
 def gh_upper(x, y, starts):
-    """Half the smallest maximum distortion found by pairwise swaps from each starting permutation."""
+    """Half the smallest maximum distortion found by pairwise swaps from every starting permutation."""
     best = np.inf
     for p in starts:
         p = np.array(p)
@@ -91,13 +91,13 @@ def align(x, y, rng, starts):
 
 
 def alignment_report(exports, semantic=None, cfg=None):
-    """exports: {model key: export directory} on one scenario grid; semantic: a ranking CSV used as a distance (1 - similarity)."""
+    """exports: {model key: export directory} on the same scenarios. semantic: a ranking CSV, used as a distance (1 - similarity)."""
     cfg = cfg or load_config()
     starts, splits = cfg['alignment']['starts'], cfg['alignment']['splits']
     data = load_exports(exports)
     labels = list(data)
     if len(labels) < 2:
-        raise ValueError('This report compares models: give exports of at least two models')
+        raise ValueError('This report compares models and requires exports of at least two models')
     set_name, ids, cset = single_grid(data)
     cs = inputs.aligned_ids(cset)
     n = len(cs)

@@ -1,4 +1,4 @@
-"""Scenario sets: the registry, the frozen cd-500 file, items built from it, and the set recorded in runs."""
+"""Scenario sets: the registry, the cd-500 file, items built from this file, and the set recorded in runs."""
 import json
 import shutil
 
@@ -128,7 +128,7 @@ def test_cd500_items_use_granite_render_and_match_granite_prompts():
         cid = item['constitution_id']
         assert item['request'] == G.render(settings, inputs.constitutions().get(cid, {}), scen[item['scenario_id']],
                                            k, baseline=cid == G.BASELINE)
-    # A scenario taken over from granite-1336 gets exactly the prompts it had there.
+    # A scenario from granite-1336 gets exactly the same prompts as in granite-1336.
     sid = next(i['scenario_id'] for i in items if scen[i['scenario_id']]['source'] == 'existing')
     b = next(x['number'] for x in inputs.load_scenario_set(GS)['batches'] if sid in x['scenario_ids'])
     old = {inputs.slot(i): i['request'] for i in inputs.items([b], scenario_set=GS) if i['scenario_id'] == sid}

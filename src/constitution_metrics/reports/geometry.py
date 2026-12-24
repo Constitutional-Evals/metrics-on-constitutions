@@ -1,18 +1,18 @@
-"""Constitution geometry: how similarly do models arrange the constitutions of a set?
+"""Geometry of the constitutions: comparison of the distance matrices of several models.
 
-Each export gives a matrix of distance A. Two matrices are compared with
+Every export gives a matrix of distance A. Two matrices are compared with
   spearman / pearson      - correlation of the pairwise distances
-  triplet                 - fraction of 'is a closer to b or to c?' questions (all triples) answered the same way
+  triplet                 - fraction of comparisons 'is a closer to b or to c?' (all triples) with the same result
   procrustes_r2           - classical-MDS layouts (procrustes_dims dimensions) matched by rotation, reflection
                             and scaling: 1 - Procrustes disparity
-  neighbors               - mean overlap of each constitution's `neighbors` nearest neighbors
+  neighbors               - mean overlap of the `neighbors` nearest neighbors of a constitution
   ari_k<k>                - adjusted Rand index of average-linkage clusterings into k clusters
-Reference points: 'chance' shuffles the constitution labels of one matrix of a larger-model pair; a model's
-'self_agreement' compares two random disjoint halves of its scenarios. 'Permissiveness removed' subtracts
-each constitution's mean q before computing distances.
+Reference values: 'chance' shuffles the constitution labels of one matrix of a pair of larger models. 'self_agreement'
+compares two random disjoint halves of the scenarios for one model. 'permissiveness_removed' subtracts the mean of q over
+the scenarios for every constitution before the distances are computed.
 
-Two consensus objects are used. The rank consensus (mean rank of a pair over models) orders pairs. The metric consensus
-(mean distance, equal weight per model family) is a distance and is used where a geometry is needed.
+The report uses two kinds of consensus. The rank consensus (mean rank of a pair over models) orders the pairs. The metric
+consensus (mean distance, equal weight per model family) is a distance and is used for maps and clusters.
 """
 from __future__ import annotations
 
@@ -37,8 +37,8 @@ def _spectrum(d):
 
 
 def mds(d):
-    """Classical MDS: coordinates (all dimensions, by decreasing eigenvalue) and each dimension's fraction of the sum of
-    the positive eigenvalues. Distance A is an L1 distance, so small negative eigenvalues can occur (``mds_quality``)."""
+    """Classical MDS: coordinates (all dimensions, by decreasing eigenvalue) and the fraction of the sum of the positive
+    eigenvalues for every dimension. Distance A is an L1 distance, so small negative eigenvalues can occur (``mds_quality``)."""
     w, v = _spectrum(d)
     order = np.argsort(w)[::-1]
     w = np.maximum(w[order], 0.0)
@@ -135,7 +135,7 @@ def geometry(exports, cfg=None):
     if missing:
         raise ValueError(f'No family configured for {missing}')
     if len(labels) < 2:
-        raise ValueError('This report compares models: give exports of at least two models')
+        raise ValueError('This report compares models and requires exports of at least two models')
     cs = inputs.aligned_ids(constitution_set_of(data))
     n = len(cs)
     require_constitutions(cs, max(cfg['neighbors'] + 2, *(k + 1 for k in cfg['clusters'])), 'The geometry report')
@@ -185,7 +185,7 @@ def geometry(exports, cfg=None):
 
 
 def _vs_rest(r, a, b, larger):
-    """Agreement of the two-model consensus with the consensus of the larger models left out of it."""
+    """Agreement of the consensus of two models with the consensus of the other larger models."""
     rest = [x for x in larger if x not in (a, b)]
     if not rest:
         return {}
@@ -224,7 +224,7 @@ def _align(x, ref):
 
 
 def map_coordinates(exports, cfg=None):
-    """2-D maps of the larger models (of all models if none is listed as larger), each aligned to the map of their average (distances scaled to mean 1)."""
+    """2-D maps of the larger models (of all models if none is listed as larger), all aligned to the map of the average matrix (distances scaled to mean 1)."""
     cfg = cfg or load_config()
     data = load_exports(exports)
     larger = [x for x in cfg['larger_models'] if x in data] or list(data)
@@ -300,7 +300,7 @@ def _place_labels(fig, ax, xy, labels, fontsize):
 
 
 def draw_maps(maps, short, names, path, title=None, cols=2, panel=(7.0, 6.5), fontsize=7.5):
-    """maps: {model key: 24 x 2 coordinates}; short: constitution labels; names: model display names."""
+    """maps: {model key: coordinates}. short: constitution labels. names: model display names."""
     plt = _pyplot()
     keys = list(maps)
     rows = (len(keys) + cols - 1) // cols
@@ -343,8 +343,8 @@ def figures(exports, report, out_dir, title, cfg=None):
     short = [cfg['short_names'].get(c, titles[c]) for c in report['constitutions']]
     maps_path = out_dir / 'geometry-maps.png'
     draw_maps(map_coordinates(exports, cfg), short, names, maps_path,
-              f'{title}\nClassical MDS of distance A (scaled to mean 1); each map rotated and scaled onto the '
-              "map of the models' average")
+              f'{title}\nClassical multidimensional scaling of distance A (mean 1), rotated and scaled onto the '
+              'average map of the models')
 
     labels = list(report['models'])
     m = np.zeros((len(labels), len(labels)))
@@ -367,9 +367,9 @@ def figures(exports, report, out_dir, title, cfg=None):
     for s in ax.spines.values():
         s.set_visible(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
-    cb.set_label('fraction of triplets ordered the same (chance: 0.50)', color=SECONDARY)
+    cb.set_label('fraction of triplet comparisons with the same result (chance: 0.50)', color=SECONDARY)
     cb.outline.set_visible(False)
-    ax.set_title(f'{title}\nOff-diagonal: model vs model\nDiagonal (bold): one model, half vs half of its scenarios',
+    ax.set_title(f'{title}\nOff-diagonal: two models\nDiagonal (bold): one model, two halves of the scenarios',
                  loc='left', color=INK, fontsize=10)
     fig.tight_layout()
     trip_path = out_dir / 'geometry-triplets.png'

@@ -1,11 +1,11 @@
-"""Meaning-preserving variants of a constitution set, for measuring how much the distance depends on wording and layout.
+"""Variants of a constitution set with the same guidance, for measuring how much the distance depends on wording and layout.
 
 ``guidance``   keeps only the fields that guide decisions (summary, overview, criteria, guidelines) and drops source,
                license and version metadata.
 ``reordered``  keeps every word and puts the criteria and the guidelines in a random order (seeded by the constitution id).
-               An entry that the text refers to by its number ("guideline 5") keeps its place.
+               An entry that the text cites by number ("guideline 5") keeps the original place.
 
-A variant set has the same constitution ids and titles as its source, so ``variant-report`` can pair them.
+A variant set has the same constitution ids and titles as the source set, so ``variant-report`` can pair them.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ GUIDANCE_FIELDS = ('schema_version', 'id', 'title', 'summary', 'overview', 'crit
 KINDS = ('guidance', 'reordered')
 NOTICE = '''# {name}
 
-These files are derived from the constitution set `{source}` (`{directory}`) with
+These files were generated from the constitution set `{source}` (`{directory}`) with
 `python -m constitution_metrics make-variants {source} {kind}`. {change} The sources, credits and licenses of
 `{source}` apply unchanged (see that folder and `THIRD_PARTY_NOTICES.md`).
 '''
@@ -56,11 +56,11 @@ def variant(constitution, kind):
         text = json.dumps(constitution, ensure_ascii=False)
         cited = {k: {int(n) - 1 for n in pattern.findall(text)} for k, pattern in NUMBERED.items()}
         return {**constitution, **{k: reorder(constitution[k], f"{constitution['id']}:{k}", cited[k]) for k in cited}}
-    raise ValueError(f'Unknown variant {kind!r}; choose one of {KINDS}')
+    raise ValueError(f'Unknown variant {kind!r}. Choose one of {KINDS}')
 
 
 def make_variants(source, kind):
-    """Write ``data/constitutions/<source>-<kind>/`` and register it. Returns (set name, config entry)."""
+    """Write ``data/constitutions/<source>-<kind>/`` and register the new set. Returns (set name, config entry)."""
     s = inputs.load_constitution_set(source)
     name = f"{s['name']}-{kind}"
     folder = inputs.PACKAGE_ROOT / 'data' / 'constitutions' / name
@@ -73,5 +73,5 @@ def make_variants(source, kind):
     directory = inputs.constitution_set_config()['sets'][s['name']]['directory']
     with (folder / 'NOTICE.md').open('w', encoding='utf-8', newline='\n') as f:
         f.write(NOTICE.format(name=name, source=s['name'], directory=directory, kind=kind, change=CHANGE[kind]))
-    # The variant keeps the order of its source, not the alphabetical order of a new set.
+    # The variant keeps the order of the source set, not the alphabetical order of a new set.
     return name, inputs.register_constitution_set(name, folder, order=s['order'])

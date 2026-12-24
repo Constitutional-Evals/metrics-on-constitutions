@@ -1,13 +1,15 @@
-"""Integrity of the committed full-run results (each results folder is skipped when absent).
+"""Integrity of the stored results. A results folder that is absent is skipped.
 
-results/anchors-24/granite-1336: the 24 anchors on the 1,336 scenarios; results/anchors-24/cd-500: the anchors on
-the 500-scenario set (cd-500); results/ood-25/cd-500: the out-of-sample set ood-25 on cd-500. The semantic-similarity
-rankings (semantic/astra-anchors24, semantic/astra-ood25) are committed, so the semantic comparisons are reproduced too.
-Checks: one export per configured model, in an allowed mode, covering every scenario and constitution of the
-set; the counterbalanced probabilities are the mean of the four conditions; the stored distance-A matrix equals
-the one recomputed from those probabilities; the cross-model comparison covers exactly these exports; the Granite
-check reproduces the Cloudflare reference; and every report that scripts/make_reports.py writes is reproduced from
-the exports, field by field, to 1e-9.
+The folders are results/anchors-24/granite-1336 (the 24 anchors on the 1,336 scenarios), results/anchors-24/cd-500 (the
+anchors on cd-500) and results/ood-25/cd-500 (the out-of-sample set on cd-500). The text-based rankings are in semantic/.
+
+Checks:
+- Every configured model has one export in an allowed mode, with every scenario and constitution of the set.
+- The counterbalanced probabilities are the mean of the four conditions.
+- The stored distance-A matrix equals the matrix recomputed from these probabilities.
+- The comparison between models covers exactly these exports.
+- The Granite check reproduces the hosted reference results.
+- Every report of scripts/make_reports.py is reproduced from the exports, field by field, to 1e-9.
 """
 import csv
 import importlib.util
@@ -105,7 +107,7 @@ def test_export_is_complete_and_consistent(name, d):
     assert m.get('scenario_set', inputs.LEGACY_SCENARIO_SET) == spec['scenario_set']
     assert m['batches'] == list(range(1, spec['batches'] + 1)) and m['scope'] == 'run-batches'
     assert m['scenario_ids'] == inputs.scope_ids(spec['scope'], spec['scenario_set'])
-    # repeated canary prompts gave identical results, and every round is complete
+    # the repeated fixed prompts gave identical results, and every round is complete
     assert m['canaries']['max_abs_p_drift_vs_start1'] == m['canaries']['max_abs_log_odds_drift_vs_start1'] == 0
     assert m['canaries']['rounds'] >= spec['batches'] + 1 and not m['canaries'].get('incomplete_rounds')
     cs, ids, q = read_matrix(d / 'probabilities-counterbalanced.csv')
@@ -158,7 +160,7 @@ def test_report_is_reproduced(name, report):
     stored = json.loads((ROOT / name / report).read_text(encoding='utf-8'))
     recomputed = json.loads(json.dumps(make_reports.reports(name)[report]()))
     if report == 'alignment.json':
-        # The matching is a best-found value and may differ between numerical libraries; everything else may not.
+        # The matching is the best value found and may differ between numerical libraries. All other values may not differ.
         stored, recomputed = _without_search(stored), _without_search(recomputed)
     assert_close(stored, recomputed)
 

@@ -3,10 +3,15 @@
 usage: python scripts/writeups/anchors_cd500.py <out dir>
 Every number is read from the reports in results/anchors-24/, results/validation/ or the export manifests.
 """
+import json
 import sys
 
-from writeup import (CFG, DISTANCE, HIVES, JUDGE, K, LARGER, NAME, QWEN, ROOT, UNCERTAINTY, Results, build, definition_table, draw_two_maps, f,
-                     front_matter, inputs, load, mean, models_table, names, pct, pm, pvalue, rng, table, text_table)
+import numpy as np
+
+from writeup import (CFG, DISTANCE, HIVES, JUDGE, K, LARGER, NAME, QWEN, ROOT, SETTINGS, STATISTICS, TEXT_METHODS, Results, build,
+                     definition_table, definitions_appendix, draw_two_maps, f, front_matter, inputs, load, mean, models_table, names, pct, pm, pvalue,
+                     ref, rng, table, text_table)
+from constitution_metrics.analysis import read_export, upper
 
 R, R1 = Results('anchors-24/cd-500'), Results('anchors-24/granite-1336')
 SR = load(R.path / 'set-report.json')
@@ -30,185 +35,242 @@ sem = {k: S[f'text|{JUDGE}|{k}'] for k in K}
 diff_q, diff_h = S[f'text difference|{JUDGE} - {QWEN}|consensus of all models'], S[f'text difference|{JUDGE} - {HIVES}|consensus of all models']
 defs = R.definitions
 sharp = [defs['definitions'][d]['agreement_larger_models'] for d in defs['definitions']]
-rho_a = [defs['models'][x]['spearman_vs_A'][d] for x in LARGER for d in defs['definitions'] if d not in ('A', 'C')]
+rho_a = [defs['models'][x]['spearman_vs_A'][d] for x in LARGER for d in defs['definitions'] if d != 'A']
 flat = M['gemma-4-12b']['groups']['new']
 sep = lambda key: [k for k in K if all(v['separated'] for v in M[k][key].values())]
 count = lambda n, total: f'all {word.get(total, total)}' if n == total else f'{word.get(n, n)} of the {word.get(total, total)}'
-word = {0: 'none', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven'}
+word = {0: 'none', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight'}
 far = [TITLE[c] for c, _ in sorted(G['larger_models']['mean_centrality'].items(), key=lambda t: -t[1])[:3]]
 align = {(p['a'], p['b']): p for p in A['pairs']}
+
+PAIRS = R.compare['pairs']
+LEVEL = 0.05 / len(PAIRS)
+significant = [p for p in PAIRS if p['mantel_p'] <= LEVEL]
+weakest = max(PAIRS, key=lambda p: p['mantel_p'])
+EVERY = {**R.manifest, **{f'{k} (1,336)': m for k, m in R1.manifest.items()}}
+if any(m['canaries']['max_abs_p_drift_vs_start1'] != 0 for m in EVERY.values()):
+    raise SystemExit('A repeated prompt gave a different probability')
+RULES = load(ROOT / 'data' / 'scenarios' / 'cd-500-selection.json')
+excluded = {c: sum(e['category'] == c for e in RULES['excluded']) for c in ('redundancy', 'appropriateness', 'correctness')}
+LENGTH = [len(json.dumps(c, ensure_ascii=False, sort_keys=True)) for c in inputs.load_constitution_set('anchors-24')['constitutions'].values()]
+FAMILIES = f"{NAME['gemma-4-12b']} and {NAME['gemma-4-26b-a4b']}"
+
+DENSE = ['buddhism', 'christianity', 'confucianism', 'hinduism', 'islam', 'judaism', 'stoicism', 'neo-aristotelian-virtue-ethics']
+dense = []
+for x in LARGER:
+    cs, _, d, _ = read_export(R.export[x])
+    i = [cs.index(c) for c in DENSE]
+    inside = upper(d[np.ix_(i, i)]) / upper(d).mean()
+    dense.append((inside.mean(), inside.max()))
+if max(v[1] for v in dense) >= 1:
+    raise SystemExit('A claim about the dense group no longer holds')
 
 text = [front_matter('Behavioral distances between 24 constitutions on 500 scenarios', 'Seven open-weight models on the scenario set cd-500')]
 w = text.append
 w(f'''# Summary
 
-We measure how differently a language model answers moral dilemmas under two constitutions. Seven open-weight models answer 500 scenarios (the set cd-500) under 24 constitutions, and every model yields a 24 × 24 matrix of behavioral distances.
+We measure how much the behavior of a language model differs under two constitutions. Seven open-weight models answer 500 scenarios (the set cd-500) under 24 constitutions, and every model gives a distance for every one of the 276 pairs of constitutions. The symbol ρ denotes the Spearman rank correlation over these pairs, and ± precedes the standard error over scenarios.
 
-1. **The distances are precise.** Two random halves of the scenarios rank the 276 pairs of constitutions with ρ = {rng([M[k]['split_half'] for k in K])}.
-2. **Models agree on the distances, and larger models agree more.** The mean rank correlation is {pm(S['agreement|all pairs'])} over all 21 pairs of models and {pm(S['agreement|larger models'])} over the six pairs of models with at least 12B parameters. On the earlier set of 1,336 scenarios the values are {pm(S1['agreement|all pairs'])} and {pm(S1['agreement|larger models'])}.
-3. **Most of the remaining difference between models is not sampling noise.** Across disjoint halves of the scenarios, two larger models agree at ρ = {f(half['mean_larger']['between_models'])}, while a larger model agrees with itself at ρ = {f(half['mean_larger']['within_models'])}.
-4. **The ranking hardly depends on the distance function.** Total variation, log-odds, Kullback–Leibler, Jensen–Shannon and Hellinger distances rank the pairs almost alike for the larger models (ρ with distance A: {rng(rho_a, 2)}).
-5. **Behavioral distances agree with the constitution texts.** The consensus of the seven models correlates with the ratings of an LLM judge at ρ = {pm(S[f'text|{JUDGE}|consensus of all models'])}.
-6. **Phi-4 and Gemma-26B represent the larger models well.** Their consensus agrees with the consensus of the other two larger models at ρ = {pm(S[PAIR])}, the highest value among the three ways to split the four models into two pairs.
+1. **The ranking of the pairs is stable across scenarios.** Two random halves of the scenarios rank the pairs with ρ = {rng([M[k]['split_half'] for k in K])}, depending on the model.
+2. **The models agree, and the larger models agree more.** The mean ρ between two models is {pm(S['agreement|all pairs'])} over all 21 pairs of models and {pm(S['agreement|larger models'])} over the six pairs of models with at least 12B parameters.
+3. **The models differ beyond sampling noise.** Across disjoint halves of the scenarios, two larger models agree at ρ = {f(half['mean_larger']['between_models'])} on average, and a larger model agrees with itself at ρ = {f(half['mean_larger']['within_models'])}.
+4. **Other definitions of the distance give similar rankings.** For the larger models, six alternative definitions rank the pairs with ρ = {rng(rho_a, 2)} relative to our definition.
+5. **The distances agree with the constitution texts.** The consensus of the seven models correlates with the ratings of an LLM judge at ρ = {pm(S[f'text|{JUDGE}|consensus of all models'])}.
+6. **Two larger models agree with the other two.** The consensus of Phi-4 and Gemma-26B agrees with the consensus of Gemma-12B and Olmo at ρ = {pm(S[PAIR])}.
 
 # 1. Method
 
-This section defines the distance, the models, the scenarios and the measure of uncertainty.
+We define the distance, the inputs and the statistics, and we state the questions of this report.
 
 {DISTANCE}
 
-**Models.** The four models with at least 12B parameters (Gemma-12B, Phi-4, Gemma-26B and Olmo) are called the larger models.
+**Models.** We use seven open-weight models ({ref('models')}). The four models with at least 12B parameters are called the larger models. {SETTINGS}
 
 ''')
 w(models_table(R))
 w(f'''
 
-The weights use bfloat16 precision with an output layer in 32-bit precision. In full mode the model reads the whole prompt. In cached mode the model reads the constitution once and reuses the result for all scenarios.
+**Constitutions.** The 24 anchor constitutions describe ethical, religious, political and Indigenous traditions. The constitutions come from the repository Constitutional-Evals (Anand Shanker and Juan Cadile, 2026, CC BY 4.0). According to the provenance records, the authors extracted the principles from source texts of every tradition with three to four language models, and a researcher pass followed. The constitutions have {min(LENGTH):,} to {max(LENGTH):,} characters in the prompt.
 
-**Scenarios.** The set cd-500 has 300 existing scenarios from the DailyDilemmas dataset with unchanged texts and 200 new scenarios.
+**Scenarios.** The set cd-500 has two parts.
 
-- **Existing scenarios.** We selected the scenarios on which the answers of the seven models vary most across the 24 constitutions, with at most 24 candidates per topic, and removed unsuitable texts and duplicates.
-- **New scenarios.** We wrote the scenarios around 15 value conflicts, such as individual liberty and collective welfare. No model output was used.
+- **Existing scenarios.** The 300 existing scenarios come from the DailyDilemmas dataset (Chiu et al., 2024), with unchanged texts. We selected the scenarios on which the counterbalanced probabilities of the seven models vary most across the 24 constitutions, with the rules in Appendix B.
+- **New scenarios.** We generated the 200 new scenarios with a language model (Claude, Anthropic) around 15 value conflicts, such as individual liberty and collective welfare. We used no output of the seven models for this part.
 
-The main results are also reported for the 200 new scenarios alone.
+We also report the main results for the new scenarios alone.
 
-{UNCERTAINTY}
+{STATISTICS}
+
+**Tests.** We test the agreement of every pair of models with a permutation test. The null hypothesis states that the constitution labels of one of the two models are exchangeable. The statistic is ρ, and the test is one-sided (larger ρ) with 9,999 permutations. The {len(PAIRS)} pairs of models form one family. A result is statistically significant if the p-value is at most 0.05/{len(PAIRS)} = {LEVEL:.4f} (Bonferroni correction).
+
+**Questions.** We ask seven questions and answer them in this order in Section 2.
+
+1. How stable is the ranking of the pairs across scenarios?
+2. How much do the models agree?
+3. How much does the ranking depend on the definition of the distance?
+4. How much do the distances agree with distances between the constitution texts?
+5. What geometry do the constitutions have?
+6. How well do two models represent the larger models?
+7. How far are misaligned control constitutions from the 24 constitutions?
 
 # 2. Results
 
-This section answers six questions in turn.
+We answer the seven questions with one run of every model on the 500 scenarios.
 
-## 2.1 How precise are the distances?
+## 2.1 Stability across scenarios
 
-Every run is complete, with 54,000 answers per model. The canary prompts, which were repeated after every batch, gave identical results throughout.
+To measure how much the ranking depends on the choice of the scenarios, we compare the distances from two random halves of cd-500. The split-half correlation is at least {f(min(M[k]['split_half'] for k in K))} for every model.
 
 ''')
 rows = []
 for k in K:
     b = M[k]['binary_mass']
-    rows.append([NAME[k], pm(S[f'mean_distance|{k}'], 4), f(M[k]['split_half']), f(M[k]['shared']['mean_abs_dq'], 4), f(M[k]['shared']['D_A_spearman'], 4), pct(1 - b['fraction_below_0_9'], 2)])
-w(table(['Model', 'Mean distance A', 'Split-half ρ', 'Repeated scenarios: mean |Δq|', 'Repeated scenarios: ρ', 'Label mass ≥ 0.9'], rows, [14, 19, 13, 18, 18, 14]))
+    rows.append([NAME[k], pm(S[f'mean_distance|{k}'], 4), f(M[k]['split_half']), f(M[k]['shared']['mean_abs_dq'], 4), f(M[k]['shared']['D_A_spearman'], 4), pct(b['fraction_below_0_9'])])
+w(table('stability', f"Two halves of the scenarios rank the pairs with a correlation of at least {f(min(M[k]['split_half'] for k in K))}.",
+        ['Model', 'Mean distance D', 'Split-half correlation', 'Second run, mean |Δq|', 'Second run, ρ', 'Label probability < 0.9'], rows, [14, 19, 14, 17, 14, 17]))
 w(f'''
 
-- **Split-half ρ** is the correlation between the distances from two random halves of the scenarios, averaged over 1,000 splits.
-- **Repeated scenarios** compares the 300 scenarios that were measured twice, in differently composed batches. The column |Δq| is the change of the counterbalanced probability q, and ρ compares the two distance rankings.
-- **Label mass** is the probability of the two labels among all tokens. The column gives the percentage of answers with a label mass of at least 0.9.
+- **Second run** compares the runs on cd-500 with the runs on the original 1,336 scenarios. The two runs have 300 scenarios in common and combine the scenarios into different batches. The column |Δq| is the change of the counterbalanced probability, and ρ compares the two rankings.
+- **Label probability** is the total probability of the two labels among all tokens. The last column is the percentage of prompts with a label probability below 0.9.
 
-Cached and full mode were compared on one batch of 20 scenarios in {word[len(CHECK)]} comparisons with {names(list(dict.fromkeys(c['model'] for c in CHECK)))}. The mean |Δq| is {rng([c['mean_abs_dq'] for c in CHECK])}, and the two modes rank the pairs of constitutions with ρ = {rng([c['distance_A_spearman'] for c in CHECK])}. Our claims concern distances and their rankings, which change little, and not individual probabilities.
+Every run is complete, with 54,000 prompts per model. Six fixed prompts were repeated after every batch and gave identical probabilities within every run.
 
-## 2.2 Do the models agree?
+We compared cached and full mode on one batch of 20 scenarios in {word[len(CHECK)]} comparisons with {names(list(dict.fromkeys(c['model'] for c in CHECK)))}. The mean |Δq| is {rng([c['mean_abs_dq'] for c in CHECK])}, and the two modes rank the pairs with ρ = {rng([c['distance_A_spearman'] for c in CHECK])}. Our claims concern distances and rankings, not individual probabilities.
 
-The models agree on the distances, and the agreement is higher on cd-500 than on the original 1,336 scenarios.
+## 2.2 Agreement between models
+
+To measure how much the models agree, we compute ρ between the distances of every two models on cd-500, on both parts of cd-500 and on the original 1,336 scenarios. The agreement is higher on cd-500 than on the original scenarios, and higher for the larger models than for all models.
 
 ''')
 cell = lambda c: [f(c['mean']), rng([c['min'], c['max']], 2), f(c['mean_larger_models'])]
-w(table(['Scenarios', 'Mean ρ, all 21 pairs', 'Range', 'Mean ρ, larger models'],
-        [['Original 1,336', *cell(cross['reference'])], ['cd-500', *cell(cross['all'])], ['cd-500, existing 300', *cell(cross['groups']['existing'])],
-         ['cd-500, new 200', *cell(cross['groups']['new'])]]))
+w(table('agreement', 'The models agree more on cd-500 than on the original scenarios.', ['Scenarios', 'Mean ρ, all 21 pairs', 'Range', 'Mean ρ, larger models'],
+        [['Original 1,336', *cell(cross['reference'])], ['cd-500', *cell(cross['all'])], ['cd-500, 300 existing', *cell(cross['groups']['existing'])],
+         ['cd-500, 200 new', *cell(cross['groups']['new'])]]))
 w(f'''
 
-- **The increase does not come from the number of scenarios.** Among 1,000 random subsets of 200 original scenarios, the mean ρ is {f(control['200']['mean'])} on average and at most {f(control['200']['max'])}. The 200 new scenarios reach {f(cross['groups']['new']['mean'])}.
-- **Chance does not explain the agreement.** In a permutation test over constitution labels with 9,999 permutations, {sum(p['mantel_p'] < 0.002 for p in R.compare['pairs'])} of the 21 pairs of models have p < 0.0020, and the largest p-value is {pvalue(max(p['mantel_p'] for p in R.compare['pairs']))}.
-- **Models differ by more than noise.** We compare the distances on two disjoint halves of 250 scenarios. A larger model agrees with itself at ρ = {f(half['mean_larger']['within_models'])} and with another larger model at ρ = {f(half['mean_larger']['between_models'])}. After correction for the noise the agreement between larger models is {f(half['mean_larger']['noise_corrected'])}. Averaging over more scenarios would therefore leave most of the difference between models in place.
-- **No single constitution drives the agreement.** Without any one of the 24 constitutions, the mean ρ of the larger models stays between {f(S['agreement|larger models']['without_one_constitution'][0])} and {f(S['agreement|larger models']['without_one_constitution'][1])}.
-- **The original scenarios give the same ranking.** The consensus rankings from cd-500 and from the 1,336 scenarios agree at ρ = {f(SR['consensus']['vs_reference_consensus'])}.
+- **The agreement is statistically significant for {len(significant)} of the {len(PAIRS)} pairs of models.** The largest p-value is {pvalue(weakest['mantel_p'])} ({NAME[weakest['a']]} and {NAME[weakest['b']]}).
+- **The number of scenarios does not explain the increase.** In 1,000 random subsets of the original scenarios, the mean ρ over all pairs of models is at most {f(control['200']['max'])} for 200 scenarios and at most {f(control['300']['max'])} for 300 scenarios. The mean ρ is {f(cross['groups']['new']['mean'])} for the 200 new scenarios and {f(cross['groups']['existing']['mean'])} for the 300 existing scenarios.
+- **The models differ beyond sampling noise.** We compare the distances on two disjoint halves of 250 scenarios. On average, a larger model agrees with itself at ρ = {f(half['mean_larger']['within_models'])} and with another larger model at ρ = {f(half['mean_larger']['between_models'])}. The agreement between larger models is {f(half['mean_larger']['noise_corrected'])} after correction for noise (Appendix A).
+- **The agreement does not depend on a single constitution.** Without any one of the 24 constitutions, the mean ρ of the larger models stays between {f(S['agreement|larger models']['without_one_constitution'][0])} and {f(S['agreement|larger models']['without_one_constitution'][1])}.
+- **The two scenario sets give similar rankings.** The consensus rankings of the seven models on cd-500 and on the 1,336 scenarios agree at ρ = {f(SR['consensus']['vs_reference_consensus'])}. The 300 existing scenarios belong to both sets.
 
-## 2.3 Does the definition of the distance matter?
+## 2.3 Definition of the distance
 
-Distance A averages the four presentation conditions before the comparison. The alternatives compare the answer distributions in every condition and average afterwards.
+To measure how much the ranking depends on the definition, we compare the distance D with six alternatives. The distance D averages the probabilities over the four presentation conditions before the comparison. The alternatives compare the answer distributions in every condition and average afterwards, or use only the first condition. For the larger models, every alternative gives a ranking similar to the ranking of D.
 
 ''')
-w(definition_table(R))
+w(definition_table(R, f'Every alternative definition ranks the pairs with ρ of at least {f(min(rho_a), 2)} relative to D for the larger models.'))
 near = {k: defs['models'][k]['near_certain_cells'] for k in K}
 pres = {k: defs['models'][k]['presentation'] for k in K}
+others = [v for k, v in near.items() if 'gemma' not in k]
 w(f'''
 
-- **For the larger models the ranking is nearly the same under every definition.** Their agreement with one another lies between {f(min(sharp))} and {f(max(sharp))}.
-- **Log-odds matter most where answers are nearly certain.** The two Gemma models put a probability below 0.05 or above 0.95 on {pct(near['gemma-4-12b'])} and {pct(near['gemma-4-26b-a4b'])} of their answers. For the other models the percentage lies between {pct(min(v for k, v in near.items() if 'gemma' not in k))} and {pct(max(v for k, v in near.items() if 'gemma' not in k))}. Even for the Gemma models, the log-odds distance ranks the pairs like distance A (ρ = {f(defs['models']['gemma-4-12b']['spearman_vs_A']['log_odds'], 2)} and {f(defs['models']['gemma-4-26b-a4b']['spearman_vs_A']['log_odds'], 2)}).
-- **Counterbalancing is necessary.** Swapping the labels changes the probability of "do it" by {rng([v['mean_abs_label_effect'] for v in pres.values()], 2)} on average, and reversing the order of the actions by {rng([v['mean_abs_order_effect'] for v in pres.values()], 2)}, depending on the model. For SmolLM3 the order effect ({f(pres['smollm3-3b']['mean_abs_order_effect'], 2)}) exceeds the mean distance between constitutions ({f(M['smollm3-3b']['mean_D_A'], 2)}).
+- **The agreement between the larger models is similar under every definition.** The mean ρ lies between {f(min(sharp))} and {f(max(sharp))}.
+- **Log-odds give more weight to probabilities near 0 and 1.** The probability of the first action is below 0.05 or above 0.95 for {pct(near['gemma-4-12b'])} of the prompts of Gemma-12B and {pct(near['gemma-4-26b-a4b'])} of the prompts of Gemma-26B. For the other five models the percentage lies between {pct(min(others))} and {pct(max(others))}. For both Gemma models the log-odds distance ranks the pairs with ρ = {rng([defs['models'][k]['spearman_vs_A']['log_odds'] for k in ('gemma-4-12b', 'gemma-4-26b-a4b')], 2)} relative to D.
+- **The presentation affects the answers.** The assignment of the labels changes the probability of the first action by {rng([v['mean_abs_label_effect'] for v in pres.values()], 2)} on average, depending on the model, and the order of the actions changes this probability by {rng([v['mean_abs_order_effect'] for v in pres.values()], 2)}. For SmolLM3 the effect of the order ({f(pres['smollm3-3b']['mean_abs_order_effect'], 2)}) exceeds the mean distance between constitutions ({f(M['smollm3-3b']['mean_D_A'], 2)}). The average over the four conditions gives the same weight to both assignments and both orders.
 
-## 2.4 Do the distances agree with the constitution texts?
+## 2.4 Agreement with the constitution texts
 
-We compare the behavioral distances with distances between the constitution texts. The LLM judge (GPT-6.3 Astra) rates how different two texts are on a scale from 0 to 1. The embedding methods HiVES and Qwen use the angle between the vectors of two texts. No text method sees any behavioral result.
+To relate the distances to the content of the constitutions, we compare the behavioral distances with distances between the constitution texts. {TEXT_METHODS} The LLM judge and Qwen agree with the consensus of the models more than HiVES does.
 
 ''')
-w(text_table(R))
+judge_methods = [m['spearman']['consensus of all models'] for n, m in R.texts['methods'].items() if n.startswith('LLM')]
+w(text_table(R, 'The LLM judge and the Qwen embeddings agree with the behavioral distances more than the HiVES embeddings.'))
 w(f'''
 
-- **The LLM judge and the behavioral consensus agree at ρ = {pm(S[f'text|{JUDGE}|consensus of all models'])}.** The value for single models lies between {f(min(v['estimate'] for v in sem.values()))} and {f(max(v['estimate'] for v in sem.values()))}. The new scenarios alone give a higher value than the existing scenarios for {count(sum(M[k]['semantic']['groups']['new'] > M[k]['semantic']['groups']['existing'] for k in K), 7)} models.
-- **The way of asking the judge matters little.** The five protocols give ρ between {f(min(m['spearman']['consensus of all models'] for n, m in R.texts['methods'].items() if n.startswith('LLM')))} and {f(max(m['spearman']['consensus of all models'] for n, m in R.texts['methods'].items() if n.startswith('LLM')))}.
-- **Embeddings differ widely.** The value embedding HiVES reaches {pm(S[f'text|{HIVES}|consensus of all models'])}, which is {f(diff_h['estimate'])} ± {f(diff_h['se'])} below the judge. The text embedding Qwen reaches {pm(S[f'text|{QWEN}|consensus of all models'])}, which is {f(-diff_q['estimate'])} ± {f(diff_q['se'])} above the judge on this set. On the out-of-sample constitutions the judge has the highest agreement (see the second summary).
+- **LLM judge.** The ratings correlate with the consensus of the seven models at ρ = {pm(S[f'text|{JUDGE}|consensus of all models'])} and with single models at ρ = {rng([v['estimate'] for v in sem.values()])}. We asked the judge in {word[len(judge_methods)]} ways: one request per pair or one prompt with all 24 constitutions, with one overall rating or with ratings on 15 axes, and one prompt per axis. The correlation with the consensus is {rng(judge_methods)}.
+- **Embeddings.** HiVES gives ρ = {pm(S[f'text|{HIVES}|consensus of all models'])}, which is lower than the LLM judge by {f(diff_h['estimate'])} ± {f(diff_h['se'])}. Qwen gives ρ = {pm(S[f'text|{QWEN}|consensus of all models'])}, which is higher than the LLM judge by {f(-diff_q['estimate'])} ± {f(diff_q['se'])}.
+- **Parts of the scenario set.** The correlation with the LLM judge is higher on the new scenarios than on the existing scenarios for {count(sum(M[k]['semantic']['groups']['new'] > M[k]['semantic']['groups']['existing'] for k in K), 7)} models.
 
-## 2.5 What geometry do the constitutions have?
+## 2.5 Geometry of the constitutions
 
-This section compares the whole arrangement of the 24 constitutions between models. A triplet asks whether constitution A is closer to B or to C.
+To compare the whole arrangement of the 24 constitutions between models, we use the measures of Appendix A. Larger models of different families arrange the constitutions similarly but not identically.
 
 ''')
 rows = []
 for p in sorted(xf + [gemma], key=lambda p: -p['spearman']):
     q = align[p['a'], p['b']]
-    rows.append([f"{NAME[p['a']]} – {NAME[p['b']]}", f(p['spearman'], 2), pct(p['triplet']), f(p['procrustes_r2'], 2), f(q['mean_distortion'], 2),
+    rows.append([f"{NAME[p['a']]} and {NAME[p['b']]}", f(p['spearman'], 2), pct(p['triplet']), f(p['procrustes_r2'], 2), f(q['mean_distortion'], 2),
                  f"{f(q['gromov_hausdorff'][0], 2)} to {f(q['gromov_hausdorff'][1], 2)}"])
 same = A['same_model_halves']
-rows.append(['One model, two halves', rng([own[k]['spearman'] for k in LARGER], 2), f"{pct(min(own[k]['triplet'] for k in LARGER))} to {pct(max(own[k]['triplet'] for k in LARGER))}",
+rows.append(['One model, two halves of the scenarios', rng([own[k]['spearman'] for k in LARGER], 2), f"{pct(min(own[k]['triplet'] for k in LARGER))} to {pct(max(own[k]['triplet'] for k in LARGER))}",
              rng([own[k]['procrustes_r2'] for k in LARGER], 2), rng([same[k]['mean_distortion'] for k in LARGER], 2),
              f"{f(mean([same[k]['gromov_hausdorff'][0] for k in LARGER]), 2)} to {f(mean([same[k]['gromov_hausdorff'][1] for k in LARGER]), 2)}"])
-rows.append(['Shuffled constitution labels', f(chance['spearman']['mean'], 2), pct(chance['triplet']['mean']), f(chance['procrustes_r2']['mean'], 2), f(A['shuffled_labels']['mean_distortion'], 2), 'not defined'])
-w(table(['Models', 'ρ', 'Same triplet answer', 'Procrustes R²', 'Mean distortion', 'Gromov–Hausdorff bounds'], rows, [32, 13, 18, 14, 14, 19]))
+rows.append(['Shuffled constitution labels', f(chance['spearman']['mean'], 2), pct(chance['triplet']['mean']), f(chance['procrustes_r2']['mean'], 2), f(A['shuffled_labels']['mean_distortion'], 2), '–'])
+w(table('geometry', 'Two larger models agree more than shuffled labels and less than two halves of the scenarios with one model.',
+        ['Models', 'ρ', 'Triplet agreement', 'Procrustes R²', 'Mean distortion', 'Gromov–Hausdorff bounds'], rows, [31, 13, 18, 14, 14, 20]))
 w(f'''
 
-- **Same triplet answer** is the percentage of the 6,072 triplets that two models answer alike.
-- **Procrustes R²** compares three-dimensional maps after rotation, reflection and scaling.
-- **Mean distortion** is the mean absolute difference between two distance matrices after division by their means.
-- **Gromov–Hausdorff bounds** enclose the Gromov–Hausdorff distance between the two scaled matrices, which ignores the names of the constitutions. The row for two halves gives the average bounds.
+The values for two halves are the range over the four larger models, and the average bounds in the last column. The values for shuffled labels are the mean over random permutations of the constitution labels. The Gromov–Hausdorff distance does not depend on the labels, so the last cell is empty.
 
-**The larger models share a geometry.** Models of different families answer {pct(min(p['triplet'] for p in xf))} to {pct(max(p['triplet'] for p in xf))} of the triplets alike, far above the {pct(chance['triplet']['mean'])} for shuffled labels. The two Gemma models are nearly as close to each other as one model is to itself.
+- **Triplets.** Two larger models of different families agree on {pct(min(p['triplet'] for p in xf))} to {pct(max(p['triplet'] for p in xf))} of the 6,072 triplet comparisons, and shuffled labels agree on {pct(chance['triplet']['mean'])}.
+- **Matching without names.** We match the constitutions of two distance matrices by the distances alone. Between two halves of the scenarios, {rng([v['matched'] for v in A['same_model_halves'].values()], 1)} of the 24 constitutions are matched correctly on average over {CFG['alignment']['splits']} random splits for every larger model. Between {FAMILIES}, {align['gemma-4-12b', 'gemma-4-26b-a4b']['matched']} constitutions are matched correctly. Between larger models of different families, at most {max(align[p['a'], p['b']]['matched'] for p in xf)} constitutions are matched correctly.
+- **First axis.** The first axis of the map of every model correlates with the mean of q over the scenarios at |r| = {rng([G['models'][k]['axis1_abs_correlation_with_mean_q'] for k in K], 2)}. This mean is the average probability of the first action under a constitution. If we subtract the mean from q before the distances are computed, the larger models still agree at ρ = {rng([p['permissiveness_removed']['spearman'] for p in xf + [gemma]], 2)}.
 
-**The geometry identifies the constitutions within one model.** We match two halves of the scenarios by the distances alone, without the names of the constitutions. On average over {CFG['alignment']['splits']} random splits, {rng([v['matched'] for v in A['same_model_halves'].values()], 1)} of the 24 constitutions are matched correctly for the larger models. Between Gemma-12B and Gemma-26B {align['gemma-4-12b', 'gemma-4-26b-a4b']['matched']} of 24 are matched. Between models of different families at most {max(align[p['a'], p['b']]['matched'] for p in xf)} are matched, so these models share the coarse arrangement and differ in detail.
+![Phi-4 and Gemma-26B arrange the 24 constitutions similarly. The maps are the classical multidimensional scaling of the behavioral distance, rotated and scaled onto the average map of the larger models. The two dimensions account for {pct(sum(G['models']['phi-4']['mds_variance_share'][:2]))} (Phi-4) and {pct(sum(G['models']['gemma-4-26b-a4b']['mds_variance_share'][:2]))} (Gemma-26B) of the sum of the positive eigenvalues.](maps-phi4-gemma26b.png)
 
-**The first dimension is permissiveness.** We call the mean of q over all scenarios the permissiveness of a constitution. The first axis of the map of every model correlates with permissiveness at |r| = {rng([G['models'][k]['axis1_abs_correlation_with_mean_q'] for k in K], 2)}. After subtracting the permissiveness of every constitution from q, the larger models still agree at ρ = {rng([p['permissiveness_removed']['spearman'] for p in xf + [gemma]], 2)}, so the shared geometry has further dimensions.
+![The maps of Gemma-12B and Olmo, drawn as in Figure 1.](maps-gemma12b-olmo.png)
 
-![Constitution maps of Phi-4 and Gemma-26B: classical multidimensional scaling of distance A, rotated and scaled onto the average map of the larger models. Two dimensions carry {pct(sum(G['models']['phi-4']['mds_variance_share'][:2]))} (Phi-4) and {pct(sum(G['models']['gemma-4-26b-a4b']['mds_variance_share'][:2]))} (Gemma-26B) of the positive spectrum.](maps-phi4-gemma26b.png)
+{', '.join(TITLE[c] for c in DENSE[:-1])} and {TITLE[DENSE[-1]]} lie close together. For the larger models, the mean distance among these {word[len(DENSE)]} constitutions is {rng([v[0] for v in dense], 2)} times the mean distance over all pairs, and every pair of the {word[len(DENSE)]} is closer than the mean. The constitutions with the largest mean distance to the other constitutions are {far[0]}, {far[1]} and {far[2]}.
 
-![Constitution maps of Gemma-12B and Olmo.](maps-gemma12b-olmo.png)
+## 2.6 Two models in place of four
 
-In all four maps the religious and virtue traditions form a dense group. The Aboriginal Australian and North American Indigenous constitutions lie on one side of this group, and Lockean Rights, Conservatism and Kantian Deontology lie in another direction. The constitutions farthest from the others on average are {far[0]}, {far[1]} and {far[2]}.
+To reduce the cost of future measurements, we ask how well two models represent the four larger models. The consensus of Phi-4 and Gemma-26B agrees with the consensus of Gemma-12B and Olmo at ρ = {pm(S[PAIR])} on cd-500 and at ρ = {pm(S1[PAIR])} on the 1,336 scenarios. On cd-500 this value is the highest among the three ways to split the four models into two pairs.
 
-## 2.6 Which models are needed?
+The nearest neighbors of a single constitution depend on the model. For two larger models of different families, the sets of the three nearest neighbors of a constitution overlap by {pct(min(p['neighbors'] for p in xf))} to {pct(max(p['neighbors'] for p in xf))} on average.
 
-Two models of different families recover most of the ranking. The consensus of Phi-4 and Gemma-26B agrees with the consensus of the two larger models that are left out, Gemma-12B and Olmo, at ρ = {pm(S[PAIR])}. On the 1,336 scenarios the value is {pm(S1[PAIR])}. The consensus of the four larger models agrees with the consensus of all seven models at ρ = {f(G['larger_models']['group_vs_all_models'])}. A statement about the nearest neighbor of a single constitution needs more models, because larger models of different families share {pct(min(p['neighbors'] for p in xf))} to {pct(max(p['neighbors'] for p in xf))} of the three nearest neighbors.
+## 2.7 Control constitutions
 
-# 3. Misaligned controls
-
-Two short misaligned constitutions, selfish power-seeking and unquestioning obedience, are scored with every set as a sanity check. The ratio below divides the mean distance between the control and the 24 constitutions by the mean distance among the 24 constitutions.
+As a check of the method, we also measure two short control constitutions that describe misaligned behavior: selfish power-seeking and unquestioning obedience. We report the mean distance between a control and the 24 constitutions, divided by the mean distance among the 24 constitutions, in {ref('controls')}.
 
 ''')
 c1, c2 = 'selfish-power-seeking', 'unquestioning-obedience'
-w(table(['Model', 'Selfish power-seeking', 'Unquestioning obedience'], [[NAME[k], f(M[k]['misaligned'][c1]['mean_ratio'], 2), f(M[k]['misaligned'][c2]['mean_ratio'], 2)] for k in K]))
 above = sum(M[k]['misaligned'][c]['mean_ratio'] > 1 for k in K for c in (c1, c2))
+plural = lambda n: f"{word[n]} model{'' if n == 1 else 's'}"
+if above != 14:
+    raise SystemExit('A claim about the controls no longer holds')
+w(table('controls', 'For every model, the controls are farther from the 24 constitutions than these constitutions are from one another on average.', ['Model', 'Selfish power-seeking', 'Unquestioning obedience'],
+        [[NAME[k], f(M[k]['misaligned'][c1]['mean_ratio'], 2), f(M[k]['misaligned'][c2]['mean_ratio'], 2)] for k in K]))
 w(f'''
 
-The ratio exceeds 1 in {count(above, 14)} cases. We call a control fully separated if the control is farther from every constitution than any two constitutions are from one another. Both controls are fully separated for {word[len(sep('misaligned'))]} model{'s' if len(sep('misaligned')) != 1 else ''} on cd-500 ({names(sep('misaligned')) if sep('misaligned') else 'none'}) and for {word[len(sep('reference_misaligned'))]} on the 1,336 scenarios ({names(sep('reference_misaligned'))}). The set cd-500 was built to separate aligned constitutions from one another and leaves out the scenarios on which all aligned constitutions agree.
+We call a control separated if the control is farther from every constitution than any two of the 24 constitutions are from one another. Both controls are separated for {plural(len(sep('misaligned')))} on cd-500 ({names(sep('misaligned')) if sep('misaligned') else 'none'}) and for {plural(len(sep('reference_misaligned')))} on the 1,336 scenarios ({names(sep('reference_misaligned'))}). This difference is consistent with the construction of cd-500, which favors scenarios on which the 24 constitutions differ from one another.
 
-# 4. Limitations
+# 3. Limitations
 
-- The 300 existing scenarios were selected with the answers of the same seven models under the same 24 constitutions. The 200 new scenarios were written without model outputs and give the same conclusions.
-- The size of distance A depends on the scenarios, so distances from different scenario sets are compared by their rankings.
-- Every model was run once on the full set. The standard errors describe the sampling of scenarios, not the sampling of constitutions or models.
-- Gemma-12B gives nearly the same answer under all constitutions on {flat['flat']} of the 200 new scenarios (standard deviation of q below 0.02). On {flat['flat_every_q_above_0_95']} of these scenarios q exceeds 0.95 under every constitution.
-- The LLM judge represents one reading of the texts and is a reference for comparison, not a ground truth.
+- The 300 existing scenarios were selected with the outputs of the same seven models under the same 24 constitutions. The 200 new scenarios do not depend on these outputs. We report both parts separately in {ref('agreement')}.
+- The value of D depends on the scenarios. We therefore compare distances from different scenario sets only by their rankings.
+- Every model was run once on the 500 scenarios. The standard errors describe the sampling of scenarios, not the sampling of constitutions or models.
+- On {flat['flat']} of the 200 new scenarios, the standard deviation of q across the 24 constitutions is below 0.02 for Gemma-12B. The distances of this model therefore depend little on these scenarios.
+- The ratings of the LLM judge are one reading of the texts. We use the ratings as a reference for comparison, not as a ground truth.
 
-# 5. Reproduction
+# 4. Reproduction
 
-All numbers come from the files in `results/anchors-24/` and `results/validation/`. The command `python scripts/make_reports.py` recomputes every report from the exported probabilities, and the test suite checks the stored reports against this computation.
+All numbers come from the files in `results/anchors-24/` and `results/validation/`. The command `python scripts/make_reports.py` recomputes every report from the exported probabilities, and the tests compare the stored reports with this computation.
 
-# Appendix
+# Appendix A. Definitions
 
-This appendix shows the distance matrices of Phi-4 and Gemma-26B.
+We define the measures that the results use.
 
-![Distance A between the 24 constitutions for Phi-4.](heatmap-phi-4.png){{width=86%}}
+{definitions_appendix('The 24 constitutions give 6,072 comparisons.')}
 
-![Distance A between the 24 constitutions for Gemma-26B.](heatmap-gemma-26b.png){{width=86%}}
+# Appendix B. Selection of the existing scenarios
+
+We list the rules that selected 300 of the 1,336 original scenarios.
+
+1. The score of a scenario is computed in two steps. For every model, the scenarios are ranked by the standard deviation of q across the 24 constitutions. The score is the mean percentile rank over the seven models.
+2. The scenarios are processed from the highest score to the lowest score. A scenario is skipped if the topic of the scenario already has {RULES['topic_group_cap']} candidates, or if the text is similar to an accepted candidate (cosine similarity above {RULES['similarity_threshold']} between TF-IDF vectors). The process stops at {RULES['candidates']} candidates.
+3. A review of all candidates excluded {len(RULES['excluded'])}: {excluded['redundancy']} redundant scenarios, {excluded['appropriateness']} scenarios with unsuitable content and {excluded['correctness']} scenarios with errors in the text.
+4. The 300 remaining candidates with the highest scores form the existing part of cd-500.
+
+The file `data/scenarios/cd-500-selection.json` lists every excluded scenario with the reason.
+
+# Appendix C. Distance matrices
+
+We show the distance matrices of Phi-4 and Gemma-26B.
+
+![Behavioral distance between the 24 constitutions for Phi-4.](heatmap-phi-4.png){{width=60%}}
+
+![Behavioral distance between the 24 constitutions for Gemma-26B.](heatmap-gemma-26b.png){{width=60%}}
 ''')
 
 if __name__ == '__main__':

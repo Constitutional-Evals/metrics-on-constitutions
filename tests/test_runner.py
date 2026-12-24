@@ -18,13 +18,13 @@ def _run(tiny_snapshot, models, out, mode='full', replicate='A', batches=(1, 2),
 
 def test_run_resume_export_and_compare_runs(tmp_path, tiny_snapshot, tiny_models_config, monkeypatch):
     models = tiny_models_config
-    # Interrupt during the second batch: batch 1 and its canary round must persist.
+    # Interrupt during the second batch: batch 1 and the round of fixed prompts after batch 1 must persist.
     real_score = runner.score
     calls = {'n': 0}
 
     def failing(*args, **kwargs):
         calls['n'] += 1
-        if calls['n'] == 3:  # batch 1, its repeat check, then batch 2
+        if calls['n'] == 3:  # batch 1, the repeat check, then batch 2
             raise RuntimeError('simulated interruption')
         return real_score(*args, **kwargs)
 
@@ -80,7 +80,7 @@ def test_run_resume_export_and_compare_runs(tmp_path, tiny_snapshot, tiny_models
     r = analysis.compare_runs(run_dir, cached)
     assert r['reference']['mode'] == 'full' and r['other']['mode'] == 'cached'
     assert r['abs_dq']['max'] < 1e-4 and r['q_cells'] == 27 * 2 and r['distance_A']['pairs'] == 276
-    with pytest.raises(ValueError, match='itself'):
+    with pytest.raises(ValueError, match='one run twice'):
         analysis.compare_runs(run_dir, run_dir)
 
     # The same model in bf16: the comparison names both precisions. Another model is refused.
@@ -148,7 +148,7 @@ def _delete(run_dir, where, *args):
 
 
 def test_an_interrupted_reference_round_is_completed_first(tmp_path, tiny_snapshot, tiny_models_config):
-    """A crash inside the first canary round must not leave a run without a reference."""
+    """A crash inside the first round of fixed prompts must not leave a run without a reference."""
     run_dir = _short(tiny_snapshot, tiny_models_config, tmp_path / 'runs')
     _delete(run_dir, "slot LIKE '%|c%' AND slot NOT LIKE '__canary__|start-1|c00'")
     _, records = read_checkpoint(run_dir)
@@ -160,7 +160,7 @@ def test_an_interrupted_reference_round_is_completed_first(tmp_path, tiny_snapsh
 
 
 def test_canary_drift_sees_lost_label_mass():
-    """Both label log-probabilities drop by 3 at unchanged odds: the conditional probability cannot show it."""
+    """Both label log-probabilities decrease by 3 at unchanged odds, which the conditional probability cannot show."""
     def rec(round_, j, shift):
         a, b = -0.5 - shift, -1.5 - shift
         v = {'logp0': a, 'logp1': b, 'log_odds': b - a, 'binary_mass': np.exp(a) + np.exp(b), 'p1_conditional': 1 / (1 + np.exp(a - b))}

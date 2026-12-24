@@ -70,7 +70,7 @@ def test_equal_ratings_stay_tied(tmp_path):
 
 
 def test_compare_exports_and_semantic_ranking(tmp_path):
-    """The original Granite experiment's own 239 directory is a valid export; comparing it with itself gives perfect agreement."""
+    """The folder of the original experiment with 239 scenarios is a valid export, and a copy of the folder agrees perfectly."""
     d239 = G.RESULTS_239
     names = inputs.titles()
     cs = inputs.aligned_ids()
@@ -116,7 +116,7 @@ def test_granite_vs_cloudflare_on_granite_values(tmp_path):
 
 
 def test_compare_exports_recomputes_distances_on_shared_scenarios(tmp_path):
-    """A 120-scenario export and the full 239 export agree perfectly on their 120 shared scenarios."""
+    """An export with 120 scenarios and the full export with 239 scenarios agree perfectly on the 120 common scenarios."""
     from constitution_metrics.export import write_scope
     ids, cs = inputs.scope_ids('239', 'granite-1336'), inputs.aligned_ids()
     p = np.stack([G.supplement.read_matrix(G.RESULTS_239 / f'probabilities-{c}.csv')[2] for c in G.CONDITION_NAMES])
@@ -131,5 +131,5 @@ def test_compare_exports_recomputes_distances_on_shared_scenarios(tmp_path):
     assert pair['D_A_spearman'] == pytest.approx(1) and pair['nearest_neighbor_agreement'] == 24
     stored = analysis.spearman(analysis.upper(analysis.read_export(G.RESULTS_239)[2]),
                                analysis.upper(analysis.read_export(tmp_path / 'first120')[2]))
-    assert stored < 0.999  # the stored full-scope matrices differ; only the recomputation agrees
+    assert stored < 0.999  # the stored matrices over all scenarios differ, and only the recomputation agrees
     assert out['models']['first120']['scenarios'] == 120

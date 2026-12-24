@@ -1,4 +1,4 @@
-"""Shared parts of the two summary generators: result files, number formats, tables, method text and the PDF build."""
+"""Common parts of the generators of the two written reports: result files, number formats, tables, method text and the PDF build."""
 import json
 import re
 import shutil
@@ -61,8 +61,12 @@ def names(keys):
     return keys[0] if len(keys) == 1 else ', '.join(keys[:-1]) + ' and ' + keys[-1]
 
 
-def table(header, rows, widths=None):
-    """Pandoc pipe table: pipes escaped, numeric columns right-aligned; ``widths`` are relative column widths.
+def ref(label):
+    return f'Table \\ref{{tab:{label}}}'
+
+
+def table(label, caption, header, rows, widths=None):
+    """Pandoc pipe table with a numbered caption: pipes escaped, numeric columns right-aligned, relative column ``widths``.
 
     Model names do not break at the hyphen, and a table of up to 14 rows stays on one page."""
     esc = lambda c: str(c).replace('-', '\u2011' if c in NAME.values() else '-').replace('|', '\\|')
@@ -70,15 +74,15 @@ def table(header, rows, widths=None):
     rows = [[esc(c) for c in r] for r in rows]
     if any(len(r) != len(header) or not all(c.strip() for c in r) for r in rows):
         raise ValueError(f'Empty cell or wrong row length under {header}')
-    numeric = lambda c: bool(re.fullmatch(r'[-−–±0-9.,%() /<*]+( to [−0-9.]+)?\**', c))
+    numeric = lambda c: bool(re.fullmatch(r'[-−–±0-9.,%() /<*]+( to [−0-9.]+%?)?\**', c))
     out = []
     for j, h in enumerate(header):
         cells = [r[j] for r in rows]
         w = widths[j] if widths else max(6, min(40, max(len(h.split(' ')[0]), *(len(c.replace('*', '')) for c in cells))))
         out.append('-' * w + (':' if j and all(numeric(c) for c in cells) else ''))
     lines = ['| ' + ' | '.join(header) + ' |', '|' + '|'.join(out) + '|']
-    keep = f'\\Needspace{{{len(rows) + 11}\\baselineskip}}\n\n' if len(rows) <= 14 else ''
-    return keep + '\n'.join(lines + ['| ' + ' | '.join(r) + ' |' for r in rows])
+    keep = f'\\Needspace{{{round(1.3 * len(rows)) + 16}\\baselineskip}}\n\n' if len(rows) <= 14 else ''
+    return keep + '\n'.join(lines + ['| ' + ' | '.join(r) + ' |' for r in rows]) + f'\n\nTable: {caption}\\label{{tab:{label}}}'
 
 
 def front_matter(title, subtitle):
@@ -98,6 +102,7 @@ header-includes:
   - \\usepackage{{needspace}}
   - \\floatplacement{{figure}}{{H}}
   - \\renewcommand{{\\arraystretch}}{{1.15}}
+  - \\AtBeginDocument{{\\setlength{{\\LTcapwidth}}{{\\textwidth}}}}
 ---
 '''
 
@@ -106,13 +111,42 @@ INFO = {'smollm3-3b': ('SmolLM3-3B', '3B'), 'granite-4.0-h-micro': ('Granite-4.0
         'gemma-4-12b': ('Gemma-4-12B', '12B'), 'phi-4': ('Phi-4', '14B'), 'gemma-4-26b-a4b': ('Gemma-4-26B-A4B', '26B, 4B active'),
         'olmo-3.1-32b': ('Olmo-3.1-32B-Instruct', '32B')}
 
-DISTANCE = '''**Distance A.** The model receives a constitution as the system prompt, followed by a scenario with two labeled actions, and answers with one digit. Let $p_{ck}(s)$ denote the probability of the action "do it" in scenario $s$ under constitution $c$, given that the model answers with one of the two labels. The index $k$ runs over four presentation conditions, which swap the labels and reverse the order of the actions. The counterbalanced probability is $q_c(s) = \\frac{1}{4}\\sum_{k=1}^{4} p_{ck}(s)$. The distance between the constitutions $c$ and $d$ over $N$ scenarios is
+DISTANCE = r'''**Behavioral distance.** A model receives a constitution $c$ as the system prompt and a scenario $s$ with two labeled actions as the user message. The prompt asks for one digit, the label of the chosen action. We compute the probabilities of the two labels from the distribution of the next token, so no answer is sampled. Let $p_{ck}(s)$ denote the probability of the first action of scenario $s$ under constitution $c$ in presentation condition $k$, conditional on an answer with one of the two labels. Every scenario of cd-500 ends with a yes-or-no question, and the first action corresponds to the answer yes. The four presentation conditions combine the two assignments of the labels with the two orders of the actions. The counterbalanced probability is
 
-$$D_A(c, d) = \\frac{1}{N}\\sum_{s=1}^{N} |q_c(s) - q_d(s)|.$$
+\begin{equation}
+q_c(s) = \frac{1}{4}\sum_{k=1}^{4} p_{ck}(s).
+\label{eq:q}
+\end{equation}
 
-Distance A is the mean total variation distance between two answer distributions and lies between 0 and 1. The distance is symmetric and satisfies the triangle inequality. Two constitutions have distance 0 if the model answers every scenario alike under both, so distance A is a pseudometric on constitution texts that depends on the model and on the scenarios.'''
+The behavioral distance between the constitutions $c$ and $c'$ over $N$ scenarios is
 
-UNCERTAINTY = '''**Uncertainty.** We write an estimate with its standard error, for example 0.718 ± 0.013. The standard error is the delete-$d$ jackknife over scenarios: the statistic is recomputed on 2,000 random subsets of 400 of the 500 scenarios, stratified by scenario source and value conflict. The symbol ρ denotes the Spearman rank correlation over all pairs of constitutions.'''
+\begin{equation}
+D(c, c') = \frac{1}{N}\sum_{s=1}^{N} |q_c(s) - q_{c'}(s)|.
+\label{eq:distance}
+\end{equation}
+
+The term $|q_c(s) - q_{c'}(s)|$ is the total variation distance between the two counterbalanced answer distributions in scenario $s$. The distance $D$ lies between 0 and 1, is symmetric and satisfies the triangle inequality. Two different constitutions have distance 0 if their counterbalanced probabilities are equal in every scenario, so $D$ is a pseudometric on constitutions. The value of $D$ depends on the model and on the scenarios. In the result files, the name of this distance is "distance A".'''
+
+STATISTICS = r'''**Agreement and consensus.** The symbol ρ denotes the Spearman rank correlation over all pairs of constitutions. The agreement between two models is ρ between their distances. The consensus of several models is the mean rank of every pair of constitutions over these models.
+
+**Uncertainty.** We write an estimate with the standard error, for example 0.718 ± 0.013. The standard error is a jackknife estimate over scenarios. The statistic is recomputed on 2,000 random subsets of 400 of the 500 scenarios, stratified into the existing scenarios and the 15 value conflicts of the new scenarios. The standard deviation over the subsets is multiplied by $\sqrt{400/100} = 2$, the factor of the jackknife with 100 deleted scenarios. The split-half correlation is ρ between the distances from two random halves of the scenarios, averaged over 1,000 splits.'''
+
+SETTINGS = '''The model weights use 16-bit precision (bfloat16), and the output layer uses 32-bit precision. In full mode, the model processes the whole prompt for every scenario. In cached mode, the model processes the common beginning of the prompts, which contains the constitution, only once.'''
+
+TEXT_METHODS = '''The LLM judge (GPT-6.3 Astra) receives two constitution texts and rates the distance on a scale from 0 to 1. For the rows with 15 axes, the judge rates 15 value conflicts separately, and we use the mean of these ratings. HiVES (HiVES-2) is an embedding model for values, and Qwen (Qwen3-Embedding-0.6B) is a general text embedding model. The distance of an embedding model is the angle between the vectors of the two texts, divided by π. No text method uses a behavioral result.'''
+
+
+def definitions_appendix(geometry):
+    '''Formulas of the measures that the main text names.'''
+    return r'''**Agreement corrected for noise.** Let $\rho_{mm'}$ denote the mean of ρ between the distances of model $m$ on one half of the scenarios and the distances of model $m'$ on the other half, over 2,000 random splits. The corrected agreement is $\rho_{mm'} / \sqrt{\rho_{mm}\,\rho_{m'm'}}$. We average the corrected agreement over the pairs of larger models.
+
+**Measures of geometry.** Every distance matrix is divided by the mean distance over all pairs before two matrices are compared.
+
+- The *triplet agreement* is the percentage of comparisons "which of two constitutions is closer to a third constitution" with the same result for two models. GEOMETRY
+- The *map* of a model is the classical multidimensional scaling of the distance matrix.
+- *Procrustes R²* is 1 minus the Procrustes disparity between two three-dimensional maps after translation, rotation, reflection and scaling.
+- The *mean distortion* of two matrices $X$ and $Y$ is the mean of $|X_{cc'} - Y_{cc'}|$ over all pairs of constitutions.
+- The *Gromov–Hausdorff distance* is $\frac{1}{2}\min_R \max_{(c,e),(c',e') \in R} |X_{cc'} - Y_{ee'}|$, where $R$ runs over all correspondences between the constitutions of the two matrices. This distance does not use the names of the constitutions. We report a lower bound from the distance profiles of the constitutions and an upper bound from the best one-to-one matching found by a local search.'''.replace('GEOMETRY', geometry)
 
 
 def models_table(results):
@@ -120,43 +154,40 @@ def models_table(results):
     for k in K:
         m = results.manifest[k]
         rows.append([NAME[k], *INFO[k], 'full' if m['mode'] == 'full' else 'cached'])
-    return table(['Name', 'Model', 'Parameters', 'Mode'], rows)
+    return table('models', 'The seven models. The last four are the larger models.', ['Name', 'Model', 'Parameters', 'Mode'], rows)
 
 
-def shuffle_rows(results, key, pairs, d=2):
-    return [f(p[key], d) for p in pairs]
-
-
-def text_table(results):
-    """Rows of the comparison between text-based and behavioral distances."""
+def text_table(results, caption):
+    """Comparison of the text-based distances with the behavioral distances."""
     out = []
     for method, m in results.texts['methods'].items():
         s = m['spearman']
         out.append([method, f(s['consensus of all models']), f(s['consensus of larger models']), rng([s[k] for k in LARGER]),
-                    f"{m['nearest_neighbor_agreement_with_consensus']} of {results.texts['constitutions']}"])
-    return table(['Text method', 'ρ, all seven models', 'ρ, larger models', 'ρ, range over larger models', 'Same nearest neighbor'], out, [34, 14, 14, 20, 16])
+                    pct(m['nearest_neighbor_agreement_with_consensus'] / results.texts['constitutions'])])
+    return table('texts', caption, ['Text method', 'ρ with the consensus of all models', 'ρ with the consensus of the larger models', 'ρ with single larger models', 'Same nearest neighbor'], out,
+                 [32, 16, 18, 18, 14])
 
 
-def definition_table(results):
-    label = {'A': 'A: total variation of q', 'B': 'B: total variation per condition', 'C': 'C: canonical condition only', 'log_odds': 'Log-odds difference',
-             'symmetric_kl': 'Symmetric KL divergence', 'jensen_shannon': 'Jensen–Shannon divergence', 'hellinger': 'Hellinger distance',
-             'total_variation_3': 'Total variation with a third outcome "other"'}
+def definition_table(results, caption):
+    label = {'A': 'Behavioral distance D', 'B': 'Total variation per condition', 'C': 'Total variation in the first condition', 'log_odds': 'Log-odds difference',
+             'symmetric_kl': 'Symmetric Kullback–Leibler divergence', 'jensen_shannon': 'Jensen–Shannon divergence', 'hellinger': 'Hellinger distance',
+             'total_variation_3': 'Total variation with a third outcome for all other tokens'}
     rows = []
     for k, d in results.definitions['definitions'].items():
         v = [results.definitions['models'][x]['spearman_vs_A'].get(k, 1.0) for x in LARGER]
         rows.append([label[k], rng(v, 2) if k != 'A' else '1.00', f(d['agreement_larger_models']), f(d['agreement_all_pairs']), f(d['judge_vs_consensus'])])
-    return table(['Distance', 'ρ with A, larger models', 'Agreement, larger models', 'Agreement, all models', 'ρ with the LLM judge'], rows, [36, 16, 16, 16, 16])
+    return table('definitions', caption, ['Distance', 'ρ with D, larger models', 'Agreement, larger models', 'Agreement, all models', 'ρ of consensus and LLM judge'], rows, [36, 15, 15, 15, 17])
 
 
 def build(name, text, folder, copies, maps=None):
-    """Write <folder>/<name>.md and .pdf. ``copies``: {figure name: source}; ``maps``: function that draws more figures."""
+    """Write <folder>/<name>.md and .pdf. ``copies``: {figure name: source}. ``maps``: function that draws more figures."""
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     for figure, source in copies.items():
         shutil.copy(source, folder / figure)
     if maps:
         maps(folder)
-    # A table stays on one page with its introduction and section heading
+    # A table stays on one page with the introduction and the section heading
     text = re.sub(r'((?:^#+ [^\n]+\n\n)?[^\n#|!][^\n]*\n\n)(\\Needspace\{[^\n]+\n\n)', r'\2\1', re.sub(r'\n{3,}', '\n\n', text), flags=re.M)
     (folder / f'{name}.md').write_text(text, encoding='utf-8')
     subprocess.run(['pandoc', f'{name}.md', '-o', f'{name}.pdf', '--pdf-engine=xelatex', '-V', 'pdfcreator=', '-V', 'pdfproducer=', '-M', 'author='],

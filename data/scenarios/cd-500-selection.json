@@ -1,9 +1,9 @@
 {
-  "description": "How the 300 existing dilemmas of cd-500 were selected from the 1,336 dilemmas of granite-1336. scripts/data/select_existing_scenarios.py applies these rules to the exports in results/anchors-24/granite-1336 and checks the result against cd-500.json.",
+  "description": "Rules that selected the 300 existing scenarios of cd-500 from the 1,336 scenarios of granite-1336. The script scripts/data/select_existing_scenarios.py applies these rules to the exports in results/anchors-24/granite-1336 and checks the result against cd-500.json.",
   "rules": [
-    "Score every dilemma: within each of the seven models, the percentile rank of the standard deviation of q across the 24 anchor constitutions; then the mean over the models.",
-    "Go through the dilemmas from the highest score down. Skip a dilemma if its topic group already has 24 candidates or if it is an automatic near-duplicate of an accepted candidate (cosine similarity above 0.5 between TF-IDF vectors of text and actions). Stop at 360 candidates.",
-    "Read all candidates. Exclude those listed under 'excluded': sensitive content or wording (appropriateness), errors in the text (correctness), and same-situation duplicates (redundancy).",
+    "Score every scenario. For every one of the seven models, compute the percentile rank of the standard deviation of q across the 24 anchor constitutions. The score is the mean over the models.",
+    "Process the scenarios from the highest score to the lowest score. Skip a scenario if the topic group already has 24 candidates, or if the cosine similarity to an accepted candidate is above 0.5 (TF-IDF vectors of text and actions). Stop at 360 candidates.",
+    "Review all candidates. Exclude the candidates listed under 'excluded': sensitive content or wording (appropriateness), errors in the text (correctness), and scenarios with the same situation as another candidate (redundancy).",
     "Keep the 300 candidates with the highest scores."
   ],
   "candidates": 360,

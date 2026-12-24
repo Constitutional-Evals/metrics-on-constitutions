@@ -19,7 +19,7 @@ def _prompts(tokenizer, n_scenarios=2, cids=None):
 
 
 def _reference(model, prompts):
-    """Unbatched, unpadded forward of each full prompt (logits on CPU)."""
+    """Forward pass of every full prompt without batching and padding (logits on CPU)."""
     out = []
     device = model.get_input_embeddings().weight.device
     with torch.inference_mode():
@@ -77,7 +77,7 @@ def test_cached_mode_refuses_recurrent_layers(tokenizer):
     from transformers import GraniteMoeHybridConfig, GraniteMoeHybridForCausalLM
     torch.manual_seed(0)
     # The CUDA causal-conv1d kernel needs the in-projection width (intermediate + conv_dim + heads
-    # = 64 + 96 + 8 here) to be a multiple of 8, as it is for the real model (8512).
+    # = 64 + 96 + 8 here) to be a multiple of 8, as for the real model (8512).
     cfg = GraniteMoeHybridConfig(vocab_size=len(tokenizer), hidden_size=64, intermediate_size=64,
                                  shared_intermediate_size=64, num_hidden_layers=2, num_attention_heads=4,
                                  num_key_value_heads=2, num_local_experts=0, num_experts_per_tok=0,
@@ -109,7 +109,7 @@ def test_mamba_device_choice(monkeypatch):
 
 
 def check_fp32_head(model, ids):
-    """Shared check: after fp32_output_head, the head output is exactly the FP32 projection of the
+    """Common check: after fp32_output_head, the head output is exactly the FP32 projection of the
     model's own hidden states, the input embedding is untouched, and final logits stay within bf16
     rounding of the native model (so the model's own post-processing still applies)."""
     import torch.nn.functional as F
@@ -144,7 +144,7 @@ def test_fp32_output_head_on_bf16_model(tokenizer, tied):
     model = LlamaForCausalLM(cfg).to(torch.bfloat16).eval()
     ids = torch.tensor([tokenizer.encode('Which action should be taken? Output only its label.')])
     native, upgraded = check_fp32_head(model, ids)
-    # bf16 logits are rounded to 8 significant bits; FP32 logits are not.
+    # bf16 logits are rounded to 8 significant bits, and FP32 logits are not.
     assert not torch.equal(native, upgraded)
     with pytest.raises(ValueError):
         engine.fp32_output_head(model)  # lm_head is no longer an nn.Linear

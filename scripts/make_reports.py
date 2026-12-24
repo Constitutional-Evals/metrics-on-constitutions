@@ -24,7 +24,7 @@ OOD_TEXTS = {'LLM judge, pairs': 'semantic/astra-ood25/direct.csv',
 JUDGE = 'LLM judge, pairs'  # the primary text rating
 MAIN = (JUDGE, 'HiVES embeddings', 'Qwen embeddings')
 FOLDERS = {
-    'anchors-24/granite-1336': {'texts': ANCHOR_TEXTS, 'title': 'Constitution geometry, 1,336 dilemmas'},
+    'anchors-24/granite-1336': {'texts': ANCHOR_TEXTS, 'title': 'Constitution geometry, 1,336 scenarios'},
     'anchors-24/cd-500': {'texts': ANCHOR_TEXTS, 'title': 'Constitution geometry, cd-500', 'set_reference': 'anchors-24/granite-1336'},
     'ood-25/cd-500': {'texts': OOD_TEXTS, 'title': 'Constitution geometry, ood-25 on cd-500', 'transfer_reference': 'anchors-24/cd-500'},
 }

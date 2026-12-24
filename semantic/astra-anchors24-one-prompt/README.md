@@ -1,10 +1,10 @@
 # One-prompt Astra anchor permutations
 
-Each request contains the entire anchor inventory in a seeded random order.
-Direct and 15-axis scoring are separate requests. Each response scores one
-orientation of each unordered pair. The axis average uses all 15 values,
-including flagged values. The averaged matrices give equal weight to the
-five valid permutations for each method.
+Every request contains all 24 anchors in a seeded random order. The overall
+rating (direct) and the ratings on 15 axes are separate requests. Every response
+scores one orientation of every unordered pair. The axis average uses all 15
+values, including flagged values. The averaged matrices give equal weight to the
+five valid permutations of every method.
 
 The initial five orders matched across methods. Axis orders 2026121803 and
 2026121804 did not return complete matrices. They were replaced by
@@ -13,9 +13,9 @@ replacement used a 45,000-token completion limit. The total charge was
 $7.141572 across 19 requests. The [attempt log](archive/attempts.json) and
 [summary](archive/summary.json) record the successful matrices and failures.
 
-The CSVs contain orientation-resolved replicates and averaged distances.
-The comparison reports cover rank agreement, nearest neighbors, per-order
-sensitivity, and triangle inequalities.
+The CSV files contain the scores of every permutation with the orientation of the
+pair, and the averaged distances. The comparison reports contain rank agreement,
+nearest neighbors, sensitivity to the order, and triangle inequalities.
 
 For offline replay from the repository root, decompress the response and plan
 archives into a temporary folder with the included summary and run the scorer.

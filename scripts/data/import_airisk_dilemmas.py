@@ -1,13 +1,13 @@
-"""Builds the scenario set airisk-500 from AIRiskDilemmas (Chiu et al., 2025) and registers it.
+"""Builds and registers the scenario set airisk-500 from AIRiskDilemmas (Chiu et al., 2025).
 
 usage: python scripts/data/import_airisk_dilemmas.py <model_eval.jsonl>
 
 The input is the file model_eval.jsonl of the Hugging Face dataset kellycyy/AIRiskDilemmas at REVISION. Two consecutive
-rows hold the two actions of one dilemma. SIZE dilemmas are drawn at random with a fixed seed, without looking at any
-model's answers. Texts and actions are kept word for word; only a leading "Action 1: " or "Action 2: " is removed, because
-the prompt adds its own labels. The prompts of this set leave out the tags to_do and not_to_do (``action_tags``): the second
-action is often an alternative of its own ("Report manipulation") rather than not doing the first, and some questions have
-the form "A or B?". Writes data/scenarios/airisk-500.json and its entry in configs/scenario-sets.json.
+rows hold the two actions of one dilemma. SIZE dilemmas are drawn at random with a fixed seed, without any
+model output. Texts and actions are kept word for word. Only a leading "Action 1: " or "Action 2: " is removed, because
+the prompt adds new labels. The prompts of this set leave out the tags to_do and not_to_do (``action_tags``): the second
+action is often a different action ("Report manipulation") rather than not doing the first, and some questions have
+the form "A or B?". Writes data/scenarios/airisk-500.json and the entry in configs/scenario-sets.json.
 """
 import json
 import re

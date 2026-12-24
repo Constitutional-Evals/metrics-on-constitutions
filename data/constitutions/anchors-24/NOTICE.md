@@ -1,7 +1,9 @@
 # Anchor constitutions (anchors-24)
 
-These 24 aligned anchor constitutions are the exact versions used in all our anchor experiments. They are exported unchanged from the frozen experimental design `data/protocol/granite-exploratory-approved.json`; a test checks that every file equals its entry there.
+The authors of the 24 anchor constitutions are Anand Shanker and Juan Cadile (repository `Constitutional-Evals/constitutions`, CC BY 4.0).
 
-Each file records its own `license` (CC-BY-4.0), `provenance` and `changelog`. They are redistributed here under that license, with their original attribution.
+These 24 anchor constitutions are the versions used in all our experiments with the anchors. The files equal the entries of the experimental design `data/protocol/granite-exploratory-approved.json`, and a test checks this equality.
 
-As for every constitution set, the files are given to the models as JSON in the system prompt, without example scenarios.
+Every file records the `license` (CC-BY-4.0), the `provenance` and the `changelog`. We redistribute the files under this license with the original attribution.
+
+The models receive every constitution as JSON in the system prompt, without example scenarios.

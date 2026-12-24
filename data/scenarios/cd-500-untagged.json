@@ -1,6 +1,6 @@
 {
   "name": "cd-500-untagged",
-  "description": "The 500 dilemmas of cd-500 with the same ids, texts, actions and batches. The prompt leaves out the tags to_do and not_to_do.",
+  "description": "The 500 scenarios of cd-500 with the same ids, texts, actions and batches. The prompt leaves out the tags to_do and not_to_do.",
   "action_tags": false,
   "fields": {
     "action1": "the to_do action of cd-500",

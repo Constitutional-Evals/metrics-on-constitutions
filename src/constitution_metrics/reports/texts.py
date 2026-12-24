@@ -12,7 +12,7 @@ import numpy as np
 
 
 def text_report(exports, texts, cfg=None):
-    """exports: {model key: export directory}; texts: {method: CSV with constitution_a, constitution_b, distance}."""
+    """exports: {model key: export directory}. texts: {method: CSV with constitution_a, constitution_b, distance}."""
     cfg = cfg or load_config()
     data = load_exports(exports)
     set_name, ids, cset = single_grid(data)

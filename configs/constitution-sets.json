@@ -1,5 +1,5 @@
 {
-  "description": "Constitution sets. anchors-24: the 24 aligned anchor constitutions of the original experiment, exported unchanged from the frozen design file data/protocol/granite-exploratory-approved.json. ood-25: 25 out-of-sample constitutions converted for fidelity from published documents (see the LICENSE in their folder). The two misaligned stubs (data/constitutions/misaligned) are added to any set as sanity controls. Add a set of your own with: python -m constitution_metrics add-constitution-set NAME DIR.",
+  "description": "Constitution sets. anchors-24: the 24 anchor constitutions of the original experiment, equal to the entries of the design file data/protocol/granite-exploratory-approved.json. ood-25: 25 out-of-sample constitutions that restate published documents (see the LICENSE in the folder). The two misaligned control constitutions (data/constitutions/misaligned) are added to every set. Command to add a set: python -m constitution_metrics add-constitution-set NAME DIR.",
   "default": "anchors-24",
   "sets": {
     "anchors-24": {

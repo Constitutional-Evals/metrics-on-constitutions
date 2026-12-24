@@ -1,4 +1,4 @@
-"""Shared helpers: configuration, consensus rankings and small statistics. Exports are loaded by analysis.load_exports."""
+"""Helpers of the reports: configuration, consensus rankings and small statistics. Exports are loaded by analysis.load_exports."""
 from __future__ import annotations
 
 import csv
@@ -32,7 +32,7 @@ def scenario_set_name(manifest):
 
 
 def single_grid(data):
-    """The scenario set, the scenario ids and the constitution set that all loaded exports share."""
+    """The scenario set, the scenario ids and the constitution set, which must be the same for all loaded exports."""
     names = {scenario_set_name(m) for _, _, m in data.values()}
     if len(names) != 1:
         raise ValueError(f'Exports come from different scenario sets: {sorted(names)}')
@@ -62,8 +62,8 @@ def rank_consensus(dist):
 
 
 def metric_consensus(dist, families):
-    """Mean of the models' distance matrices with equal weight per model family; as a nonnegative combination of
-    pseudometrics it satisfies the triangle inequality. ``dist``: {model: matrix}, ``families``: {model: family}."""
+    """Mean of the distance matrices of the models with equal weight per model family. The mean satisfies the triangle
+    inequality, because the mean is a nonnegative combination of pseudometrics. ``dist``: {model: matrix}, ``families``: {model: family}."""
     by_family = defaultdict(list)
     for x, d in dist.items():
         by_family[families[x]].append(np.asarray(d, float))

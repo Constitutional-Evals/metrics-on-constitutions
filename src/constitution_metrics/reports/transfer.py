@@ -1,14 +1,12 @@
-"""Transfer report: how a scenario set separates a new constitution set, next to a reference constitution set
+"""Transfer report: how a scenario set separates a new constitution set, compared with a reference constitution set
 measured on the same scenarios by the same models (for example ood-25 next to anchors-24 on cd-500).
 
-Per model: distance scale and split-half reliability in both sets; how strongly the scenarios separate the
-constitutions (spread across constitutions, per scenario and per scenario group) and whether the same
-scenarios separate both sets; distance of each constitution from the no-constitution baseline; whether
-constitutions of the same class (their 'tradition_class') sit closer together than constitutions of different
-classes, with a label-permutation test; the misaligned-control ratios and label mass from the manifests.
-Across models: cross-model agreement for both sets, overall and per scenario group, and the consensus pairs
-of the new set. With a semantic-ranking CSV for the new set (e.g. semantic/astra-ood25/direct.csv), also the correlation
-of each model's distances with semantic dissimilarity.
+Per model: scale of the distances and split-half correlation in both sets, spread of q across the constitutions (per
+scenario and per scenario group) and the correlation of this spread between the sets, distance of every constitution from
+the model without a constitution, distances within and between the classes of constitutions ('tradition_class') with a
+label-permutation test, and the ratios of the misaligned controls and the label mass from the manifests. Across models:
+agreement between models for both sets, overall and per scenario group, and the consensus pairs of the new set. With a semantic-ranking CSV for the new set (e.g. semantic/astra-ood25/direct.csv), also the correlation
+of the distances of every model with the text-based distances.
 """
 from __future__ import annotations
 
@@ -27,7 +25,7 @@ from .sets import _cross, _cross_summary, _misaligned
 def class_structure(d, classes, rng, permutations):
     """Mean distance within and between classes (classes with at least two members define 'within'), their
     ratio, and a one-sided permutation p-value for 'within < between' (constitution labels shuffled). The comparison is
-    undefined without pairs of both kinds or without any spread of the distances; then only the reason is returned.
+    undefined without pairs of both kinds or without any spread of the distances. In this case only the reason is returned.
     Constitutions without a class (None) are left out."""
     known = [i for i, c in enumerate(classes) if c is not None]
     if len(known) < 3:
@@ -36,7 +34,7 @@ def class_structure(d, classes, rng, permutations):
     iu = np.triu_indices(len(labels), 1)
     dist = d[iu]
     n_within = int((labels[iu[0]] == labels[iu[1]]).sum())
-    reason = ('no two constitutions share a class' if n_within == 0 else
+    reason = ('no two constitutions have the same class' if n_within == 0 else
               'all constitutions have the same class' if n_within == len(dist) else
               'all distances are equal' if not np.ptp(dist) > 1e-12 else None)
     if reason:
@@ -54,15 +52,15 @@ def class_structure(d, classes, rng, permutations):
 
 
 def transfer_report(exports, reference, semantic=None, cfg=None):
-    """exports: the new constitution set; reference: the reference set; both {model key: export directory},
-    same models in the same order, same scenario set and scenarios."""
+    """exports: the new constitution set. reference: the reference set. Both have the form {model key: export directory} with
+    the same models in the same order and the same scenarios."""
     cfg = cfg or load_config()
     if list(exports) != list(reference):
         raise ValueError('exports and reference must list the same models in the same order')
     data, ref = load_exports(exports), load_exports(reference)
     labels = list(data)
     if len(labels) < 2:
-        raise ValueError('This report compares models: give exports of at least two models')
+        raise ValueError('This report compares models and requires exports of at least two models')
     set_name, ids, cset = single_grid(data)
     ref_set_name, ref_ids, ref_cset = single_grid(ref)
     if (ref_set_name, ref_ids) != (set_name, ids):

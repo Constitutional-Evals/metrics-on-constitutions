@@ -1,1 +1,1 @@
-"""Local multi-model replication of the behavioral TVD constitution distances."""
+"""Behavioral distances between AI constitutions, measured with open-weight language models."""

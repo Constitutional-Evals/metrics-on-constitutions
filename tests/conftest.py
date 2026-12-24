@@ -59,7 +59,7 @@ def llama(tokenizer):
 
 @pytest.fixture(scope='session')
 def tiny_snapshot(tmp_path_factory, tokenizer, llama):
-    """A local 'HF cache' holding the tiny model under a pinned 40-hex revision."""
+    """A local Hugging Face cache with the tiny model under a fixed revision of 40 hexadecimal digits."""
     root = tmp_path_factory.mktemp('hf')
     snap = root / 'hub' / 'models--test--tiny-llama' / 'snapshots' / REVISION
     snap.mkdir(parents=True)
@@ -72,7 +72,7 @@ def mamba_device():
     """Device for tiny Granite (Mamba) models.
 
     When mamba-ssm / causal-conv1d are installed, Transformers always calls their CUDA kernels, so
-    the model must be on a GPU; without them it uses the PyTorch reference path on CPU.
+    the model must be on a GPU. Without these packages the model uses the PyTorch reference path on a CPU.
     """
     import importlib.util
     import torch

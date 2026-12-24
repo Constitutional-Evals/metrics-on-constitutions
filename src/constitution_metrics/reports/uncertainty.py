@@ -5,11 +5,11 @@ replacement and in proportion within every stratum (scenario source, value confl
 delete-d jackknife estimate for all n scenarios, sqrt(m / (n - m)) times the standard deviation over subsets of size m
 (twice that standard deviation for 400 of 500). Intervals are estimate +- 1.96 standard errors.
 
-Noise and model differences. Each split halves the scenarios at random. Agreement of one model with itself across the
-halves shows the noise; agreement of two models across the halves, at the same number of scenarios, shows noise plus
-the difference between the models. ``noise_corrected`` divides the second by the geometric mean of the first.
+Noise and model differences. Every split halves the scenarios at random. The agreement of one model with itself across the
+halves measures the noise. The agreement of two models across the halves, with the same number of scenarios, measures the
+noise and the difference between the models. ``noise_corrected`` divides the second by the geometric mean of the first.
 
-Constitutions. Every rank correlation is recomputed without one constitution at a time; the report gives the range.
+Constitutions. Every rank correlation is recomputed without one constitution at a time, and the report gives the range.
 """
 from __future__ import annotations
 
@@ -63,7 +63,7 @@ def halves(groups, draws, rng):
     n = sum(len(g) for g in groups)
     first, second = np.zeros((n, draws)), np.zeros((n, draws))
     for d in range(draws):
-        a = np.concatenate([rng.permutation(g) for g in groups])  # strata in blocks; alternate items go to the halves
+        a = np.concatenate([rng.permutation(g) for g in groups])  # strata in blocks, and alternate items go to the two halves
         a = a[: 2 * (n // 2)]
         flip = rng.integers(2)
         first[a[flip::2], d] = second[a[1 - flip::2], d] = 1.0 / (n // 2)
@@ -116,13 +116,13 @@ def _leave_one_out(d, n, labels, larger, texts):
 
 
 def uncertainty(exports, texts=None, cfg=None):
-    """exports: {model key: export directory} on one scenario grid; texts: {method name: ranking CSV}."""
+    """exports: {model key: export directory} on the same scenarios. texts: {method name: ranking CSV}."""
     cfg = cfg or load_config()
     u = cfg['uncertainty']
     data = load_exports(exports)
     labels = list(data)
     if len(labels) < 2:
-        raise ValueError('This report compares models: give exports of at least two models')
+        raise ValueError('This report compares models and requires exports of at least two models')
     set_name, ids, cset = single_grid(data)
     cs = inputs.aligned_ids(cset)
     require_constitutions(cs, 4, 'The uncertainty report')

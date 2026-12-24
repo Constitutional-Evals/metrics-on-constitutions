@@ -1,6 +1,6 @@
 {
  "name": "cd-500",
- "description": "500 dilemmas for behavioral constitution distances: 300 existing dilemmas from the Granite subproject's approved 1,336 (texts unchanged), chosen for how strongly they separate constitutions across seven models, and 200 new dilemmas written around 15 value conflicts, each in both directions.",
+ "description": "500 scenarios for behavioral distances between constitutions. The 300 existing scenarios come from the 1,336 scenarios of the original experiment with unchanged texts, and were selected by how much they separate the constitutions across seven models (cd-500-selection.json). We generated the 200 new scenarios with a language model (Claude, Anthropic) around 15 value conflicts, with scenarios in both directions for every conflict.",
  "fields": {
   "action1": "to_do action (label 1 in the canonical condition)",
   "action0": "not_to_do action",

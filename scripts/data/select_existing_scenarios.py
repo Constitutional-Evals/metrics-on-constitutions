@@ -1,4 +1,4 @@
-"""Reproduces the selection of the 300 existing dilemmas of cd-500 (rules and exclusions: data/scenarios/cd-500-selection.json).
+"""Reproduces the selection of the 300 existing scenarios of cd-500 (rules and exclusions: data/scenarios/cd-500-selection.json).
 
 usage: python scripts/data/select_existing_scenarios.py
 """
@@ -62,7 +62,7 @@ def main():
     stored = {s['id']: s for s in inputs.load_scenario_set('cd-500')['scenarios'] if s['source'] == 'existing'}
     if set(selected) != set(stored) or any(round(score[s], 3) != stored[s]['discrimination_score'] for s in selected):
         raise SystemExit('The selection differs from data/scenarios/cd-500.json')
-    print(f'{len(selected)} dilemmas selected; identical to the existing part of cd-500')
+    print(f'{len(selected)} scenarios selected, identical to the existing part of cd-500')
 
 
 if __name__ == '__main__':

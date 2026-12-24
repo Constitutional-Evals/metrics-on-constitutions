@@ -60,7 +60,7 @@ def test_write_scope_reproduces_official_220_distances(tmp_path):
 
 
 def test_reference_verification_holds_at_full_size():
-    """calculate() checks every distance against math.fsum to 1e-12; that must hold at 26 x 1336."""
+    """calculate() checks every distance against math.fsum to 1e-12, also for 26 x 1336 probabilities."""
     rng = np.random.default_rng(0)
     p = rng.beta(0.5, 0.5, size=(4, 26, 1336))
     _, _, proof = G.supplement.calculate(p)

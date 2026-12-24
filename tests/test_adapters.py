@@ -52,7 +52,7 @@ def test_attach_adds_the_scaled_product(tmp_path, arch):
     model, merged = build(arch), build(arch)
     names = list(language_layers(model))
     before = {n: p.clone() for n, p in model.named_parameters()}
-    # Adapters saved by older library versions name the language model differently; only the layer path matters.
+    # Adapters saved by older library versions name the language model differently. Only the layer path matters.
     old_name = lambda n: n.replace('model.language_model.', 'language_model.model.')
     t = write_adapter(tmp_path / 'a', model, 1, rename=old_name)
     assert adapters.attach(model, [(tmp_path / 'a', 1.0)]) == len(names) == 2 * len(TARGETS)
