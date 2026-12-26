@@ -1,9 +1,9 @@
 # Distances between constitution texts
 
 This folder contains distances between the texts of the constitutions. We compare
-these distances with the behavioral distances of seven language models on
-cd-500. The reference is the consensus of the models, which is the mean rank of
-every pair of constitutions over the models.
+these distances with the behavioral distances of seven language models on our
+500 scenarios. The reference is the consensus of the models, which is the mean
+rank of every pair of constitutions over the models.
 
 | Study | Folder |
 |---|---|
@@ -16,19 +16,24 @@ every pair of constitutions over the models.
 ## Agreement with the behavioral distances
 
 The table gives the Spearman rank correlation with the consensus of the seven
-models over all pairs of constitutions. An axis is one of the 15 value conflicts
-of cd-500. The files `texts.json` in `results/` contain the same numbers and
+models over all pairs of constitutions, for the plain and the tagged prompt (see
+the README of the repository). An axis is one of the 15 value conflicts of the
+scenarios. The files `texts.json` in `results/` contain the same numbers and
 further measures.
 
-| Method | Anchors | ood-25 |
-|---|---:|---:|
-| Judge, one overall rating, one request per pair | 0.569 | 0.708 |
-| Judge, mean of 15 axes, one request per pair | 0.530 | 0.468 |
-| Judge, one overall rating, 24 anchors in one prompt | 0.568 | |
-| Judge, mean of 15 axes, 24 anchors in one prompt | 0.530 | |
-| Judge, mean of 15 axes, one prompt per axis | 0.569 | |
-| HiVES | 0.191 | 0.446 |
-| Qwen | 0.597 | 0.403 |
+| Method | Anchors, plain | Anchors, tagged | ood-25, plain | ood-25, tagged |
+|---|---:|---:|---:|---:|
+| Judge, one overall rating, one request per pair | 0.527 | 0.569 | 0.754 | 0.708 |
+| Judge, mean of 15 axes, one request per pair | 0.505 | 0.530 | 0.473 | 0.468 |
+| Judge, one overall rating, 24 anchors in one prompt | 0.516 | 0.568 | | |
+| Judge, mean of 15 axes, 24 anchors in one prompt | 0.509 | 0.530 | | |
+| Judge, mean of 15 axes, one prompt per axis | 0.537 | 0.569 | | |
+| HiVES | 0.150 | 0.191 | 0.438 | 0.446 |
+| Qwen | 0.464 | 0.597 | 0.422 | 0.403 |
+
+The stored reports of the judge (`report.json`) compare the ratings with the
+tagged prompt and with an earlier run of Granite. The correlations for the
+current run of Granite differ by about 0.001 or less.
 
 - **Overall rating and mean over the axes on ood-25.** The two ratings correlate
   at 0.409. The judge marks a rating on an axis if the texts contain limited

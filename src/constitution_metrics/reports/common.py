@@ -43,7 +43,10 @@ def single_grid(data):
 
 
 def scenario_groups(ids, scenario_set, field='source'):
-    """{value: column indices} of a scenario field, e.g. the 'existing' and 'new' parts of cd-500."""
+    """{value: column indices} of a scenario field, e.g. the 'existing' and 'new' parts of cd-500.
+
+    cd-500-untagged has the scenarios of cd-500, and only cd-500 stores all fields (``scenario_fields_from`` in the settings)."""
+    scenario_set = load_config().get('scenario_fields_from', {}).get(scenario_set, scenario_set)
     by_id = {s['id']: s for s in inputs.load_scenario_set(scenario_set)['scenarios']}
     groups = defaultdict(list)
     for j, s in enumerate(ids):

@@ -1,0 +1,103 @@
+{
+  "scenario_set": "cd-500-untagged",
+  "constitution_set": "ood-25",
+  "constitutions": 25,
+  "methods": {
+    "LLM judge, pairs": {
+      "mean_distance": 0.6003666666666667,
+      "triangle_violations": 1,
+      "spearman": {
+        "consensus of all models": 0.7542246772430188,
+        "consensus of larger models": 0.750004615139772,
+        "smollm3-3b": 0.6772525081897293,
+        "granite-4.0-h-micro": 0.7157232102492036,
+        "llama-3.1-8b": 0.32302241608167764,
+        "gemma-4-12b": 0.7388013198966067,
+        "phi-4": 0.7292104806850885,
+        "gemma-4-26b-a4b": 0.7465688462080158,
+        "olmo-3.1-32b": 0.665511208761067
+      },
+      "nearest_neighbor_agreement_with_consensus": 8
+    },
+    "LLM judge, 15 axes, pairs": {
+      "mean_distance": 0.20674444444299997,
+      "triangle_violations": 262,
+      "spearman": {
+        "consensus of all models": 0.47275728155218977,
+        "consensus of larger models": 0.4981068426259267,
+        "smollm3-3b": 0.25612863212004056,
+        "granite-4.0-h-micro": 0.5256011074303177,
+        "llama-3.1-8b": 0.23673021397530247,
+        "gemma-4-12b": 0.4950731160475049,
+        "phi-4": 0.4777551871934273,
+        "gemma-4-26b-a4b": 0.4946604404853647,
+        "olmo-3.1-32b": 0.42108040997847157
+      },
+      "nearest_neighbor_agreement_with_consensus": 6
+    },
+    "HiVES embeddings": {
+      "mean_distance": 0.1978940515133333,
+      "triangle_violations": 0,
+      "spearman": {
+        "consensus of all models": 0.43793008236394465,
+        "consensus of larger models": 0.44362665521946876,
+        "smollm3-3b": 0.3174533050367226,
+        "granite-4.0-h-micro": 0.41787486527628087,
+        "llama-3.1-8b": 0.18399848887209858,
+        "gemma-4-12b": 0.42071667462971807,
+        "phi-4": 0.42277625306947847,
+        "gemma-4-26b-a4b": 0.4718425760286225,
+        "olmo-3.1-32b": 0.3671369681885354
+      },
+      "nearest_neighbor_agreement_with_consensus": 6
+    },
+    "Qwen embeddings": {
+      "mean_distance": 0.3635445331106667,
+      "triangle_violations": 0,
+      "spearman": {
+        "consensus of all models": 0.4216020778082628,
+        "consensus of larger models": 0.3843293806129323,
+        "smollm3-3b": 0.3453762819586884,
+        "granite-4.0-h-micro": 0.5412442360470672,
+        "llama-3.1-8b": 0.1631160346226069,
+        "gemma-4-12b": 0.39148879431993683,
+        "phi-4": 0.37174946388293206,
+        "gemma-4-26b-a4b": 0.3769401882243136,
+        "olmo-3.1-32b": 0.337670863009589
+      },
+      "nearest_neighbor_agreement_with_consensus": 7
+    }
+  },
+  "between_methods": [
+    {
+      "a": "LLM judge, pairs",
+      "b": "LLM judge, 15 axes, pairs",
+      "spearman": 0.4093361323347836
+    },
+    {
+      "a": "LLM judge, pairs",
+      "b": "HiVES embeddings",
+      "spearman": 0.4806751971041366
+    },
+    {
+      "a": "LLM judge, pairs",
+      "b": "Qwen embeddings",
+      "spearman": 0.5688407323047762
+    },
+    {
+      "a": "LLM judge, 15 axes, pairs",
+      "b": "HiVES embeddings",
+      "spearman": 0.2660095117750965
+    },
+    {
+      "a": "LLM judge, 15 axes, pairs",
+      "b": "Qwen embeddings",
+      "spearman": 0.24282078970582266
+    },
+    {
+      "a": "HiVES embeddings",
+      "b": "Qwen embeddings",
+      "spearman": 0.3998404426715852
+    }
+  ]
+}

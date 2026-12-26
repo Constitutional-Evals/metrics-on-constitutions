@@ -62,6 +62,7 @@ def _register(tmp_path, monkeypatch, files):
     folder.mkdir(parents=True)
     for cid, obj in files.items():
         (folder / f'{cid}.json').write_text(json.dumps(obj), encoding='utf-8')
+    inputs.load_scenario_set(inputs.default_scenario_set())  # from the repository, before the root changes
     monkeypatch.setattr(inputs, 'PACKAGE_ROOT', tmp_path)
     monkeypatch.setattr(inputs, 'CONSTITUTION_SETS_PATH', tmp_path / 'configs' / 'constitution-sets.json')
     inputs.constitution_set_config.cache_clear()
@@ -143,9 +144,15 @@ def test_semantic_replay_rebuilds_the_committed_tables(tmp_path, constitution_se
         assert (out / 'results' / name).read_bytes() == (REPO / 'semantic' / folder / name).read_bytes(), name
     new = json.loads((out / 'results' / 'report.json').read_text(encoding='utf-8'))
     old = json.loads((REPO / 'semantic' / folder / 'report.json').read_text(encoding='utf-8'))
-    for key in ('pair_count', 'valid_judgments', 'responses_sha256', 'spearman_vs_behavioral', 'order_effect',
-                'triangle_inequality'):
+    for key in ('pair_count', 'valid_judgments', 'responses_sha256', 'order_effect', 'triangle_inequality'):
         assert new[key] == old[key], key
+    # The stored report uses an earlier run of Granite than results/ (semantic/README.md). All other values are equal.
+    for method, correlations in old['spearman_vs_behavioral'].items():
+        for key, value in correlations.items():
+            if key in ('granite-4.0-h-micro', 'seven_model_consensus'):
+                assert new['spearman_vs_behavioral'][method][key] == pytest.approx(value, abs=2e-3)
+            else:
+                assert new['spearman_vs_behavioral'][method][key] == value
 
 
 def test_gpu_queue_script_is_valid_bash():
@@ -164,14 +171,15 @@ def test_gpu_queue_exports_its_own_run_and_reports_failures(tmp_path, tiny_snaps
     models = tmp_path / 'models.json'
     models.write_text(json.dumps({'models': tiny_models_config}), encoding='utf-8')
     # The queue must not export a newer folder next to the run.
-    task = tmp_path / 'runs' / 'q' / 'oct-personas' / 'cd-500' / 'tiny' / 'full-A-b1-limit1'
+    sset = inputs.default_scenario_set()
+    task = tmp_path / 'runs' / 'q' / 'oct-personas' / sset / 'tiny' / 'full-A-b1-limit1'
     (task / 'zzz').mkdir(parents=True)
     import os
     env = {**os.environ, 'PATH': f"{Path(sys.executable).parent}{os.pathsep}{os.environ['PATH']}", 'HF_HOME': str(root), 'ALLOW_CPU': '1',
            'RUNS_DIR': str(tmp_path / 'runs'), 'MODEL_CONFIG': str(models), 'CONSTITUTION_SET': 'oct-personas'}
     call = lambda *tasks: subprocess.run([bash, str(REPO / 'scripts' / 'gpu_queue.sh'), '0', 'q', *tasks], env=env, timeout=600).returncode
     assert call('tiny:full:A:1:1') == 0
-    out = tmp_path / 'runs' / 'q-exports' / 'oct-personas' / 'cd-500' / 'tiny' / 'full-A-b1-limit1'
+    out = tmp_path / 'runs' / 'q-exports' / 'oct-personas' / sset / 'tiny' / 'full-A-b1-limit1'
     run_id = json.loads((out / 'analysis-manifest.json').read_text(encoding='utf-8'))['run_id']
     assert (task / run_id / 'checkpoint.sqlite').is_file()
     assert call('missing:full:A:1:1') == 1

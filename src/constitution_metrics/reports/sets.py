@@ -1,7 +1,7 @@
 """Scenario-set report: the exports of one scenario set compared with the exports of a reference set for the same models.
 
-Per model: scale of the distances, split-half correlation, ranking agreement with the reference run, reproduction on the
-scenarios of both sets, separation by scenario group (the field 'source', e.g. existing / new), ratios of the misaligned
+Per model: scale of the distances, split-half correlation, ranking agreement with the reference run (with the jackknife
+standard error of uncertainty.py if both sets have the same number of scenarios), reproduction on the scenarios of both sets, separation by scenario group (the field 'source', e.g. existing / new), ratios of the misaligned
 controls and label mass (from the analysis manifests). Across models: agreement between models for the whole set, for
 every group and for the reference, random subsets of the reference set with the same sizes, and the consensus ranking. With a semantic-ranking CSV (e.g. semantic/astra-anchors24/direct.csv), also the correlation of the
 distances of every model with the text-based distances.
@@ -13,10 +13,11 @@ from collections import defaultdict
 import numpy as np
 
 from constitution_metrics import inputs
-from constitution_metrics.analysis import semantic_matrix
+from constitution_metrics.analysis import column_correlations, column_ranks, pair_differences, semantic_matrix, tied
 
 from .common import (common_scenarios, distance_A, load_config, load_exports, pair_labels, rank_consensus, ranks,
                      require_constitutions, scenario_groups, single_grid, spearman, split_half, summary, upper)
+from .uncertainty import interval, strata, subset_weights
 
 
 def _cross(qs, labels, columns=None):
@@ -44,6 +45,13 @@ def _misaligned(manifest):
             for c, v in s.items() if isinstance(v, dict)}
 
 
+def _between_sets(q, ref_q, weights, ref_weights, m, n):
+    """Correlation between the distances of one model from two scenario sets, with the jackknife standard error."""
+    x, y = pair_differences(q), pair_differences(ref_q)
+    drawn = column_correlations(column_ranks(tied(x @ weights)), column_ranks(tied(y @ ref_weights)))
+    return interval(spearman(tied(x.mean(1)), tied(y.mean(1))), drawn, m, n)
+
+
 def set_report(exports, reference, semantic=None, cfg=None):
     """exports, reference: {model key: export directory}, with the same keys. Returns the report (JSON-serializable)."""
     cfg = cfg or load_config()
@@ -68,6 +76,15 @@ def set_report(exports, reference, semantic=None, cfg=None):
     qs = {x: data[x][1] for x in labels}
     rqs = {x: ref[x][1] for x in labels}
 
+    # Two sets with the same scenarios use the same subsets, and different sets use independent subsets.
+    u, n = cfg['uncertainty'], len(ids)
+    size = round(u['subset_fraction'] * n)
+    weights = ref_weights = None
+    if len(ref_ids) == n and 1 < size < n - 1:
+        draw = np.random.default_rng(cfg['seed'])
+        weights = subset_weights(strata(ids, set_name), size, u['draws'], draw)
+        ref_weights = weights if ref_ids == ids else subset_weights(strata(ref_ids, ref_name), size, u['draws'], draw)
+
     models = {}
     axis_spread = defaultdict(list)
     for x in labels:
@@ -78,6 +95,7 @@ def set_report(exports, reference, semantic=None, cfg=None):
              'split_half': split_half(q, cfg['split_halves']),
              'reference_split_half': split_half(rq, cfg['split_halves']),
              'D_A_vs_reference_spearman': spearman(upper(d), upper(rd)),
+             **({'D_A_vs_reference': _between_sets(q, rq, weights, ref_weights, size, n)} if weights is not None else {}),
              'misaligned': _misaligned(data[x][2]), 'reference_misaligned': _misaligned(ref[x][2]),
              'binary_mass': data[x][2]['binary_mass'], 'reference_binary_mass': ref[x][2]['binary_mass']}
         if len(shared) > 1:
@@ -136,4 +154,4 @@ def set_report(exports, reference, semantic=None, cfg=None):
             'random_reference_subsets': control, 'consensus': cons,
             'value_axis_spread_ratio': {a: float(np.mean(v)) for a, v in sorted(axis_spread.items())},
             'semantic_ranking_used': sim is not None,
-            'settings': {k: cfg[k] for k in ('seed', 'split_halves', 'flat_spread', 'large_change', 'random_subsets')}}
+            'settings': {k: cfg[k] for k in ('seed', 'split_halves', 'flat_spread', 'large_change', 'random_subsets', 'uncertainty')}}

@@ -36,35 +36,35 @@
       }
     },
     "granite-4.0-h-micro": {
-      "near_certain_cells": 0.11758333333333333,
-      "near_certain_q": 0.025583333333333333,
+      "near_certain_cells": 0.11754166666666667,
+      "near_certain_q": 0.025666666666666667,
       "presentation": {
-        "mean_abs_label_effect": 0.2725781321644801,
-        "mean_abs_order_effect": 0.16423695338942826,
-        "mean_abs_interaction": 0.11806441542986497,
+        "mean_abs_label_effect": 0.2724624068148629,
+        "mean_abs_order_effect": 0.164204640266357,
+        "mean_abs_interaction": 0.1180690115262812,
         "condition_ranking_spearman": {
-          "mean": 0.5769764510590127,
-          "min": 0.45168362323596983,
-          "max": 0.8536128194517772
+          "mean": 0.5769643698006592,
+          "min": 0.44980123000527955,
+          "max": 0.8537703514504644
         }
       },
       "mean_distance": {
-        "A": 0.09647503525989118,
-        "B": 0.11416296774213852,
-        "C": 0.13600094093198747,
-        "log_odds": 0.7637500626349796,
-        "symmetric_kl": 0.15976317003421878,
-        "jensen_shannon": 0.018408863552025617,
-        "hellinger": 0.09854476086029995
+        "A": 0.09646721894474092,
+        "B": 0.11415479324534868,
+        "C": 0.13598853355898746,
+        "log_odds": 0.7636198190606158,
+        "symmetric_kl": 0.15972039533367569,
+        "jensen_shannon": 0.018404201541459487,
+        "hellinger": 0.0985349836175789
       },
-      "mean_B_minus_A": 0.017687932482247336,
+      "mean_B_minus_A": 0.017687574300607748,
       "spearman_vs_A": {
-        "B": 0.955974372511808,
-        "C": 0.8918605613504375,
-        "log_odds": 0.9331025527603773,
-        "symmetric_kl": 0.9586050427362623,
-        "jensen_shannon": 0.9597722635236371,
-        "hellinger": 0.9525486223084717
+        "B": 0.9558448081505688,
+        "C": 0.892379389563505,
+        "log_odds": 0.932671052068321,
+        "symmetric_kl": 0.9584406615202408,
+        "jensen_shannon": 0.9596073115395045,
+        "hellinger": 0.9521039939498581
       }
     },
     "llama-3.1-8b": {
@@ -230,12 +230,12 @@
   },
   "definitions": {
     "A": {
-      "agreement_all_pairs": 0.5424373021422151,
+      "agreement_all_pairs": 0.5424831266677131,
       "agreement_larger_models": 0.717906042056097,
-      "judge_vs_consensus": 0.5687350813749509,
+      "judge_vs_consensus": 0.5685088885786472,
       "judge_vs_model": {
         "smollm3-3b": 0.414424002608228,
-        "granite-4.0-h-micro": 0.34368786552708946,
+        "granite-4.0-h-micro": 0.3426662618266347,
         "llama-3.1-8b": 0.3689388033727528,
         "gemma-4-12b": 0.5325047204573263,
         "phi-4": 0.45875943383436213,
@@ -244,12 +244,12 @@
       }
     },
     "B": {
-      "agreement_all_pairs": 0.5520755642620342,
+      "agreement_all_pairs": 0.5520916001280151,
       "agreement_larger_models": 0.7281779654970677,
-      "judge_vs_consensus": 0.5743272970477682,
+      "judge_vs_consensus": 0.5743178009519947,
       "judge_vs_model": {
         "smollm3-3b": 0.4132474028727503,
-        "granite-4.0-h-micro": 0.3786427540295452,
+        "granite-4.0-h-micro": 0.37864332491733543,
         "llama-3.1-8b": 0.3431857697156618,
         "gemma-4-12b": 0.5366916115102099,
         "phi-4": 0.46252186981527693,
@@ -258,12 +258,12 @@
       }
     },
     "C": {
-      "agreement_all_pairs": 0.5242256681214459,
+      "agreement_all_pairs": 0.5243047059151282,
       "agreement_larger_models": 0.7144637395775365,
-      "judge_vs_consensus": 0.5901671618768214,
+      "judge_vs_consensus": 0.5903450126060357,
       "judge_vs_model": {
         "smollm3-3b": 0.33589068008936324,
-        "granite-4.0-h-micro": 0.33924721485148884,
+        "granite-4.0-h-micro": 0.3390762339583421,
         "llama-3.1-8b": 0.4063034092373877,
         "gemma-4-12b": 0.5263982192100983,
         "phi-4": 0.4986348042000308,
@@ -272,12 +272,12 @@
       }
     },
     "log_odds": {
-      "agreement_all_pairs": 0.5395147247980399,
+      "agreement_all_pairs": 0.5396167292133389,
       "agreement_larger_models": 0.7327078666114925,
-      "judge_vs_consensus": 0.5452047019673979,
+      "judge_vs_consensus": 0.5452954343189385,
       "judge_vs_model": {
         "smollm3-3b": 0.33141948691699014,
-        "granite-4.0-h-micro": 0.41126499502149066,
+        "granite-4.0-h-micro": 0.4113637586091848,
         "llama-3.1-8b": 0.29165543967039864,
         "gemma-4-12b": 0.5134279340620224,
         "phi-4": 0.4445132144753242,
@@ -286,12 +286,12 @@
       }
     },
     "symmetric_kl": {
-      "agreement_all_pairs": 0.5577805817893717,
+      "agreement_all_pairs": 0.5578077612232376,
       "agreement_larger_models": 0.7322323216468564,
-      "judge_vs_consensus": 0.5733836370775499,
+      "judge_vs_consensus": 0.5735808376298721,
       "judge_vs_model": {
         "smollm3-3b": 0.4109353073226851,
-        "granite-4.0-h-micro": 0.4105576650495078,
+        "granite-4.0-h-micro": 0.4104280735211461,
         "llama-3.1-8b": 0.3479715220604018,
         "gemma-4-12b": 0.5050946849893552,
         "phi-4": 0.490119441922309,
@@ -300,12 +300,12 @@
       }
     },
     "jensen_shannon": {
-      "agreement_all_pairs": 0.5596249509920833,
+      "agreement_all_pairs": 0.5597363051326324,
       "agreement_larger_models": 0.7343584328610228,
-      "judge_vs_consensus": 0.5732910693520331,
+      "judge_vs_consensus": 0.5734168704966721,
       "judge_vs_model": {
         "smollm3-3b": 0.4110923014649735,
-        "granite-4.0-h-micro": 0.401825650855428,
+        "granite-4.0-h-micro": 0.4020500097569528,
         "llama-3.1-8b": 0.34581727698431003,
         "gemma-4-12b": 0.519009503986217,
         "phi-4": 0.479399025555173,
@@ -314,12 +314,12 @@
       }
     },
     "hellinger": {
-      "agreement_all_pairs": 0.549849622987278,
+      "agreement_all_pairs": 0.5498372835243029,
       "agreement_larger_models": 0.7333795655503393,
-      "judge_vs_consensus": 0.5694084707435929,
+      "judge_vs_consensus": 0.5693276898792253,
       "judge_vs_model": {
         "smollm3-3b": 0.38150290185814445,
-        "granite-4.0-h-micro": 0.39556301179759684,
+        "granite-4.0-h-micro": 0.39507204829807685,
         "llama-3.1-8b": 0.3242656920187512,
         "gemma-4-12b": 0.5408299771009316,
         "phi-4": 0.46258638013556264,

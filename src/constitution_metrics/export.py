@@ -56,20 +56,29 @@ def arrays(records, scenario_ids, constitution_ids, field='p_to_do'):
     return p, base
 
 
-def write_scope(out, p, baseline, ids, cs, names):
-    """CSV outputs identical in format to export_scope (no Granite-specific tables or figures)."""
+def write_scope(out, p, baseline, ids, cs, names, detail='all'):
+    """CSV outputs for one set of constitutions. ``detail`` selects the files:
+
+    all       the format of the original experiment, with three distances, also summed over the scenarios
+    main      the probabilities, the baseline, and the matrix and the ranked pairs of distance A
+    distance  the counterbalanced probabilities and the matrix of distance A
+    All other distances follow from the probabilities (reports/definitions.py)."""
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     n = len(ids)
     q, sums, proof = S.calculate(p)
     tri = np.triu_indices(len(cs), 1)
     S.matrix(out / 'probabilities-counterbalanced.csv', q, cs, ids)
-    for k, name in enumerate(G.CONDITION_NAMES):
-        S.matrix(out / f'probabilities-{name}.csv', p[k], cs, ids)
+    if detail != 'distance':
+        write_baseline(out, baseline, ids)
+        for k, name in enumerate(G.CONDITION_NAMES):
+            S.matrix(out / f'probabilities-{name}.csv', p[k], cs, ids)
     stats, rankings = {}, {}
     for name, d in sums.items():
-        S.matrix(out / f'distances-{name}-summed-l1.csv', d, cs, cs)
-        S.matrix(out / f'distances-{name}-normalized-l1.csv', d / n, cs, cs)
+        if detail == 'all':
+            S.matrix(out / f'distances-{name}-summed-l1.csv', d, cs, cs)
+        if detail == 'all' or name == 'A_primary':
+            S.matrix(out / f'distances-{name}-normalized-l1.csv', d / n, cs, cs)
         v = d[tri] / n
         stats[name] = {'mean_normalized': float(v.mean()), 'minimum_normalized': float(v.min()),
                        'median_normalized': float(np.median(v)), 'maximum_normalized': float(v.max()),
@@ -77,9 +86,9 @@ def write_scope(out, p, baseline, ids, cs, names):
         rankings[name] = S.ranked_pairs(d / n, cs)
         for r in rankings[name]:
             r.update(constitution_a_name=names[r['constitution_a']], constitution_b_name=names[r['constitution_b']])
-        S.table(out / f'pairs-{name}-ranked.csv', rankings[name])
+        if detail == 'all' or (detail == 'main' and name == 'A_primary'):
+            S.table(out / f'pairs-{name}-ranked.csv', rankings[name])
     S.table(out / 'constitutions.csv', [{'id': c, 'full_name': names[c]} for c in cs])
-    write_baseline(out, baseline, ids)
     labels = (p[1] + p[3] - p[0] - p[2]) / 2
     order = (p[2] + p[3] - p[0] - p[1]) / 2
     shifts = q - baseline.mean(0)
@@ -216,7 +225,7 @@ def replace_folder(out, write):
 
 
 def export(run_dir, out, scope=None, complete_case=False):
-    """Write the outputs for the constitution set and the outputs with the misaligned controls (``sanity-26``). ``scope``
+    """Write the outputs for the constitution set and the distances with the misaligned controls (``sanity-26``). ``scope``
     names a part of the scenario set (configs/scenario-sets.json). Without a scope, the export covers the batches of the run.
     The manifest keys 'primary_24' and 'sanity_26' keep their names for every set. A baseline-only run gives
     ``baseline.csv``, ``cells.npz`` and the manifest."""
@@ -259,7 +268,7 @@ def _export(run_dir, out, scope, complete_case):
     if aligned:
         index = [all_cs.index(c) for c in aligned]
         title = f"{spec['model']['repo']} ({spec['mode']}, replicate {spec['replicate']}): behavioral distance A, N={len(ids)}"
-        result['primary_24'], _ = write_scope(out, p[:, index, :], base, ids, aligned, names)
+        result['primary_24'], _ = write_scope(out, p[:, index, :], base, ids, aligned, names, 'main')
         q24 = p[:, index, :].mean(0)
         heatmap(out / 'primary-distance-heatmap.png', np.abs(q24[:, None, :] - q24[None, :, :]).mean(-1), aligned, names, title)
     else:
@@ -270,7 +279,7 @@ def _export(run_dir, out, scope, complete_case):
     result['canaries'] = canary_drift(records)
     result['repeat_check'] = repeat_check(records)
     if len(all_cs) > len(aligned):
-        sanity, _ = write_scope(out / 'sanity-26', p, base, ids, all_cs, names)
+        sanity, _ = write_scope(out / 'sanity-26', p, base, ids, all_cs, names, 'distance')
         result['sanity_26'] = sanity
         result['sanity_26_summary'] = misaligned_summary(p, base, all_cs, aligned)
     inputs.write_json(out / 'analysis-manifest.json', result)

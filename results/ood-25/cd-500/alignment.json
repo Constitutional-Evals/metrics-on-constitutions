@@ -7,11 +7,11 @@
       "a": "smollm3-3b",
       "b": "granite-4.0-h-micro",
       "larger": false,
-      "mean_distortion": 0.3397743689259924,
-      "max_distortion": 1.7161388148466048,
+      "mean_distortion": 0.33975233430977825,
+      "max_distortion": 1.7165222838676666,
       "gromov_hausdorff": [
-        0.22990465869662646,
-        0.2773087520289662
+        0.23025957242225314,
+        0.2733688547092994
       ],
       "matched": 1
     },
@@ -79,23 +79,23 @@
       "a": "granite-4.0-h-micro",
       "b": "llama-3.1-8b",
       "larger": false,
-      "mean_distortion": 0.3028962660424376,
-      "max_distortion": 1.7367470307549882,
+      "mean_distortion": 0.30292427384596393,
+      "max_distortion": 1.7372730766564235,
       "gromov_hausdorff": [
-        0.2438626539072286,
-        0.2593807731488553
+        0.2442175676328553,
+        0.2805099168038645
       ],
-      "matched": 1
+      "matched": 2
     },
     {
       "a": "granite-4.0-h-micro",
       "b": "gemma-4-12b",
       "larger": false,
-      "mean_distortion": 0.31868694112020685,
-      "max_distortion": 1.2300920277119194,
+      "mean_distortion": 0.3186285196678884,
+      "max_distortion": 1.2291135747179132,
       "gromov_hausdorff": [
-        0.22091336027510866,
-        0.37881291467620787
+        0.22098611764145926,
+        0.37914838422483893
       ],
       "matched": 2
     },
@@ -103,23 +103,23 @@
       "a": "granite-4.0-h-micro",
       "b": "phi-4",
       "larger": false,
-      "mean_distortion": 0.2504882203952397,
-      "max_distortion": 1.0098812058516122,
+      "mean_distortion": 0.25045406671424997,
+      "max_distortion": 1.0092873103092788,
       "gromov_hausdorff": [
-        0.10153239590104257,
-        0.2917687047031412
+        0.10178795476639713,
+        0.28346593956292887
       ],
-      "matched": 2
+      "matched": 3
     },
     {
       "a": "granite-4.0-h-micro",
       "b": "gemma-4-26b-a4b",
       "larger": false,
-      "mean_distortion": 0.33503766796056955,
-      "max_distortion": 1.5567026372920556,
+      "mean_distortion": 0.33496867279917536,
+      "max_distortion": 1.5561190638119111,
       "gromov_hausdorff": [
-        0.2796546614385997,
-        0.47911670275160345
+        0.2793191918899686,
+        0.467540404116653
       ],
       "matched": 2
     },
@@ -127,11 +127,11 @@
       "a": "granite-4.0-h-micro",
       "b": "olmo-3.1-32b",
       "larger": false,
-      "mean_distortion": 0.28786949230950887,
-      "max_distortion": 1.1434800403350347,
+      "mean_distortion": 0.28788754607447664,
+      "max_distortion": 1.1428861447927017,
       "gromov_hausdorff": [
-        0.16979837960956368,
-        0.3907107805053203
+        0.17022815969564564,
+        0.3872292006204525
       ],
       "matched": 1
     },
@@ -315,11 +315,11 @@
   },
   "judge": {
     "consensus of all models": {
-      "mean_distortion": 0.18410443294130188,
-      "max_distortion": 0.7043876165393003,
+      "mean_distortion": 0.18409806319933117,
+      "max_distortion": 0.7044030234025587,
       "gromov_hausdorff": [
-        0.15294268103062125,
-        0.24903144091037882
+        0.15297698820456462,
+        0.24899635004717607
       ],
       "matched": 3
     },

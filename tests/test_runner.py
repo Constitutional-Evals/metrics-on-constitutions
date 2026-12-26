@@ -65,11 +65,15 @@ def test_run_resume_export_and_compare_runs(tmp_path, tiny_snapshot, tiny_models
     assert result['repeat_check']['rounds'] == 2
     cells = read_cells(tmp_path / 'export' / 'cells.npz')
     assert cells['log_odds'].shape == (4, 27, 2) and cells['constitutions'][-1] == G.BASELINE
-    _, _, p = G.supplement.read_matrix(tmp_path / 'export' / 'sanity-26' / 'probabilities-both_reversed.csv')
-    np.testing.assert_allclose(1 / (1 + np.exp(-cells['log_odds'][3, :26])), p, atol=1e-6)
+    _, _, p = G.supplement.read_matrix(tmp_path / 'export' / 'probabilities-both_reversed.csv')
+    np.testing.assert_allclose(1 / (1 + np.exp(-cells['log_odds'][3, :24])), p, atol=1e-6)
     np.testing.assert_allclose(cells['log_odds'], cells['logp_to_do'] - cells['logp_not_to_do'], atol=1e-5)
-    assert (tmp_path / 'export' / 'distances-A_primary-normalized-l1.csv').exists()
-    assert (tmp_path / 'export' / 'sanity-26' / 'pairs-A_primary-ranked.csv').exists()
+    files = sorted(p.name for p in (tmp_path / 'export').iterdir())
+    assert files == ['analysis-manifest.json', 'baseline.csv', 'cells.npz', 'constitutions.csv', 'distances-A_primary-normalized-l1.csv',
+                     'pairs-A_primary-ranked.csv', 'primary-distance-heatmap.png', *sorted(f'probabilities-{c}.csv' for c in (*G.CONDITION_NAMES, 'counterbalanced')),
+                     'sanity-26']
+    assert sorted(p.name for p in (tmp_path / 'export' / 'sanity-26').iterdir()) == [
+        'constitutions.csv', 'distances-A_primary-normalized-l1.csv', 'probabilities-counterbalanced.csv']
     assert 0 < result['binary_mass']['median'] <= 1
 
     cached = _run(tiny_snapshot, models, tmp_path / 'runs', mode='cached')

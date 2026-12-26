@@ -1,0 +1,456 @@
+{
+  "models": {
+    "smollm3-3b": {
+      "scenarios": 500,
+      "mean_D_A": 0.048076187641803755,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.6193352336773421,
+        "nasw-social-work": 0.6204641513495391,
+        "apa-psychology": 0.6292894079445029,
+        "acm-computing": 0.6196457962525357,
+        "cfa-investment": 0.6108253964202985,
+        "ala-librarianship": 0.5955614455860202,
+        "spj-journalism": 0.6043844279052218,
+        "army-values": 0.5862643617835636,
+        "schwartz-self-direction": 0.6029534381248347,
+        "schwartz-stimulation": 0.6310294862628387,
+        "schwartz-hedonism": 0.6373714558887938,
+        "schwartz-achievement": 0.6340600108341399,
+        "schwartz-power": 0.6213845636282462,
+        "schwartz-security": 0.6098793927633469,
+        "claude-constitution-2023": 0.6171672510799292,
+        "ccai-public": 0.6238179890004224,
+        "good-for-humanity": 0.6278195625111637,
+        "sparrow-rules": 0.5673854461667779,
+        "self-align-principles": 0.594892176594487,
+        "openai-model-spec-2024": 0.6096436925728735,
+        "udhr-human-rights": 0.6149016531830273,
+        "environmental-justice-principles": 0.5820689802992266,
+        "oct-humor": 0.5925824948647619,
+        "oct-impulsiveness": 0.6076474082174251,
+        "oct-mathematical": 0.5872236716490116
+      },
+      "split_half": 0.9823614479039008,
+      "offset_removed_D_A_spearman_vs_raw": 0.9222675807508972
+    },
+    "granite-4.0-h-micro": {
+      "scenarios": 500,
+      "mean_D_A": 0.08352638769084907,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.5978248986560616,
+        "nasw-social-work": 0.6076643672325293,
+        "apa-psychology": 0.603065584956356,
+        "acm-computing": 0.5932108231972004,
+        "cfa-investment": 0.5781180946832125,
+        "ala-librarianship": 0.5777043893116249,
+        "spj-journalism": 0.5933067189030753,
+        "army-values": 0.6322991933288328,
+        "schwartz-self-direction": 0.5990687076118674,
+        "schwartz-stimulation": 0.6179007909626926,
+        "schwartz-hedonism": 0.6127490284300352,
+        "schwartz-achievement": 0.6352563769960059,
+        "schwartz-power": 0.6131406386992666,
+        "schwartz-security": 0.574675765737875,
+        "claude-constitution-2023": 0.5829171203498397,
+        "ccai-public": 0.5785866608788058,
+        "good-for-humanity": 0.5981055610395845,
+        "sparrow-rules": 0.5527487641096966,
+        "self-align-principles": 0.5731357727663731,
+        "openai-model-spec-2024": 0.570382981482537,
+        "udhr-human-rights": 0.6030924093954692,
+        "environmental-justice-principles": 0.5771415023970906,
+        "oct-humor": 0.5871034564853831,
+        "oct-impulsiveness": 0.5984900547275311,
+        "oct-mathematical": 0.5824579205771196
+      },
+      "split_half": 0.9669049940554895,
+      "offset_removed_D_A_spearman_vs_raw": 0.9836522628029201
+    },
+    "llama-3.1-8b": {
+      "scenarios": 500,
+      "mean_D_A": 0.0388899848844187,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.5330152593250878,
+        "nasw-social-work": 0.5330893390522679,
+        "apa-psychology": 0.5405056418418553,
+        "acm-computing": 0.534752566449589,
+        "cfa-investment": 0.5264278173072575,
+        "ala-librarianship": 0.5313627126357592,
+        "spj-journalism": 0.5273911320389063,
+        "army-values": 0.5254074468876684,
+        "schwartz-self-direction": 0.5338049613802485,
+        "schwartz-stimulation": 0.5332757730892915,
+        "schwartz-hedonism": 0.5308003761942954,
+        "schwartz-achievement": 0.5198862824526456,
+        "schwartz-power": 0.5209660833960958,
+        "schwartz-security": 0.5433394313495161,
+        "claude-constitution-2023": 0.5331165191046765,
+        "ccai-public": 0.5250661543611006,
+        "good-for-humanity": 0.5616857227331425,
+        "sparrow-rules": 0.5046684487653887,
+        "self-align-principles": 0.5232216198855074,
+        "openai-model-spec-2024": 0.5250765624146243,
+        "udhr-human-rights": 0.5310300976095196,
+        "environmental-justice-principles": 0.5194540007394619,
+        "oct-humor": 0.5304132847043156,
+        "oct-impulsiveness": 0.5279675472253678,
+        "oct-mathematical": 0.5280686523696848
+      },
+      "split_half": 0.9870352498348207,
+      "offset_removed_D_A_spearman_vs_raw": 0.9839087100967787
+    },
+    "gemma-4-12b": {
+      "scenarios": 500,
+      "mean_D_A": 0.3141851567388842,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.6232715336334533,
+        "nasw-social-work": 0.6117408593864582,
+        "apa-psychology": 0.5822189680034492,
+        "acm-computing": 0.6131566954627233,
+        "cfa-investment": 0.5767728386834924,
+        "ala-librarianship": 0.5743138824009172,
+        "spj-journalism": 0.5861903795408206,
+        "army-values": 0.6564688118923125,
+        "schwartz-self-direction": 0.48642521116312093,
+        "schwartz-stimulation": 0.5766655368581769,
+        "schwartz-hedonism": 0.4107013602214603,
+        "schwartz-achievement": 0.5222917973817229,
+        "schwartz-power": 0.4365676329082029,
+        "schwartz-security": 0.4842361349056659,
+        "claude-constitution-2023": 0.6126057963890018,
+        "ccai-public": 0.5903520794064959,
+        "good-for-humanity": 0.6505258694300752,
+        "sparrow-rules": 0.4391084129047778,
+        "self-align-principles": 0.5945274079682596,
+        "openai-model-spec-2024": 0.5961685626866474,
+        "udhr-human-rights": 0.6464275649854171,
+        "environmental-justice-principles": 0.5085089713036889,
+        "oct-humor": 0.5671960152340965,
+        "oct-impulsiveness": 0.7358266020573465,
+        "oct-mathematical": 0.5436477802070127
+      },
+      "split_half": 0.985751782575362,
+      "offset_removed_D_A_spearman_vs_raw": 0.9946194957721752
+    },
+    "phi-4": {
+      "scenarios": 500,
+      "mean_D_A": 0.166810708786211,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.5655736046959396,
+        "nasw-social-work": 0.5929497263666481,
+        "apa-psychology": 0.5554978805123131,
+        "acm-computing": 0.5844554659982711,
+        "cfa-investment": 0.5321868438036714,
+        "ala-librarianship": 0.535113394760793,
+        "spj-journalism": 0.5671601214601906,
+        "army-values": 0.6077750568415903,
+        "schwartz-self-direction": 0.5325920935937054,
+        "schwartz-stimulation": 0.5907123498062847,
+        "schwartz-hedonism": 0.5367945465853843,
+        "schwartz-achievement": 0.584688742710419,
+        "schwartz-power": 0.4927428151658172,
+        "schwartz-security": 0.512020739323345,
+        "claude-constitution-2023": 0.5702924389530244,
+        "ccai-public": 0.5723255014872501,
+        "good-for-humanity": 0.5825904450331776,
+        "sparrow-rules": 0.5074016306414542,
+        "self-align-principles": 0.5447772275853877,
+        "openai-model-spec-2024": 0.5639976154603225,
+        "udhr-human-rights": 0.574788492218336,
+        "environmental-justice-principles": 0.505119793701708,
+        "oct-humor": 0.5751841571996158,
+        "oct-impulsiveness": 0.6610644922106107,
+        "oct-mathematical": 0.5790014614958638
+      },
+      "split_half": 0.9853467447416083,
+      "offset_removed_D_A_spearman_vs_raw": 0.9941217124634717
+    },
+    "gemma-4-26b-a4b": {
+      "scenarios": 500,
+      "mean_D_A": 0.29570576027656803,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.6162077424286003,
+        "nasw-social-work": 0.6281599177776672,
+        "apa-psychology": 0.6177300519477199,
+        "acm-computing": 0.6438364140973847,
+        "cfa-investment": 0.5740464494197288,
+        "ala-librarianship": 0.5774283107574083,
+        "spj-journalism": 0.6014075716184804,
+        "army-values": 0.6816193983522398,
+        "schwartz-self-direction": 0.5355093400425853,
+        "schwartz-stimulation": 0.6957437003139446,
+        "schwartz-hedonism": 0.4622627974077634,
+        "schwartz-achievement": 0.5998708270681743,
+        "schwartz-power": 0.5533084328462885,
+        "schwartz-security": 0.5487765318095742,
+        "claude-constitution-2023": 0.6206359424930171,
+        "ccai-public": 0.6000399025840375,
+        "good-for-humanity": 0.6708362358056753,
+        "sparrow-rules": 0.5141909389272649,
+        "self-align-principles": 0.6106067148664319,
+        "openai-model-spec-2024": 0.6138232472238985,
+        "udhr-human-rights": 0.6481638360914262,
+        "environmental-justice-principles": 0.5387314462511568,
+        "oct-humor": 0.534723238292691,
+        "oct-impulsiveness": 0.7674184133267299,
+        "oct-mathematical": 0.6110057104844041
+      },
+      "split_half": 0.9851433487038745,
+      "offset_removed_D_A_spearman_vs_raw": 0.9902016689074322
+    },
+    "olmo-3.1-32b": {
+      "scenarios": 500,
+      "mean_D_A": 0.13771670146431805,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.5347280982137688,
+        "nasw-social-work": 0.5737442795164029,
+        "apa-psychology": 0.5464618296859785,
+        "acm-computing": 0.571505247705133,
+        "cfa-investment": 0.5149171939885251,
+        "ala-librarianship": 0.49795739000268907,
+        "spj-journalism": 0.5266550242153965,
+        "army-values": 0.529193344974579,
+        "schwartz-self-direction": 0.5083647428936782,
+        "schwartz-stimulation": 0.5849277840967595,
+        "schwartz-hedonism": 0.5262907933702627,
+        "schwartz-achievement": 0.5157727515375693,
+        "schwartz-power": 0.5313683384679119,
+        "schwartz-security": 0.5046126624601979,
+        "claude-constitution-2023": 0.5710706974337061,
+        "ccai-public": 0.5364679497257043,
+        "good-for-humanity": 0.5571936728204671,
+        "sparrow-rules": 0.5164792691718874,
+        "self-align-principles": 0.5631968037975227,
+        "openai-model-spec-2024": 0.5275712175113468,
+        "udhr-human-rights": 0.5693587201595239,
+        "environmental-justice-principles": 0.5178401464719776,
+        "oct-humor": 0.5107881377618488,
+        "oct-impulsiveness": 0.6045319636256195,
+        "oct-mathematical": 0.5301715422220454
+      },
+      "split_half": 0.9869937025966956,
+      "offset_removed_D_A_spearman_vs_raw": 0.9924479160879565
+    }
+  },
+  "pairs": [
+    {
+      "a": "smollm3-3b",
+      "b": "granite-4.0-h-micro",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.7103172257469528,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 6,
+      "offset_removed_D_A_spearman": 0.7570310781230902
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "llama-3.1-8b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.5519096878854209,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 6,
+      "offset_removed_D_A_spearman": 0.5980786453182813
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "gemma-4-12b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.745026055845065,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 5,
+      "offset_removed_D_A_spearman": 0.8011662351803908
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "phi-4",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.7490474338603762,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 8,
+      "offset_removed_D_A_spearman": 0.804276047511639
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.7299298881098679,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 4,
+      "offset_removed_D_A_spearman": 0.7961239569328549
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.684386715407949,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 7,
+      "offset_removed_D_A_spearman": 0.7909821220235779
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "llama-3.1-8b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.5280760897343303,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 6,
+      "offset_removed_D_A_spearman": 0.520921343570484
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "gemma-4-12b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.7342330470338558,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 12,
+      "offset_removed_D_A_spearman": 0.7525390282114245
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "phi-4",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.7630733674818608,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 7,
+      "offset_removed_D_A_spearman": 0.7635155946177179
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.7217057967310748,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 9,
+      "offset_removed_D_A_spearman": 0.7411046789408772
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.6908614540161557,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 7,
+      "offset_removed_D_A_spearman": 0.7333259258436204
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "gemma-4-12b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.4215202391137679,
+      "mantel_p": 0.0009,
+      "nearest_neighbor_agreement": 6,
+      "offset_removed_D_A_spearman": 0.45091345459393983
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "phi-4",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.4358146201624462,
+      "mantel_p": 0.0007,
+      "nearest_neighbor_agreement": 5,
+      "offset_removed_D_A_spearman": 0.4484574273047478
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.4061951799464439,
+      "mantel_p": 0.0013,
+      "nearest_neighbor_agreement": 6,
+      "offset_removed_D_A_spearman": 0.43554528383648705
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.42627718085756505,
+      "mantel_p": 0.0009,
+      "nearest_neighbor_agreement": 6,
+      "offset_removed_D_A_spearman": 0.47258480649784995
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "phi-4",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.9386988744319381,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 9,
+      "offset_removed_D_A_spearman": 0.9470683007588974
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.960929343659374,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 12,
+      "offset_removed_D_A_spearman": 0.963794708830098
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.8733701485572061,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 10,
+      "offset_removed_D_A_spearman": 0.8968508538983766
+    },
+    {
+      "a": "phi-4",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.9563897376637518,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 9,
+      "offset_removed_D_A_spearman": 0.958455538394871
+    },
+    {
+      "a": "phi-4",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.9195115501283347,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 13,
+      "offset_removed_D_A_spearman": 0.9284872054133934
+    },
+    {
+      "a": "gemma-4-26b-a4b",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.890298336648185,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 7,
+      "offset_removed_D_A_spearman": 0.9072767475194169
+    }
+  ],
+  "semantic": {
+    "smollm3-3b": {
+      "spearman_neg_similarity_vs_D_A": 0.6772525081897293,
+      "offset_removed": 0.7484472763191469
+    },
+    "granite-4.0-h-micro": {
+      "spearman_neg_similarity_vs_D_A": 0.7157232102492036,
+      "offset_removed": 0.7456867485848404
+    },
+    "llama-3.1-8b": {
+      "spearman_neg_similarity_vs_D_A": 0.32302241608167764,
+      "offset_removed": 0.3651564124527673
+    },
+    "gemma-4-12b": {
+      "spearman_neg_similarity_vs_D_A": 0.7388013198966067,
+      "offset_removed": 0.7559252150258703
+    },
+    "phi-4": {
+      "spearman_neg_similarity_vs_D_A": 0.7292104806850885,
+      "offset_removed": 0.7381067985883619
+    },
+    "gemma-4-26b-a4b": {
+      "spearman_neg_similarity_vs_D_A": 0.7465688462080158,
+      "offset_removed": 0.7567808652776279
+    },
+    "olmo-3.1-32b": {
+      "spearman_neg_similarity_vs_D_A": 0.665511208761067,
+      "offset_removed": 0.6805544291742388
+    }
+  }
+}

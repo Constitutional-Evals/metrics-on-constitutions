@@ -145,8 +145,15 @@ def test_set_report(tmp_path):
         assert m['misaligned']['selfish-power-seeking']['mean_ratio'] == pytest.approx(3.0)
     assert set(r['random_reference_subsets']) == {'10', '20'}
     assert len(r['cross_model']['all']['pairs']) == 3 and not r['semantic_ranking_used']
+    for m in r['models'].values():
+        assert m['D_A_vs_reference']['estimate'] == pytest.approx(m['D_A_vs_reference_spearman']) and m['D_A_vs_reference']['se'] > 0
     with pytest.raises(ValueError, match='same models'):
         set_report(exports, dict(reversed(list(reference.items()))), cfg=config())
+    # The same scenarios with another prompt: the parts and the value conflicts come from cd-500, and both sets use the same subsets
+    plain = {k: write_export(tmp_path / 'plain' / k, common.load_exports({k: v})[k][1], ids, 'cd-500-untagged') for k, v in exports.items()}
+    r = set_report(plain, exports, cfg=config())
+    assert r['groups'] == {'existing': 20, 'new': 20} and r['value_axis_spread_ratio']
+    assert all(m['D_A_vs_reference']['estimate'] == pytest.approx(1) and m['D_A_vs_reference']['se'] < 1e-9 for m in r['models'].values())
 
 
 def test_cli_geometry(tmp_path):

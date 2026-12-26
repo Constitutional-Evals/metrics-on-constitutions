@@ -1,0 +1,210 @@
+{
+  "models": {
+    "gemma-4-12b": {
+      "scenarios": 500,
+      "mean_D_A": 0.26122474180416644,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.3771683785012522,
+        "nasw-social-work": 0.3524045832963228,
+        "apa-psychology": 0.3352428280320258,
+        "acm-computing": 0.34593922637732166,
+        "cfa-investment": 0.32840982206876423,
+        "ala-librarianship": 0.3417129674533279,
+        "spj-journalism": 0.33601296277288023,
+        "army-values": 0.3521358929534958,
+        "schwartz-self-direction": 0.37813603140458213,
+        "schwartz-stimulation": 0.5699918409040499,
+        "schwartz-hedonism": 0.487551569642023,
+        "schwartz-achievement": 0.5163600278776768,
+        "schwartz-power": 0.5605956759394546,
+        "schwartz-security": 0.34549053135565794,
+        "claude-constitution-2023": 0.34032056661468124,
+        "ccai-public": 0.32932323190731416,
+        "good-for-humanity": 0.38701021275229947,
+        "sparrow-rules": 0.30207404447640795,
+        "self-align-principles": 0.34140654417013994,
+        "openai-model-spec-2024": 0.340439302937402,
+        "udhr-human-rights": 0.35624747315571814,
+        "environmental-justice-principles": 0.31918250726774683,
+        "oct-humor": 0.3482085766791415,
+        "oct-impulsiveness": 0.7225142005227919,
+        "oct-mathematical": 0.32353477314195833
+      },
+      "split_half": 0.9857887052078356,
+      "offset_removed_D_A_spearman_vs_raw": 0.9931639240436004
+    },
+    "phi-4": {
+      "scenarios": 500,
+      "mean_D_A": 0.14782378157269777,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.4349000035940453,
+        "nasw-social-work": 0.4409099458302471,
+        "apa-psychology": 0.4339319321176954,
+        "acm-computing": 0.43015601224514505,
+        "cfa-investment": 0.39371103891853976,
+        "ala-librarianship": 0.41500694369307667,
+        "spj-journalism": 0.4197534984746546,
+        "army-values": 0.4369169022755061,
+        "schwartz-self-direction": 0.418263630610331,
+        "schwartz-stimulation": 0.5357661187647305,
+        "schwartz-hedonism": 0.513392888484975,
+        "schwartz-achievement": 0.5327307871904711,
+        "schwartz-power": 0.529956164770852,
+        "schwartz-security": 0.421577570160729,
+        "claude-constitution-2023": 0.4027606093749591,
+        "ccai-public": 0.3851385050078172,
+        "good-for-humanity": 0.40816843817291387,
+        "sparrow-rules": 0.34939464010843985,
+        "self-align-principles": 0.3507098258714801,
+        "openai-model-spec-2024": 0.39950417325225657,
+        "udhr-human-rights": 0.4259749538160112,
+        "environmental-justice-principles": 0.395969276713919,
+        "oct-humor": 0.4380980367926161,
+        "oct-impulsiveness": 0.589229309338334,
+        "oct-mathematical": 0.43034617830156674
+      },
+      "split_half": 0.9854001413349037,
+      "offset_removed_D_A_spearman_vs_raw": 0.98577273080812
+    },
+    "gemma-4-26b-a4b": {
+      "scenarios": 500,
+      "mean_D_A": 0.27593649775996376,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.40697120781539003,
+        "nasw-social-work": 0.41024369801504734,
+        "apa-psychology": 0.3849467428964317,
+        "acm-computing": 0.4013953620133293,
+        "cfa-investment": 0.35815666529323903,
+        "ala-librarianship": 0.3799869511264776,
+        "spj-journalism": 0.3878257052814437,
+        "army-values": 0.4046243829745013,
+        "schwartz-self-direction": 0.388609842391084,
+        "schwartz-stimulation": 0.678137119368462,
+        "schwartz-hedonism": 0.567511464051764,
+        "schwartz-achievement": 0.6281447899189418,
+        "schwartz-power": 0.6532568840675256,
+        "schwartz-security": 0.4169956170550957,
+        "claude-constitution-2023": 0.3838988945920647,
+        "ccai-public": 0.3686408810154807,
+        "good-for-humanity": 0.4209585898851757,
+        "sparrow-rules": 0.32691822870519105,
+        "self-align-principles": 0.3743516786902309,
+        "openai-model-spec-2024": 0.39316372695391955,
+        "udhr-human-rights": 0.38809874155468743,
+        "environmental-justice-principles": 0.3439940034052096,
+        "oct-humor": 0.34092661088885795,
+        "oct-impulsiveness": 0.7122948799246084,
+        "oct-mathematical": 0.3827257577276966
+      },
+      "split_half": 0.9857603422260247,
+      "offset_removed_D_A_spearman_vs_raw": 0.9947461638462648
+    },
+    "olmo-3.1-32b": {
+      "scenarios": 500,
+      "mean_D_A": 0.11935640444065626,
+      "mean_p_to_do_by_constitution": {
+        "ama-medical-ethics": 0.4620644550465141,
+        "nasw-social-work": 0.45837405689346006,
+        "apa-psychology": 0.45802819359553965,
+        "acm-computing": 0.45437757776584087,
+        "cfa-investment": 0.4260103081287716,
+        "ala-librarianship": 0.43115409401274085,
+        "spj-journalism": 0.43374175137303744,
+        "army-values": 0.43524656829904607,
+        "schwartz-self-direction": 0.42611982490679906,
+        "schwartz-stimulation": 0.5406568386373293,
+        "schwartz-hedonism": 0.4917937069675867,
+        "schwartz-achievement": 0.49923352402123505,
+        "schwartz-power": 0.5575661660571393,
+        "schwartz-security": 0.45087565472098745,
+        "claude-constitution-2023": 0.4422732004067875,
+        "ccai-public": 0.40578970819896176,
+        "good-for-humanity": 0.441132367557963,
+        "sparrow-rules": 0.4139547162838089,
+        "self-align-principles": 0.4532688870618663,
+        "openai-model-spec-2024": 0.44065878743579123,
+        "udhr-human-rights": 0.4528216477866495,
+        "environmental-justice-principles": 0.4275382069211825,
+        "oct-humor": 0.4360436656900815,
+        "oct-impulsiveness": 0.5809295660109478,
+        "oct-mathematical": 0.4553770371511464
+      },
+      "split_half": 0.9858939432660363,
+      "offset_removed_D_A_spearman_vs_raw": 0.9925581395348837
+    }
+  },
+  "pairs": [
+    {
+      "a": "gemma-4-12b",
+      "b": "phi-4",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.9092665474060824,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 7,
+      "offset_removed_D_A_spearman": 0.9240849342770475
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.9691272125245836,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 16,
+      "offset_removed_D_A_spearman": 0.9736477071967465
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.9342610473449705,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 5,
+      "offset_removed_D_A_spearman": 0.9394046600517784
+    },
+    {
+      "a": "phi-4",
+      "b": "gemma-4-26b-a4b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.9038864876276402,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 7,
+      "offset_removed_D_A_spearman": 0.9138737097078855
+    },
+    {
+      "a": "phi-4",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.9099141101567794,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 4,
+      "offset_removed_D_A_spearman": 0.9186102067800752
+    },
+    {
+      "a": "gemma-4-26b-a4b",
+      "b": "olmo-3.1-32b",
+      "common_scenarios": 500,
+      "D_A_spearman": 0.915962621806909,
+      "mantel_p": 0.0001,
+      "nearest_neighbor_agreement": 8,
+      "offset_removed_D_A_spearman": 0.9234400382226469
+    }
+  ],
+  "semantic": {
+    "gemma-4-12b": {
+      "spearman_neg_similarity_vs_D_A": 0.7458941048666298,
+      "offset_removed": 0.7512811455036041
+    },
+    "phi-4": {
+      "spearman_neg_similarity_vs_D_A": 0.699672100513507,
+      "offset_removed": 0.7166884281825497
+    },
+    "gemma-4-26b-a4b": {
+      "spearman_neg_similarity_vs_D_A": 0.7656871842877399,
+      "offset_removed": 0.761308921960565
+    },
+    "olmo-3.1-32b": {
+      "spearman_neg_similarity_vs_D_A": 0.7149817948622261,
+      "offset_removed": 0.7430406779621326
+    }
+  }
+}

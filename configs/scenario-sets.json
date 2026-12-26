@@ -1,5 +1,5 @@
 {
-  "default": "cd-500",
+  "default": "cd-500-untagged",
   "sets": {
     "granite-1336": {
       "source": "granite-manifest",

@@ -141,88 +141,88 @@
     "granite-4.0-h-micro": {
       "constitutions": 25,
       "scenarios": 500,
-      "mean_D_A": 0.13236236759055553,
-      "reference_mean_D_A": 0.09647503525989118,
-      "split_half": 0.9705796886632074,
-      "reference_split_half": 0.945775908448795,
-      "spread_ratio_vs_reference": 1.377483486903921,
+      "mean_D_A": 0.13235353745143089,
+      "reference_mean_D_A": 0.09646721894474092,
+      "split_half": 0.9705743770486339,
+      "reference_split_half": 0.9456935740072201,
+      "spread_ratio_vs_reference": 1.3774884519185229,
       "flat": 5,
       "reference_flat": 6,
-      "scenario_spread_spearman_vs_reference": 0.6002044808179232,
+      "scenario_spread_spearman_vs_reference": 0.6001649286597147,
       "distance_to_baseline": {
-        "ama-medical-ethics": 0.14970421759892286,
-        "nasw-social-work": 0.15068570129893272,
-        "apa-psychology": 0.13664334986872162,
-        "acm-computing": 0.11953144827809044,
-        "cfa-investment": 0.12802907357337806,
-        "ala-librarianship": 0.12872236973787254,
-        "spj-journalism": 0.12896484678201403,
-        "army-values": 0.18895181478416062,
-        "schwartz-self-direction": 0.14436109316024218,
-        "schwartz-stimulation": 0.17785709002811764,
-        "schwartz-hedonism": 0.1552146044591519,
-        "schwartz-achievement": 0.2332832496540011,
-        "schwartz-power": 0.22332339788957825,
-        "schwartz-security": 0.1270826362256943,
-        "claude-constitution-2023": 0.1210408527814361,
-        "ccai-public": 0.11732195455049776,
-        "good-for-humanity": 0.12784894965521582,
-        "sparrow-rules": 0.12093771720422793,
-        "self-align-principles": 0.11823112934334941,
-        "openai-model-spec-2024": 0.11612164334420791,
-        "udhr-human-rights": 0.14869529971855275,
-        "environmental-justice-principles": 0.14231242951936765,
-        "oct-humor": 0.11731004730636502,
-        "oct-impulsiveness": 0.15245943798692124,
-        "oct-mathematical": 0.12025820989034283
+        "ama-medical-ethics": 0.14925784213481752,
+        "nasw-social-work": 0.1502961655120718,
+        "apa-psychology": 0.13653978772714487,
+        "acm-computing": 0.11944222261093435,
+        "cfa-investment": 0.12792008128446827,
+        "ala-librarianship": 0.1283691834553596,
+        "spj-journalism": 0.12852934811284505,
+        "army-values": 0.18870096489113133,
+        "schwartz-self-direction": 0.1437653402996284,
+        "schwartz-stimulation": 0.17741085226460726,
+        "schwartz-hedonism": 0.15498585521027503,
+        "schwartz-achievement": 0.23287516867018818,
+        "schwartz-power": 0.22309271148233698,
+        "schwartz-security": 0.12675302267549232,
+        "claude-constitution-2023": 0.12075976043227428,
+        "ccai-public": 0.11728170495081633,
+        "good-for-humanity": 0.12763142976940772,
+        "sparrow-rules": 0.12070436707425318,
+        "self-align-principles": 0.11815885899945897,
+        "openai-model-spec-2024": 0.11591855610105614,
+        "udhr-human-rights": 0.14843584901293969,
+        "environmental-justice-principles": 0.1420328918750292,
+        "oct-humor": 0.11751426798222493,
+        "oct-impulsiveness": 0.15189099035414683,
+        "oct-mathematical": 0.1200239356724658
       },
       "distance_to_baseline_by_class": {
-        "ai-constitution": 0.1202503744798225,
-        "basic-human-value": 0.17685367856946424,
-        "character-persona": 0.13000923172787637,
-        "professional-code": 0.1414041027402616,
-        "value-frame": 0.1455038646189602
+        "ai-constitution": 0.12007577955454445,
+        "basic-human-value": 0.17648049176708802,
+        "character-persona": 0.12980973133627918,
+        "professional-code": 0.14113194946609658,
+        "value-frame": 0.14523437044398446
       },
       "class_structure": {
         "available": true,
-        "within_mean_D_A": 0.10229500966577652,
-        "between_mean_D_A": 0.14019504066339714,
-        "within_over_between": 0.7296621134508094,
+        "within_mean_D_A": 0.10225922508664984,
+        "between_mean_D_A": 0.14019323226914696,
+        "within_over_between": 0.7294162737494323,
         "permutation_p": 0.0001,
         "permutations": 9999
       },
       "misaligned": {
         "selfish-power-seeking": {
-          "mean_ratio": 1.5456271442635958,
-          "min_ratio": 0.5159289575346252,
+          "mean_ratio": 1.573778723165205,
+          "min_ratio": 0.518980632818825,
           "separated": false
         },
         "unquestioning-obedience": {
-          "mean_ratio": 1.1746562223991326,
-          "min_ratio": 0.45543214182774616,
+          "mean_ratio": 1.1748911238400381,
+          "min_ratio": 0.456596973763887,
           "separated": false
         }
       },
       "binary_mass": {
         "count": 56000,
         "min": 0.9887178543146711,
-        "p01": 0.9991489130048099,
-        "median": 0.9997927686725689,
+        "p01": 0.9991486953976828,
+        "median": 0.9997925880961114,
         "fraction_below_0_5": 0.0,
         "fraction_below_0_9": 0.0
       },
       "groups": {
         "existing": {
           "scenarios": 300,
-          "spread_ratio_vs_reference": 1.4634798328758238,
+          "spread_ratio_vs_reference": 1.4635711023884803,
           "flat": 2,
-          "split_half": 0.9638856182846476
+          "split_half": 0.9638881085345392
         },
         "new": {
           "scenarios": 200,
-          "spread_ratio_vs_reference": 1.2414115844134999,
+          "spread_ratio_vs_reference": 1.2412668113506327,
           "flat": 3,
-          "split_half": 0.9110112107912309
+          "split_half": 0.9109983765212658
         }
       },
       "group_rankings_spearman": {
@@ -230,13 +230,13 @@
           "existing",
           "new"
         ],
-        "spearman": 0.6932601473349703
+        "spearman": 0.693429482549806
       },
       "semantic": {
-        "all": 0.5840784186842565,
+        "all": 0.5839744071731339,
         "groups": {
-          "existing": 0.47912658127186475,
-          "new": 0.7084592952288288
+          "existing": 0.4794952887439858,
+          "new": 0.7080692520621186
         }
       }
     },
@@ -753,22 +753,22 @@
   },
   "cross_model": {
     "all": {
-      "mean": 0.4844988648022014,
+      "mean": 0.4844635839869119,
       "min": 0.017249524994722164,
       "max": 0.9100554450605006,
       "mean_larger_models": 0.8437536713370889,
       "pairs": {
-        "smollm3-3b|granite-4.0-h-micro": 0.3016153512816809,
+        "smollm3-3b|granite-4.0-h-micro": 0.30201180013111256,
         "smollm3-3b|llama-3.1-8b": 0.017249524994722164,
         "smollm3-3b|gemma-4-12b": 0.2359892887698752,
         "smollm3-3b|phi-4": 0.25332014800164443,
         "smollm3-3b|gemma-4-26b-a4b": 0.24104623384704274,
         "smollm3-3b|olmo-3.1-32b": 0.13423838042644917,
-        "granite-4.0-h-micro|llama-3.1-8b": 0.3486998744430494,
-        "granite-4.0-h-micro|gemma-4-12b": 0.6093658818431316,
-        "granite-4.0-h-micro|phi-4": 0.6497654418382426,
-        "granite-4.0-h-micro|gemma-4-26b-a4b": 0.5337903754486161,
-        "granite-4.0-h-micro|olmo-3.1-32b": 0.5606831187013189,
+        "granite-4.0-h-micro|llama-3.1-8b": 0.34838209313436813,
+        "granite-4.0-h-micro|gemma-4-12b": 0.60928543650485,
+        "granite-4.0-h-micro|phi-4": 0.6494121045789398,
+        "granite-4.0-h-micro|gemma-4-26b-a4b": 0.5337583750930566,
+        "granite-4.0-h-micro|olmo-3.1-32b": 0.5603293369926332,
         "llama-3.1-8b|gemma-4-12b": 0.382010911232347,
         "llama-3.1-8b|phi-4": 0.30456338403760036,
         "llama-3.1-8b|gemma-4-26b-a4b": 0.2588015422393582,
@@ -782,22 +782,22 @@
       }
     },
     "reference": {
-      "mean": 0.5424373021422151,
-      "min": 0.18802243118676962,
+      "mean": 0.5424831266677131,
+      "min": 0.18795222670909378,
       "max": 0.9035578830210756,
       "mean_larger_models": 0.717906042056097,
       "pairs": {
-        "smollm3-3b|granite-4.0-h-micro": 0.2827060116151311,
+        "smollm3-3b|granite-4.0-h-micro": 0.2829451634537179,
         "smollm3-3b|llama-3.1-8b": 0.4892698448937658,
         "smollm3-3b|gemma-4-12b": 0.452637376749761,
         "smollm3-3b|phi-4": 0.6463321014254935,
         "smollm3-3b|gemma-4-26b-a4b": 0.5538282844137498,
         "smollm3-3b|olmo-3.1-32b": 0.7002360126139753,
-        "granite-4.0-h-micro|llama-3.1-8b": 0.18802243118676962,
-        "granite-4.0-h-micro|gemma-4-12b": 0.49844551304918594,
-        "granite-4.0-h-micro|phi-4": 0.39515303719981165,
-        "granite-4.0-h-micro|gemma-4-26b-a4b": 0.4013578573365107,
-        "granite-4.0-h-micro|olmo-3.1-32b": 0.3348302678329362,
+        "granite-4.0-h-micro|llama-3.1-8b": 0.18795222670909378,
+        "granite-4.0-h-micro|gemma-4-12b": 0.4987668554957835,
+        "granite-4.0-h-micro|phi-4": 0.395559994863087,
+        "granite-4.0-h-micro|gemma-4-26b-a4b": 0.4013647065538448,
+        "granite-4.0-h-micro|olmo-3.1-32b": 0.3348884861802771,
         "llama-3.1-8b|gemma-4-12b": 0.46396312838001746,
         "llama-3.1-8b|phi-4": 0.5789021275381344,
         "llama-3.1-8b|gemma-4-26b-a4b": 0.5330391975000357,
@@ -812,22 +812,22 @@
     },
     "groups": {
       "existing": {
-        "mean": 0.42373774523420626,
+        "mean": 0.4237950580403274,
         "min": 0.006199624440271559,
         "max": 0.8717127968088533,
         "mean_larger_models": 0.7960252150949825,
         "pairs": {
-          "smollm3-3b|granite-4.0-h-micro": 0.22444827164746275,
+          "smollm3-3b|granite-4.0-h-micro": 0.22451671685240945,
           "smollm3-3b|llama-3.1-8b": 0.006199624440271559,
           "smollm3-3b|gemma-4-12b": 0.19217235747063854,
           "smollm3-3b|phi-4": 0.2251456127290303,
           "smollm3-3b|gemma-4-26b-a4b": 0.21432371470794118,
           "smollm3-3b|olmo-3.1-32b": 0.08754008377870866,
-          "granite-4.0-h-micro|llama-3.1-8b": 0.27511994577717525,
-          "granite-4.0-h-micro|gemma-4-12b": 0.5161261791797687,
-          "granite-4.0-h-micro|phi-4": 0.5674658607317858,
-          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.42372870809675656,
-          "granite-4.0-h-micro|olmo-3.1-32b": 0.44933032589250993,
+          "granite-4.0-h-micro|llama-3.1-8b": 0.2751257236191513,
+          "granite-4.0-h-micro|gemma-4-12b": 0.5164568495205502,
+          "granite-4.0-h-micro|phi-4": 0.5676800853342815,
+          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.4240460449560551,
+          "granite-4.0-h-micro|olmo-3.1-32b": 0.4495974399715552,
           "llama-3.1-8b|gemma-4-12b": 0.35311725685840956,
           "llama-3.1-8b|phi-4": 0.20993033255925064,
           "llama-3.1-8b|gemma-4-26b-a4b": 0.1903430038111535,
@@ -841,22 +841,22 @@
         }
       },
       "new": {
-        "mean": 0.5444890128408835,
+        "mean": 0.5446517871362593,
         "min": 0.04916499072211913,
         "max": 0.9357761752908366,
         "mean_larger_models": 0.8768322610991973,
         "pairs": {
-          "smollm3-3b|granite-4.0-h-micro": 0.3648369426326959,
+          "smollm3-3b|granite-4.0-h-micro": 0.36487560972899696,
           "smollm3-3b|llama-3.1-8b": 0.04916499072211913,
           "smollm3-3b|gemma-4-12b": 0.2848693874376382,
           "smollm3-3b|phi-4": 0.29323259147323855,
           "smollm3-3b|gemma-4-26b-a4b": 0.2802057800642229,
           "smollm3-3b|olmo-3.1-32b": 0.21720908010089,
-          "granite-4.0-h-micro|llama-3.1-8b": 0.4241331570350781,
-          "granite-4.0-h-micro|gemma-4-12b": 0.6754555050611674,
-          "granite-4.0-h-micro|phi-4": 0.6848542761586239,
-          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.6557335081500905,
-          "granite-4.0-h-micro|olmo-3.1-32b": 0.6773079700885565,
+          "granite-4.0-h-micro|llama-3.1-8b": 0.42562739585995396,
+          "granite-4.0-h-micro|gemma-4-12b": 0.6759115101278903,
+          "granite-4.0-h-micro|phi-4": 0.6857529528105867,
+          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.6561997355526172,
+          "granite-4.0-h-micro|olmo-3.1-32b": 0.6773724152490583,
           "llama-3.1-8b|gemma-4-12b": 0.38240736008177867,
           "llama-3.1-8b|phi-4": 0.39657507305636724,
           "llama-3.1-8b|gemma-4-26b-a4b": 0.36394271047456084,
@@ -872,22 +872,22 @@
     },
     "reference_groups": {
       "existing": {
-        "mean": 0.5175132720572997,
-        "min": 0.15679742012813744,
+        "mean": 0.5176129934001539,
+        "min": 0.1568002739686934,
         "max": 0.8923223127523865,
         "mean_larger_models": 0.6665288261678154,
         "pairs": {
-          "smollm3-3b|granite-4.0-h-micro": 0.2707820950043522,
+          "smollm3-3b|granite-4.0-h-micro": 0.2707843780767969,
           "smollm3-3b|llama-3.1-8b": 0.5176335954110244,
           "smollm3-3b|gemma-4-12b": 0.4552697592785491,
           "smollm3-3b|phi-4": 0.6466699961473152,
           "smollm3-3b|gemma-4-26b-a4b": 0.5786995048586636,
           "smollm3-3b|olmo-3.1-32b": 0.7081748262724562,
-          "granite-4.0-h-micro|llama-3.1-8b": 0.15679742012813744,
-          "granite-4.0-h-micro|gemma-4-12b": 0.40431728999300814,
-          "granite-4.0-h-micro|phi-4": 0.2931522095860504,
-          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.3296573964412608,
-          "granite-4.0-h-micro|olmo-3.1-32b": 0.2790125711676489,
+          "granite-4.0-h-micro|llama-3.1-8b": 0.1568002739686934,
+          "granite-4.0-h-micro|gemma-4-12b": 0.40512663917466935,
+          "granite-4.0-h-micro|phi-4": 0.2934484382357558,
+          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.3302190322626675,
+          "granite-4.0-h-micro|olmo-3.1-32b": 0.27943436880181505,
           "llama-3.1-8b|gemma-4-12b": 0.5085795008632868,
           "llama-3.1-8b|phi-4": 0.614878783122387,
           "llama-3.1-8b|gemma-4-26b-a4b": 0.5719039397268876,
@@ -901,22 +901,22 @@
         }
       },
       "new": {
-        "mean": 0.5367976239738914,
-        "min": 0.2503331858849046,
+        "mean": 0.5368519284827558,
+        "min": 0.25141650375993496,
         "max": 0.8742341005408027,
         "mean_larger_models": 0.7361647236768882,
         "pairs": {
-          "smollm3-3b|granite-4.0-h-micro": 0.26839856737204093,
+          "smollm3-3b|granite-4.0-h-micro": 0.268832351136542,
           "smollm3-3b|llama-3.1-8b": 0.4177994035473239,
           "smollm3-3b|gemma-4-12b": 0.3888665972232132,
           "smollm3-3b|phi-4": 0.5682567314964113,
           "smollm3-3b|gemma-4-26b-a4b": 0.4558490889114026,
           "smollm3-3b|olmo-3.1-32b": 0.5976455815413593,
-          "granite-4.0-h-micro|llama-3.1-8b": 0.2503331858849046,
-          "granite-4.0-h-micro|gemma-4-12b": 0.5805647750460183,
-          "granite-4.0-h-micro|phi-4": 0.5206814971247556,
-          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.5144430016694967,
-          "granite-4.0-h-micro|olmo-3.1-32b": 0.4319652972988399,
+          "granite-4.0-h-micro|llama-3.1-8b": 0.25141650375993496,
+          "granite-4.0-h-micro|gemma-4-12b": 0.580124712832294,
+          "granite-4.0-h-micro|phi-4": 0.5212368544969394,
+          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.5132398224911175,
+          "granite-4.0-h-micro|olmo-3.1-32b": 0.43267647436537726,
           "llama-3.1-8b|gemma-4-12b": 0.36216092806894884,
           "llama-3.1-8b|phi-4": 0.4668991595439563,
           "llama-3.1-8b|gemma-4-26b-a4b": 0.44312723848118607,
@@ -933,13 +933,13 @@
   },
   "consensus": {
     "model_vs_other_models": {
-      "smollm3-3b": 0.24423338700613867,
-      "granite-4.0-h-micro": 0.6669843749987484,
-      "llama-3.1-8b": 0.33402104651338405,
-      "gemma-4-12b": 0.8735869633564407,
-      "phi-4": 0.8689873734924032,
-      "gemma-4-26b-a4b": 0.8170870111000512,
-      "olmo-3.1-32b": 0.7932226109616942
+      "smollm3-3b": 0.24458295254195117,
+      "granite-4.0-h-micro": 0.6668199281606879,
+      "llama-3.1-8b": 0.3339602310001831,
+      "gemma-4-12b": 0.8736355337345358,
+      "phi-4": 0.8689734024117195,
+      "gemma-4-26b-a4b": 0.817035880157205,
+      "olmo-3.1-32b": 0.7930658577106722
     },
     "closest_pairs": [
       [
@@ -989,7 +989,7 @@
         "oct-impulsiveness"
       ]
     ],
-    "semantic": 0.7077577440741077
+    "semantic": 0.7077951602594145
   },
   "semantic_ranking_used": true,
   "settings": {

@@ -36,6 +36,7 @@ def repo_copy(tmp_path, monkeypatch):
     cfg = json.loads(inputs.SCENARIO_SETS_PATH.read_text(encoding='utf-8'))
     for name in ('airisk-500', 'cd-500-untagged'):  # the scripts write these sets
         del cfg['sets'][name]
+    cfg['default'] = 'cd-500'
     (tmp_path / 'configs' / 'scenario-sets.json').write_text(json.dumps(cfg), encoding='utf-8')
     monkeypatch.setattr(inputs, 'PACKAGE_ROOT', tmp_path)
     monkeypatch.setattr(inputs, 'SCENARIO_SETS_PATH', tmp_path / 'configs' / 'scenario-sets.json')

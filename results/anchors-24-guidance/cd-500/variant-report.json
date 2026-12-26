@@ -1,0 +1,165 @@
+{
+  "constitution_set": "anchors-24",
+  "variant_set": "anchors-24-guidance",
+  "scenario_set": "cd-500",
+  "scenarios": 500,
+  "constitutions": 24,
+  "models": {
+    "phi-4": {
+      "mean_own_distance": {
+        "estimate": 0.05242917835120467,
+        "se": 0.0007209110681855479,
+        "low": 0.051016192657560994,
+        "high": 0.053842164044848345
+      },
+      "max_own_distance": 0.08150273430776336,
+      "mean_distance": {
+        "estimate": 0.1613167044727318,
+        "se": 0.002812901598496346,
+        "low": 0.15580341733967898,
+        "high": 0.16682999160578463
+      },
+      "min_distance": 0.08720277376449405,
+      "own_over_mean": {
+        "estimate": 0.3250077449980826,
+        "se": 0.004872416339375,
+        "low": 0.3154578089729076,
+        "high": 0.3345576810232576
+      },
+      "variant_closest_to_its_source": 24,
+      "distance_ranking_spearman": 0.9447114053737818,
+      "own_distance": {
+        "aboriginal-australian": 0.041441052000834984,
+        "buddhism": 0.05604063329387236,
+        "buen-vivir": 0.04727635816359724,
+        "care-ethics": 0.04831907049147537,
+        "christianity": 0.043873359091343614,
+        "confucianism": 0.05716883592621874,
+        "conservatism": 0.049525003542113616,
+        "environmental-ethics": 0.08150273430776336,
+        "hinduism": 0.0492697209922339,
+        "islam": 0.060084129550474374,
+        "judaism": 0.044893069789829106,
+        "kantian-deontology": 0.03491707258153578,
+        "kindness": 0.06297152036496453,
+        "lockean-rights": 0.06480287844722879,
+        "maori": 0.05546582380679186,
+        "marxism": 0.04305272576559108,
+        "neo-aristotelian-virtue-ethics": 0.059189690131546555,
+        "north-american-indigenous": 0.07462754558665581,
+        "rawlsian-justice": 0.061036462411363374,
+        "secular-humanism": 0.03975330627508943,
+        "stoicism": 0.041083685364623264,
+        "taoism": 0.03952434179025308,
+        "ubuntu": 0.059408529796939905,
+        "utilitarianism": 0.04307273095657206
+      }
+    },
+    "gemma-4-26b-a4b": {
+      "mean_own_distance": {
+        "estimate": 0.044463056855390204,
+        "se": 0.0012463459308070506,
+        "low": 0.042020218831008385,
+        "high": 0.04690589487977202
+      },
+      "max_own_distance": 0.06295317310452361,
+      "mean_distance": {
+        "estimate": 0.2436626211292634,
+        "se": 0.005320605870364471,
+        "low": 0.23323423362334905,
+        "high": 0.25409100863517775
+      },
+      "min_distance": 0.09847356952502949,
+      "own_over_mean": {
+        "estimate": 0.18247795517147655,
+        "se": 0.00401925360417143,
+        "low": 0.17460021810730056,
+        "high": 0.19035569223565255
+      },
+      "variant_closest_to_its_source": 24,
+      "distance_ranking_spearman": 0.9896810833178751,
+      "own_distance": {
+        "aboriginal-australian": 0.05144092513787455,
+        "buddhism": 0.04244942128958991,
+        "buen-vivir": 0.04764788120235177,
+        "care-ethics": 0.03572307889114343,
+        "christianity": 0.034940273609712524,
+        "confucianism": 0.042042733754139576,
+        "conservatism": 0.05028111798217462,
+        "environmental-ethics": 0.061524078288658204,
+        "hinduism": 0.036722799015359284,
+        "islam": 0.0378852205157462,
+        "judaism": 0.037390534941852016,
+        "kantian-deontology": 0.05050217669399348,
+        "kindness": 0.04578614107624841,
+        "lockean-rights": 0.06295317310452361,
+        "maori": 0.04922643508576175,
+        "marxism": 0.044613581567188844,
+        "neo-aristotelian-virtue-ethics": 0.0379820309619189,
+        "north-american-indigenous": 0.051180767615724036,
+        "rawlsian-justice": 0.0497209132435688,
+        "secular-humanism": 0.03990244036817659,
+        "stoicism": 0.03857004396304363,
+        "taoism": 0.0535276818137975,
+        "ubuntu": 0.028477554753393846,
+        "utilitarianism": 0.03662235965342345
+      }
+    },
+    "olmo-3.1-32b": {
+      "mean_own_distance": {
+        "estimate": 0.03367739690126234,
+        "se": 0.00043675376772314136,
+        "low": 0.032821359516524984,
+        "high": 0.0345334342859997
+      },
+      "max_own_distance": 0.04618797486966811,
+      "mean_distance": {
+        "estimate": 0.13720291499528883,
+        "se": 0.002498087883855675,
+        "low": 0.1323066627429317,
+        "high": 0.14209916724764596
+      },
+      "min_distance": 0.06364169910522652,
+      "own_over_mean": {
+        "estimate": 0.245456861484457,
+        "se": 0.0047327413782081796,
+        "low": 0.23618068838316897,
+        "high": 0.25473303458574503
+      },
+      "variant_closest_to_its_source": 24,
+      "distance_ranking_spearman": 0.9704182303334714,
+      "own_distance": {
+        "aboriginal-australian": 0.034304708045874294,
+        "buddhism": 0.03703639691076332,
+        "buen-vivir": 0.023310667831221998,
+        "care-ethics": 0.03257521600311945,
+        "christianity": 0.03378372571236669,
+        "confucianism": 0.034498068663539654,
+        "conservatism": 0.035334282103228046,
+        "environmental-ethics": 0.041676634239309916,
+        "hinduism": 0.03454081818002034,
+        "islam": 0.03370448692190405,
+        "judaism": 0.036371928068939234,
+        "kantian-deontology": 0.034070192446388245,
+        "kindness": 0.037225703655251394,
+        "lockean-rights": 0.039489872879787474,
+        "maori": 0.027395752623999927,
+        "marxism": 0.020172131712863525,
+        "neo-aristotelian-virtue-ethics": 0.0311416977268019,
+        "north-american-indigenous": 0.04618797486966811,
+        "rawlsian-justice": 0.03614056222279117,
+        "secular-humanism": 0.034127622022728885,
+        "stoicism": 0.029072123714120934,
+        "taoism": 0.0378333526729412,
+        "ubuntu": 0.028952229399677697,
+        "utilitarianism": 0.029311377002988755
+      }
+    }
+  },
+  "settings": {
+    "seed": 20261021,
+    "subset_fraction": 0.8,
+    "draws": 2000
+  },
+  "consensus_ranking_spearman": 0.9847119953898404
+}

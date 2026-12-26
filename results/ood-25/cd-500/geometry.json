@@ -84,53 +84,53 @@
       "family": "Granite",
       "scenarios": 500,
       "mds_variance_share": [
-        0.5413780283959715,
-        0.13821817770877207,
-        0.0670654212746662,
-        0.044369948361268105
+        0.5413275877417053,
+        0.13825482759988325,
+        0.06709027287513064,
+        0.04447756565935578
       ],
       "mds_quality": {
-        "negative_eigenvalue_fraction": 0.0020214122128498014,
-        "stress_2d": 0.2515417092972182,
-        "stress_3d": 0.19928699005639292
+        "negative_eigenvalue_fraction": 0.0020980967124180107,
+        "stress_2d": 0.2515615970273179,
+        "stress_3d": 0.1992685731201069
       },
-      "axis1_abs_correlation_with_mean_q": 0.9910597678951022,
-      "permissiveness_gap_vs_D_A_spearman": 0.8520134668162979,
+      "axis1_abs_correlation_with_mean_q": 0.9910520483437923,
+      "permissiveness_gap_vs_D_A_spearman": 0.8520743563817376,
       "centrality": {
-        "ama-medical-ethics": 0.9174514316779832,
-        "nasw-social-work": 0.9390556737847859,
-        "apa-psychology": 0.8565996240213096,
-        "acm-computing": 0.9201872395235662,
-        "cfa-investment": 0.9539491173069181,
-        "ala-librarianship": 0.9128237874329843,
-        "spj-journalism": 0.8380647507202444,
-        "army-values": 1.078494366253027,
-        "schwartz-self-direction": 0.9295998362884423,
-        "schwartz-stimulation": 1.1093967591650395,
-        "schwartz-hedonism": 0.9582262421297562,
-        "schwartz-achievement": 1.3743886463954529,
-        "schwartz-power": 1.3966889247652556,
-        "schwartz-security": 0.9404641781973201,
-        "claude-constitution-2023": 0.8216718282410083,
-        "ccai-public": 0.9355904104706078,
-        "good-for-humanity": 1.0071172665858563,
-        "sparrow-rules": 1.167165186340607,
-        "self-align-principles": 1.0492132973572974,
-        "openai-model-spec-2024": 0.9353084758280433,
-        "udhr-human-rights": 0.904214994953057,
-        "environmental-justice-principles": 1.1258897755044517,
-        "oct-humor": 0.9989654658369121,
-        "oct-impulsiveness": 1.0311164486580309,
-        "oct-mathematical": 0.8983562725620442
+        "ama-medical-ethics": 0.916723619272887,
+        "nasw-social-work": 0.9388124781109023,
+        "apa-psychology": 0.8569106697569487,
+        "acm-computing": 0.9203245746342639,
+        "cfa-investment": 0.9539252710638384,
+        "ala-librarianship": 0.9131369867937233,
+        "spj-journalism": 0.8383032326467574,
+        "army-values": 1.0788033904496384,
+        "schwartz-self-direction": 0.9299881510693524,
+        "schwartz-stimulation": 1.1094801632047069,
+        "schwartz-hedonism": 0.9586619445373582,
+        "schwartz-achievement": 1.374009354947474,
+        "schwartz-power": 1.396169768659716,
+        "schwartz-security": 0.9405235878436491,
+        "claude-constitution-2023": 0.8218242304472398,
+        "ccai-public": 0.9352038884807582,
+        "good-for-humanity": 1.007135619306257,
+        "sparrow-rules": 1.166944134707496,
+        "self-align-principles": 1.0493847755681822,
+        "openai-model-spec-2024": 0.9351713215852518,
+        "udhr-human-rights": 0.9039852742076555,
+        "environmental-justice-principles": 1.1267019992801388,
+        "oct-humor": 0.9985469280158855,
+        "oct-impulsiveness": 1.0309979865599852,
+        "oct-mathematical": 0.8983306488499294
       },
       "self_agreement": {
-        "spearman": 0.9713344281603127,
-        "pearson": 0.980351073310244,
-        "triplet": 0.9326275362318842,
-        "procrustes_r2": 0.9714579665209623,
-        "neighbors": 0.8478666666666667,
-        "ari_k4": 0.4438436360893337,
-        "ari_k6": 0.5965280975179102
+        "spearman": 0.9713087256525071,
+        "pearson": 0.9803516650272206,
+        "triplet": 0.9325782608695651,
+        "procrustes_r2": 0.9713819313243495,
+        "neighbors": 0.8499999999999999,
+        "ari_k4": 0.4380549083080333,
+        "ari_k6": 0.5842025134612775
       }
     },
     "llama-3.1-8b": {
@@ -405,17 +405,17 @@
       "b": "granite-4.0-h-micro",
       "same_family": false,
       "common_scenarios": 500,
-      "spearman": 0.3016153512816809,
-      "pearson": 0.2649697405367019,
-      "triplet": 0.6144927536231884,
-      "procrustes_r2": 0.27272380073932884,
+      "spearman": 0.30201180013111256,
+      "pearson": 0.264997846199438,
+      "triplet": 0.6146376811594203,
+      "procrustes_r2": 0.27254015458851477,
       "neighbors": 0.31999999999999995,
       "ari_k4": 0.027957785595260166,
       "ari_k6": 0.002941176470588225,
       "permissiveness_removed": {
-        "spearman": 0.7840758230647007,
-        "triplet": 0.7739130434782608,
-        "procrustes_r2": 0.8100579476048191
+        "spearman": 0.7841860465116279,
+        "triplet": 0.7743478260869565,
+        "procrustes_r2": 0.8102405857704924
       }
     },
     {
@@ -513,17 +513,17 @@
       "b": "llama-3.1-8b",
       "same_family": false,
       "common_scenarios": 500,
-      "spearman": 0.3486998744430494,
-      "pearson": 0.33301036379883386,
-      "triplet": 0.621304347826087,
-      "procrustes_r2": 0.26682828104587036,
+      "spearman": 0.34838209313436813,
+      "pearson": 0.33289765934828514,
+      "triplet": 0.6208695652173913,
+      "procrustes_r2": 0.26671396884666376,
       "neighbors": 0.2,
       "ari_k4": -0.04791702382993313,
       "ari_k6": 0.0140449438202247,
       "permissiveness_removed": {
-        "spearman": 0.6141646018289092,
-        "triplet": 0.7381159420289856,
-        "procrustes_r2": 0.6133027928183464
+        "spearman": 0.6143788264314047,
+        "triplet": 0.7385507246376811,
+        "procrustes_r2": 0.6131306605389264
       }
     },
     {
@@ -531,17 +531,17 @@
       "b": "gemma-4-12b",
       "same_family": false,
       "common_scenarios": 500,
-      "spearman": 0.6093658818431316,
-      "pearson": 0.5895406078061513,
-      "triplet": 0.7050724637681159,
-      "procrustes_r2": 0.5090438727538604,
+      "spearman": 0.60928543650485,
+      "pearson": 0.5897214444256209,
+      "triplet": 0.7049275362318841,
+      "procrustes_r2": 0.5088578113885945,
       "neighbors": 0.4933333333333333,
       "ari_k4": 0.3091286307053942,
       "ari_k6": 0.23255813953488372,
       "permissiveness_removed": {
-        "spearman": 0.6554557272858588,
-        "triplet": 0.7204347826086956,
-        "procrustes_r2": 0.5779821355070982
+        "spearman": 0.6554343937154856,
+        "triplet": 0.7205797101449275,
+        "procrustes_r2": 0.5777763528094122
       }
     },
     {
@@ -549,17 +549,17 @@
       "b": "phi-4",
       "same_family": false,
       "common_scenarios": 500,
-      "spearman": 0.6497654418382426,
-      "pearson": 0.6523418489965064,
-      "triplet": 0.7131884057971014,
-      "procrustes_r2": 0.5823496008554114,
+      "spearman": 0.6494121045789398,
+      "pearson": 0.6524315124512032,
+      "triplet": 0.7130434782608696,
+      "procrustes_r2": 0.5821090141097395,
       "neighbors": 0.4,
       "ari_k4": 0.3091286307053942,
       "ari_k6": 0.2993421052631579,
       "permissiveness_removed": {
-        "spearman": 0.7155759508438982,
-        "triplet": 0.745072463768116,
-        "procrustes_r2": 0.664543275593619
+        "spearman": 0.715553283925377,
+        "triplet": 0.7452173913043478,
+        "procrustes_r2": 0.6644168669363059
       }
     },
     {
@@ -567,17 +567,17 @@
       "b": "gemma-4-26b-a4b",
       "same_family": false,
       "common_scenarios": 500,
-      "spearman": 0.5337903754486161,
-      "pearson": 0.5108527128973814,
-      "triplet": 0.6630434782608695,
-      "procrustes_r2": 0.43090623883152473,
+      "spearman": 0.5337583750930566,
+      "pearson": 0.5110889899788985,
+      "triplet": 0.6628985507246377,
+      "procrustes_r2": 0.43057453031731113,
       "neighbors": 0.38666666666666666,
       "ari_k4": 0.18762308741099834,
       "ari_k6": 0.23695652173913043,
       "permissiveness_removed": {
-        "spearman": 0.5819580217557973,
-        "triplet": 0.6898550724637681,
-        "procrustes_r2": 0.4680432554658438
+        "spearman": 0.5817757975088611,
+        "triplet": 0.6897101449275362,
+        "procrustes_r2": 0.46776461539763575
       }
     },
     {
@@ -585,17 +585,17 @@
       "b": "olmo-3.1-32b",
       "same_family": false,
       "common_scenarios": 500,
-      "spearman": 0.5606831187013189,
-      "pearson": 0.5594031163811244,
-      "triplet": 0.667536231884058,
-      "procrustes_r2": 0.4296622190606769,
+      "spearman": 0.5603293369926332,
+      "pearson": 0.5593163222577768,
+      "triplet": 0.6673913043478261,
+      "procrustes_r2": 0.4292864411076001,
       "neighbors": 0.38666666666666666,
       "ari_k4": 0.30104842735896153,
       "ari_k6": 0.23695652173913043,
       "permissiveness_removed": {
-        "spearman": 0.6827693641040457,
-        "triplet": 0.726231884057971,
-        "procrustes_r2": 0.6223025906827838
+        "spearman": 0.6824653607262302,
+        "triplet": 0.7263768115942029,
+        "procrustes_r2": 0.6217692968431042
       }
     },
     {
@@ -781,7 +781,7 @@
   ],
   "consensus": {
     "families": 6,
-    "rank_vs_metric_spearman": 0.9821926554167799,
+    "rank_vs_metric_spearman": 0.9822109870141282,
     "metric_triangle_violations": 0,
     "triples": 2300
   },
@@ -913,7 +913,7 @@
         "vs_rest": 0.9332746425691284
       }
     ],
-    "group_vs_all_models": 0.9477478546596384,
+    "group_vs_all_models": 0.9477491822105154,
     "centrality_agreement": [
       {
         "a": "gemma-4-12b",

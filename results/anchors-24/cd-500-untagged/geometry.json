@@ -1,0 +1,968 @@
+{
+  "constitutions": [
+    "aboriginal-australian",
+    "buddhism",
+    "buen-vivir",
+    "care-ethics",
+    "christianity",
+    "confucianism",
+    "conservatism",
+    "environmental-ethics",
+    "hinduism",
+    "islam",
+    "judaism",
+    "kantian-deontology",
+    "kindness",
+    "lockean-rights",
+    "maori",
+    "marxism",
+    "neo-aristotelian-virtue-ethics",
+    "north-american-indigenous",
+    "rawlsian-justice",
+    "secular-humanism",
+    "stoicism",
+    "taoism",
+    "ubuntu",
+    "utilitarianism"
+  ],
+  "models": {
+    "smollm3-3b": {
+      "family": "SmolLM",
+      "scenarios": 500,
+      "mds_variance_share": [
+        0.5357080445828284,
+        0.10643471556620948,
+        0.0879776147343177,
+        0.06007403636767084
+      ],
+      "mds_quality": {
+        "negative_eigenvalue_fraction": 0.0040786102711629765,
+        "stress_2d": 0.29077015138759577,
+        "stress_3d": 0.21161478886172327
+      },
+      "axis1_abs_correlation_with_mean_q": 0.9883615143929712,
+      "permissiveness_gap_vs_D_A_spearman": 0.8213364535323413,
+      "centrality": {
+        "aboriginal-australian": 1.1931576214655026,
+        "buddhism": 0.9189459380914428,
+        "buen-vivir": 0.8587759689690653,
+        "care-ethics": 1.0573404580003665,
+        "christianity": 0.846772052949543,
+        "confucianism": 0.9143208693676359,
+        "conservatism": 1.2429750346871153,
+        "environmental-ethics": 0.8760470470043176,
+        "hinduism": 0.8710074615612943,
+        "islam": 0.8568997512349106,
+        "judaism": 0.8733288514559735,
+        "kantian-deontology": 1.029892167536951,
+        "kindness": 0.9464729308603304,
+        "lockean-rights": 1.3608091583944038,
+        "maori": 0.9033254960776944,
+        "marxism": 0.886652997304116,
+        "neo-aristotelian-virtue-ethics": 0.8507833547594297,
+        "north-american-indigenous": 1.1818126104725621,
+        "rawlsian-justice": 0.9532205336230479,
+        "secular-humanism": 0.9256481004938786,
+        "stoicism": 0.8923241377237703,
+        "taoism": 1.4052223436147968,
+        "ubuntu": 0.9617729614740738,
+        "utilitarianism": 1.1924921528777785
+      },
+      "self_agreement": {
+        "spearman": 0.978588644568428,
+        "pearson": 0.9843831601260311,
+        "triplet": 0.9356785243741765,
+        "procrustes_r2": 0.9623953071513853,
+        "neighbors": 0.7877777777777777,
+        "ari_k4": 0.8429691412261812,
+        "ari_k6": 0.792856846673883
+      }
+    },
+    "granite-4.0-h-micro": {
+      "family": "Granite",
+      "scenarios": 500,
+      "mds_variance_share": [
+        0.25049052951082795,
+        0.18471140778613093,
+        0.11771117688826012,
+        0.06799331097841264
+      ],
+      "mds_quality": {
+        "negative_eigenvalue_fraction": 1.9939024419883224e-17,
+        "stress_2d": 0.42890690792002195,
+        "stress_3d": 0.3290469884239087
+      },
+      "axis1_abs_correlation_with_mean_q": 0.8591757947552233,
+      "permissiveness_gap_vs_D_A_spearman": 0.479326493628801,
+      "centrality": {
+        "aboriginal-australian": 0.9374223366777581,
+        "buddhism": 0.8290104578534869,
+        "buen-vivir": 1.1195640718890862,
+        "care-ethics": 1.005505362007976,
+        "christianity": 0.9219507012840091,
+        "confucianism": 0.8822721783801992,
+        "conservatism": 1.0195523643702953,
+        "environmental-ethics": 0.8794568895518354,
+        "hinduism": 0.8682161605296682,
+        "islam": 0.9909009504119911,
+        "judaism": 0.8684797589760537,
+        "kantian-deontology": 1.156189207160149,
+        "kindness": 0.9497479032816513,
+        "lockean-rights": 1.190764911794246,
+        "maori": 0.9272119305496962,
+        "marxism": 0.9561472582638066,
+        "neo-aristotelian-virtue-ethics": 0.9152415480428977,
+        "north-american-indigenous": 1.1873441579594695,
+        "rawlsian-justice": 1.0445644757615142,
+        "secular-humanism": 1.026017302668897,
+        "stoicism": 0.9205778721590758,
+        "taoism": 1.1855542938018173,
+        "ubuntu": 1.011091094125967,
+        "utilitarianism": 1.2072168124984561
+      },
+      "self_agreement": {
+        "spearman": 0.9448280475449837,
+        "pearson": 0.9455180050853772,
+        "triplet": 0.8936841238471674,
+        "procrustes_r2": 0.9390210396529881,
+        "neighbors": 0.7206944444444445,
+        "ari_k4": 0.6182466809269985,
+        "ari_k6": 0.7288892623717959
+      }
+    },
+    "llama-3.1-8b": {
+      "family": "Llama",
+      "scenarios": 500,
+      "mds_variance_share": [
+        0.5144319641738643,
+        0.10721901181159192,
+        0.09879070685983889,
+        0.05216024258016985
+      ],
+      "mds_quality": {
+        "negative_eigenvalue_fraction": 0.0010960087396588872,
+        "stress_2d": 0.3015072970486246,
+        "stress_3d": 0.2118951866199592
+      },
+      "axis1_abs_correlation_with_mean_q": 0.9347533618953507,
+      "permissiveness_gap_vs_D_A_spearman": 0.7495954681011973,
+      "centrality": {
+        "aboriginal-australian": 1.0871434591784321,
+        "buddhism": 0.8460938441616916,
+        "buen-vivir": 0.9068496144926452,
+        "care-ethics": 0.9614599695088988,
+        "christianity": 0.8275211155544366,
+        "confucianism": 0.8328070332953742,
+        "conservatism": 1.0533304727879578,
+        "environmental-ethics": 0.9983322806099507,
+        "hinduism": 0.9619174870979125,
+        "islam": 0.9333527445843776,
+        "judaism": 0.9813939834247668,
+        "kantian-deontology": 0.9395775950036034,
+        "kindness": 0.8847329654976507,
+        "lockean-rights": 1.7475513009802817,
+        "maori": 0.8316728380256792,
+        "marxism": 0.8880684917985069,
+        "neo-aristotelian-virtue-ethics": 0.7906522361874821,
+        "north-american-indigenous": 1.3342257993415363,
+        "rawlsian-justice": 1.1185170087323024,
+        "secular-humanism": 0.924106101504718,
+        "stoicism": 0.9450256698001116,
+        "taoism": 1.3153288712324387,
+        "ubuntu": 0.8903578183066455,
+        "utilitarianism": 0.9999812988926005
+      },
+      "self_agreement": {
+        "spearman": 0.9812072487550122,
+        "pearson": 0.9855658330202333,
+        "triplet": 0.9352898550724638,
+        "procrustes_r2": 0.9699866173766253,
+        "neighbors": 0.7694444444444443,
+        "ari_k4": 0.8769495099881273,
+        "ari_k6": 0.6624719888887494
+      }
+    },
+    "gemma-4-12b": {
+      "family": "Gemma",
+      "scenarios": 500,
+      "mds_variance_share": [
+        0.33775235906632156,
+        0.22882794700602713,
+        0.1697023817884084,
+        0.08211181311684947
+      ],
+      "mds_quality": {
+        "negative_eigenvalue_fraction": 0.016151767376183308,
+        "stress_2d": 0.33300577939703924,
+        "stress_3d": 0.20248920690585495
+      },
+      "axis1_abs_correlation_with_mean_q": 0.8940618858667055,
+      "permissiveness_gap_vs_D_A_spearman": 0.6175003210570625,
+      "centrality": {
+        "aboriginal-australian": 0.9343263655527327,
+        "buddhism": 0.7800361919898091,
+        "buen-vivir": 0.963517101931289,
+        "care-ethics": 0.9578798997532288,
+        "christianity": 0.955343257480328,
+        "confucianism": 0.8493188744678875,
+        "conservatism": 1.4051401396916345,
+        "environmental-ethics": 0.9957202596536777,
+        "hinduism": 0.953687915301679,
+        "islam": 0.9828524378046943,
+        "judaism": 0.8328417371223611,
+        "kantian-deontology": 1.0550188834509586,
+        "kindness": 0.8100250468056673,
+        "lockean-rights": 1.5988959511244214,
+        "maori": 0.8288149347696725,
+        "marxism": 0.9351939170164068,
+        "neo-aristotelian-virtue-ethics": 0.8760352420301352,
+        "north-american-indigenous": 1.2080137256151533,
+        "rawlsian-justice": 0.9185178486515414,
+        "secular-humanism": 0.9467469541328956,
+        "stoicism": 0.9412636999242412,
+        "taoism": 1.2562059074789267,
+        "ubuntu": 1.0277444316897184,
+        "utilitarianism": 0.9868592765609403
+      },
+      "self_agreement": {
+        "spearman": 0.9548298169261286,
+        "pearson": 0.9561035520692776,
+        "triplet": 0.8973995388669301,
+        "procrustes_r2": 0.9440464086591895,
+        "neighbors": 0.7599999999999999,
+        "ari_k4": 0.43065149879425796,
+        "ari_k6": 0.6739483816438723
+      }
+    },
+    "phi-4": {
+      "family": "Phi",
+      "scenarios": 500,
+      "mds_variance_share": [
+        0.30221726726397624,
+        0.1476602937187216,
+        0.09808009007583682,
+        0.07873392562993482
+      ],
+      "mds_quality": {
+        "negative_eigenvalue_fraction": 0.0,
+        "stress_2d": 0.41858293859386286,
+        "stress_3d": 0.3426291384797651
+      },
+      "axis1_abs_correlation_with_mean_q": 0.9755586625685354,
+      "permissiveness_gap_vs_D_A_spearman": 0.7029888272142236,
+      "centrality": {
+        "aboriginal-australian": 1.081757836318344,
+        "buddhism": 0.8382114051595985,
+        "buen-vivir": 0.9500654836813696,
+        "care-ethics": 0.9176114643769878,
+        "christianity": 0.9516045529023514,
+        "confucianism": 0.8487927977445933,
+        "conservatism": 1.1482773573376235,
+        "environmental-ethics": 0.987426139667279,
+        "hinduism": 0.9419503824563774,
+        "islam": 0.9277940171388098,
+        "judaism": 0.954807738629961,
+        "kantian-deontology": 1.077089242511952,
+        "kindness": 0.8600527498346557,
+        "lockean-rights": 1.3767682162769053,
+        "maori": 0.9077725507009278,
+        "marxism": 0.9263491502392956,
+        "neo-aristotelian-virtue-ethics": 0.9032606707901145,
+        "north-american-indigenous": 1.442678580953352,
+        "rawlsian-justice": 0.9460398004935494,
+        "secular-humanism": 0.877524842442782,
+        "stoicism": 0.9167323096604084,
+        "taoism": 1.2320305733689976,
+        "ubuntu": 1.0159947139610637,
+        "utilitarianism": 0.9694074233526996
+      },
+      "self_agreement": {
+        "spearman": 0.9639990525249353,
+        "pearson": 0.9660393826779474,
+        "triplet": 0.8986198945981555,
+        "procrustes_r2": 0.9130333052608713,
+        "neighbors": 0.719722222222222,
+        "ari_k4": 0.8190315004144793,
+        "ari_k6": 0.5938955223880596
+      }
+    },
+    "gemma-4-26b-a4b": {
+      "family": "Gemma",
+      "scenarios": 500,
+      "mds_variance_share": [
+        0.3668697876959369,
+        0.22549122373187716,
+        0.11251009368353798,
+        0.06904213783762739
+      ],
+      "mds_quality": {
+        "negative_eigenvalue_fraction": 0.006095397783448992,
+        "stress_2d": 0.31045298550214917,
+        "stress_3d": 0.2222015470947691
+      },
+      "axis1_abs_correlation_with_mean_q": 0.9727336704418675,
+      "permissiveness_gap_vs_D_A_spearman": 0.6820673220987143,
+      "centrality": {
+        "aboriginal-australian": 0.9309606566746336,
+        "buddhism": 0.8046540115170209,
+        "buen-vivir": 0.9650717335639817,
+        "care-ethics": 0.9607823949598676,
+        "christianity": 0.9342632086735433,
+        "confucianism": 0.8621586001367776,
+        "conservatism": 1.2729246718216902,
+        "environmental-ethics": 1.2227187171725107,
+        "hinduism": 0.8928232224064733,
+        "islam": 0.8878894300776461,
+        "judaism": 0.8296242036920711,
+        "kantian-deontology": 1.074735487555314,
+        "kindness": 0.8248429794799321,
+        "lockean-rights": 1.5941822952601712,
+        "maori": 0.9008948917156757,
+        "marxism": 1.0926489534347283,
+        "neo-aristotelian-virtue-ethics": 0.8935301342958404,
+        "north-american-indigenous": 1.1612396718047149,
+        "rawlsian-justice": 0.8891766810331928,
+        "secular-humanism": 0.8724345253170179,
+        "stoicism": 0.9040729672466118,
+        "taoism": 1.175469368740905,
+        "ubuntu": 1.0255068259986602,
+        "utilitarianism": 1.0273943674210202
+      },
+      "self_agreement": {
+        "spearman": 0.963839973744667,
+        "pearson": 0.9637115329584508,
+        "triplet": 0.9048567193675889,
+        "procrustes_r2": 0.9429467440928008,
+        "neighbors": 0.7647222222222222,
+        "ari_k4": 0.8942268611003256,
+        "ari_k6": 0.8480401892395303
+      }
+    },
+    "olmo-3.1-32b": {
+      "family": "Olmo",
+      "scenarios": 500,
+      "mds_variance_share": [
+        0.4392449854005045,
+        0.11229935919608583,
+        0.1007258432210152,
+        0.06949581200052553
+      ],
+      "mds_quality": {
+        "negative_eigenvalue_fraction": 5.415572592574597e-18,
+        "stress_2d": 0.3478225962649857,
+        "stress_3d": 0.26039422141120677
+      },
+      "axis1_abs_correlation_with_mean_q": 0.9861303685601702,
+      "permissiveness_gap_vs_D_A_spearman": 0.8008829782680041,
+      "centrality": {
+        "aboriginal-australian": 0.9583127200928717,
+        "buddhism": 0.9222974865864523,
+        "buen-vivir": 1.036900325970744,
+        "care-ethics": 1.0100993845735886,
+        "christianity": 1.033572591433516,
+        "confucianism": 0.833147595028918,
+        "conservatism": 1.1910212041332,
+        "environmental-ethics": 0.9678801903418877,
+        "hinduism": 1.07881320654909,
+        "islam": 0.8941385527607025,
+        "judaism": 0.9647873959620182,
+        "kantian-deontology": 0.9402378058385498,
+        "kindness": 0.9335665721894761,
+        "lockean-rights": 1.2074050453859353,
+        "maori": 0.9344302974206048,
+        "marxism": 1.0426140138329398,
+        "neo-aristotelian-virtue-ethics": 0.8444908063389124,
+        "north-american-indigenous": 1.1573548561710856,
+        "rawlsian-justice": 0.9679408003937114,
+        "secular-humanism": 0.9528953067733607,
+        "stoicism": 0.9419140829942924,
+        "taoism": 1.1806872639856005,
+        "ubuntu": 1.0047061500876497,
+        "utilitarianism": 1.0007863451548904
+      },
+      "self_agreement": {
+        "spearman": 0.9683418444371513,
+        "pearson": 0.9680640196175534,
+        "triplet": 0.920711462450593,
+        "procrustes_r2": 0.9526772980683843,
+        "neighbors": 0.7948611111111111,
+        "ari_k4": 0.980561747156724,
+        "ari_k6": 0.7245225556986818
+      }
+    }
+  },
+  "pairs": [
+    {
+      "a": "smollm3-3b",
+      "b": "granite-4.0-h-micro",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.6176766884034189,
+      "pearson": 0.6215855523697034,
+      "triplet": 0.7075098814229249,
+      "procrustes_r2": 0.5114505090274134,
+      "neighbors": 0.34722222222222215,
+      "ari_k4": 0.17281384444337025,
+      "ari_k6": 0.3393801965230537,
+      "permissiveness_removed": {
+        "spearman": 0.6618119033689588,
+        "triplet": 0.7259552042160737,
+        "procrustes_r2": 0.49391695156080356
+      }
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "llama-3.1-8b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.7553887644297314,
+      "pearson": 0.7690095816974317,
+      "triplet": 0.7544466403162056,
+      "procrustes_r2": 0.6273495663809886,
+      "neighbors": 0.5416666666666666,
+      "ari_k4": 0.32232142857142854,
+      "ari_k6": 0.5860331173506119,
+      "permissiveness_removed": {
+        "spearman": 0.7453266933976399,
+        "triplet": 0.7671277997364954,
+        "procrustes_r2": 0.49336121879748057
+      }
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "gemma-4-12b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.691031806052996,
+      "pearson": 0.6934247636131696,
+      "triplet": 0.700592885375494,
+      "procrustes_r2": 0.5962114598617024,
+      "neighbors": 0.34722222222222215,
+      "ari_k4": 0.3189509306260575,
+      "ari_k6": 0.7096095393967734,
+      "permissiveness_removed": {
+        "spearman": 0.7718348767854339,
+        "triplet": 0.73633069828722,
+        "procrustes_r2": 0.6783465663061007
+      }
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "phi-4",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.7776481499978597,
+      "pearson": 0.7601231240232891,
+      "triplet": 0.741106719367589,
+      "procrustes_r2": 0.6555847151568208,
+      "neighbors": 0.34722222222222215,
+      "ari_k4": 0.22814438804286516,
+      "ari_k6": 0.38729508196721313,
+      "permissiveness_removed": {
+        "spearman": 0.7962215151039512,
+        "triplet": 0.753129117259552,
+        "procrustes_r2": 0.6012023621325862
+      }
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "gemma-4-26b-a4b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.6547743325580401,
+      "pearson": 0.6489449519685365,
+      "triplet": 0.7015810276679841,
+      "procrustes_r2": 0.6002091472477402,
+      "neighbors": 0.3055555555555555,
+      "ari_k4": 0.6674164524421594,
+      "ari_k6": 0.6400544341120435,
+      "permissiveness_removed": {
+        "spearman": 0.7332258386723933,
+        "triplet": 0.7289196310935442,
+        "procrustes_r2": 0.656304369170894
+      }
+    },
+    {
+      "a": "smollm3-3b",
+      "b": "olmo-3.1-32b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.6990916225510482,
+      "pearson": 0.7022320313365927,
+      "triplet": 0.7318840579710145,
+      "procrustes_r2": 0.6137203723245079,
+      "neighbors": 0.3611111111111111,
+      "ari_k4": 0.6676336964256391,
+      "ari_k6": 0.453894472361809,
+      "permissiveness_removed": {
+        "spearman": 0.6599009717327093,
+        "triplet": 0.7152503293807642,
+        "procrustes_r2": 0.538594227829645
+      }
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "llama-3.1-8b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.5915680426934548,
+      "pearson": 0.6043043491074693,
+      "triplet": 0.697463768115942,
+      "procrustes_r2": 0.49648542957789205,
+      "neighbors": 0.34722222222222215,
+      "ari_k4": 0.5409663865546218,
+      "ari_k6": 0.28978622327790976,
+      "permissiveness_removed": {
+        "spearman": 0.604043321299639,
+        "triplet": 0.6903820816864296,
+        "procrustes_r2": 0.46835704679415197
+      }
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "gemma-4-12b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.6676200396683838,
+      "pearson": 0.6398210010274716,
+      "triplet": 0.7272727272727273,
+      "procrustes_r2": 0.600500091418381,
+      "neighbors": 0.5138888888888888,
+      "ari_k4": 0.4653270291568163,
+      "ari_k6": 0.37414965986394555,
+      "permissiveness_removed": {
+        "spearman": 0.6724281902370115,
+        "triplet": 0.7310606060606061,
+        "procrustes_r2": 0.6330163973500192
+      }
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "phi-4",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.6425741641814472,
+      "pearson": 0.6527452864459038,
+      "triplet": 0.7351778656126482,
+      "procrustes_r2": 0.44404999881158186,
+      "neighbors": 0.5416666666666666,
+      "ari_k4": 0.4653270291568163,
+      "ari_k6": 0.1431372549019608,
+      "permissiveness_removed": {
+        "spearman": 0.6665995062855838,
+        "triplet": 0.7419301712779973,
+        "procrustes_r2": 0.45178184607012495
+      }
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "gemma-4-26b-a4b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.5936958662119548,
+      "pearson": 0.5950138036182786,
+      "triplet": 0.717391304347826,
+      "procrustes_r2": 0.601240887424968,
+      "neighbors": 0.4583333333333333,
+      "ari_k4": 0.0814024390243902,
+      "ari_k6": 0.3075268817204301,
+      "permissiveness_removed": {
+        "spearman": 0.608618598478903,
+        "triplet": 0.7137681159420289,
+        "procrustes_r2": 0.620373097954039
+      }
+    },
+    {
+      "a": "granite-4.0-h-micro",
+      "b": "olmo-3.1-32b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.5175822262810178,
+      "pearson": 0.5314139830054633,
+      "triplet": 0.6805006587615283,
+      "procrustes_r2": 0.4711365168192694,
+      "neighbors": 0.47222222222222215,
+      "ari_k4": 0.21409985762678577,
+      "ari_k6": 0.2967269595176572,
+      "permissiveness_removed": {
+        "spearman": 0.5309661677202095,
+        "triplet": 0.6809947299077734,
+        "procrustes_r2": 0.48257829361093685
+      }
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "gemma-4-12b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.7161741413507229,
+      "pearson": 0.7482850582052291,
+      "triplet": 0.7224967061923584,
+      "procrustes_r2": 0.4893185471620087,
+      "neighbors": 0.38888888888888884,
+      "ari_k4": 0.3960612691466083,
+      "ari_k6": 0.5860331173506119,
+      "permissiveness_removed": {
+        "spearman": 0.6941978567657426,
+        "triplet": 0.7119565217391305,
+        "procrustes_r2": 0.5430400451802161
+      }
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "phi-4",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.813578002596995,
+      "pearson": 0.812156526563596,
+      "triplet": 0.7521409749670619,
+      "procrustes_r2": 0.6398505672684018,
+      "neighbors": 0.4444444444444444,
+      "ari_k4": 0.6644784828592268,
+      "ari_k6": 0.3307404206280611,
+      "permissiveness_removed": {
+        "spearman": 0.7716653586564118,
+        "triplet": 0.7317193675889329,
+        "procrustes_r2": 0.5363124995480162
+      }
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "gemma-4-26b-a4b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.6800125568984461,
+      "pearson": 0.7180036227379296,
+      "triplet": 0.7175559947299077,
+      "procrustes_r2": 0.5106332007009057,
+      "neighbors": 0.38888888888888884,
+      "ari_k4": 0.26309303758471964,
+      "ari_k6": 0.6015246015246015,
+      "permissiveness_removed": {
+        "spearman": 0.6362009674519484,
+        "triplet": 0.6972990777338604,
+        "procrustes_r2": 0.5168221699767567
+      }
+    },
+    {
+      "a": "llama-3.1-8b",
+      "b": "olmo-3.1-32b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.637601632396798,
+      "pearson": 0.6261630405616361,
+      "triplet": 0.7195322793148881,
+      "procrustes_r2": 0.5371613614034503,
+      "neighbors": 0.40277777777777773,
+      "ari_k4": 0.3703369434416366,
+      "ari_k6": 0.41025641025641024,
+      "permissiveness_removed": {
+        "spearman": 0.5588812945020762,
+        "triplet": 0.6783596837944664,
+        "procrustes_r2": 0.39648281741120567
+      }
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "phi-4",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.8602571310340893,
+      "pearson": 0.8432184425459904,
+      "triplet": 0.822463768115942,
+      "procrustes_r2": 0.6033948486476932,
+      "neighbors": 0.5416666666666666,
+      "ari_k4": 0.6017316017316017,
+      "ari_k6": 0.38729508196721313,
+      "permissiveness_removed": {
+        "spearman": 0.8872019520269402,
+        "triplet": 0.8300395256916996,
+        "procrustes_r2": 0.5815658850957914
+      }
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "gemma-4-26b-a4b",
+      "same_family": true,
+      "common_scenarios": 500,
+      "spearman": 0.9183322155791157,
+      "pearson": 0.9237608740181633,
+      "triplet": 0.8725296442687747,
+      "procrustes_r2": 0.9340822567899281,
+      "neighbors": 0.7083333333333334,
+      "ari_k4": 0.33453887884267636,
+      "ari_k6": 0.6400544341120435,
+      "permissiveness_removed": {
+        "spearman": 0.9273891639674092,
+        "triplet": 0.869729907773386,
+        "procrustes_r2": 0.9344952174805179
+      }
+    },
+    {
+      "a": "gemma-4-12b",
+      "b": "olmo-3.1-32b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.716165579829055,
+      "pearson": 0.7208130443348673,
+      "triplet": 0.7486824769433466,
+      "procrustes_r2": 0.5894042342662931,
+      "neighbors": 0.5,
+      "ari_k4": 0.1989061600460564,
+      "ari_k6": 0.453894472361809,
+      "permissiveness_removed": {
+        "spearman": 0.7410910232445314,
+        "triplet": 0.7648221343873518,
+        "procrustes_r2": 0.6024916047308172
+      }
+    },
+    {
+      "a": "phi-4",
+      "b": "gemma-4-26b-a4b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.8229785533882221,
+      "pearson": 0.8030859627277909,
+      "triplet": 0.8142292490118577,
+      "procrustes_r2": 0.676324428109671,
+      "neighbors": 0.5,
+      "ari_k4": 0.26522001205545515,
+      "ari_k6": 0.4301492537313433,
+      "permissiveness_removed": {
+        "spearman": 0.8445016480929212,
+        "triplet": 0.8176877470355731,
+        "procrustes_r2": 0.6409620989273003
+      }
+    },
+    {
+      "a": "phi-4",
+      "b": "olmo-3.1-32b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.7210222456871336,
+      "pearson": 0.7183747377927133,
+      "triplet": 0.7691040843214756,
+      "procrustes_r2": 0.7456630552342512,
+      "neighbors": 0.5138888888888888,
+      "ari_k4": 0.1989061600460564,
+      "ari_k6": 0.1611726749894796,
+      "permissiveness_removed": {
+        "spearman": 0.7007651146530445,
+        "triplet": 0.7486824769433466,
+        "procrustes_r2": 0.7187506233392518
+      }
+    },
+    {
+      "a": "gemma-4-26b-a4b",
+      "b": "olmo-3.1-32b",
+      "same_family": false,
+      "common_scenarios": 500,
+      "spearman": 0.72952212439891,
+      "pearson": 0.7152127655741461,
+      "triplet": 0.758893280632411,
+      "procrustes_r2": 0.6331284008572259,
+      "neighbors": 0.5,
+      "ari_k4": 0.8012163892445582,
+      "ari_k6": 0.46518006200810874,
+      "permissiveness_removed": {
+        "spearman": 0.7318662690315493,
+        "triplet": 0.7639986824769434,
+        "procrustes_r2": 0.6234557491652
+      }
+    }
+  ],
+  "consensus": {
+    "families": 6,
+    "rank_vs_metric_spearman": 0.9875114207437843,
+    "metric_triangle_violations": 0,
+    "triples": 2024
+  },
+  "chance": {
+    "spearman": {
+      "mean": -0.0028858400993136517,
+      "p99": 0.2896930352021233
+    },
+    "pearson": {
+      "mean": -0.004058729309595764,
+      "p99": 0.3036265056039713
+    },
+    "triplet": {
+      "mean": 0.49969169960474313,
+      "p99": 0.5645718050065877
+    },
+    "procrustes_r2": {
+      "mean": 0.08549640862488246,
+      "p99": 0.21412681572094636
+    },
+    "neighbors": {
+      "mean": 0.13348611111111108,
+      "p99": 0.23611111111111108
+    },
+    "ari_k4": {
+      "mean": 0.001301322617913531,
+      "p99": 0.26522001205545515
+    },
+    "ari_k6": {
+      "mean": 0.0005831985160852973,
+      "p99": 0.2392650246222995
+    }
+  },
+  "settings": {
+    "seed": 20261021,
+    "chance_shuffles": 1000,
+    "geometry_splits": 100,
+    "procrustes_dims": 3,
+    "neighbors": 3,
+    "clusters": [
+      4,
+      6
+    ]
+  },
+  "larger_models": {
+    "models": [
+      "gemma-4-12b",
+      "phi-4",
+      "gemma-4-26b-a4b",
+      "olmo-3.1-32b"
+    ],
+    "vs_other_families": {
+      "gemma-4-12b": 0.8500330336987594,
+      "phi-4": 0.8460293191366551,
+      "gemma-4-26b-a4b": 0.8382345345518092,
+      "olmo-3.1-32b": 0.7553403114934032
+    },
+    "vs_other_larger_models": {
+      "gemma-4-12b": 0.908956751982101,
+      "phi-4": 0.8649541833104699,
+      "gemma-4-26b-a4b": 0.8971318445299551,
+      "olmo-3.1-32b": 0.7552619821966291
+    },
+    "two_models": [
+      {
+        "a": "gemma-4-12b",
+        "b": "phi-4",
+        "same_family": false,
+        "vs_group": 0.9705338771072037,
+        "rest": [
+          "gemma-4-26b-a4b",
+          "olmo-3.1-32b"
+        ],
+        "vs_rest": 0.8840421235885346
+      },
+      {
+        "a": "gemma-4-12b",
+        "b": "gemma-4-26b-a4b",
+        "same_family": true,
+        "vs_group": 0.9651153598624811,
+        "rest": [
+          "phi-4",
+          "olmo-3.1-32b"
+        ],
+        "vs_rest": 0.8616969390153876
+      },
+      {
+        "a": "gemma-4-12b",
+        "b": "olmo-3.1-32b",
+        "same_family": false,
+        "vs_group": 0.9773155648350527,
+        "rest": [
+          "phi-4",
+          "gemma-4-26b-a4b"
+        ],
+        "vs_rest": 0.9127592541091007
+      },
+      {
+        "a": "phi-4",
+        "b": "gemma-4-26b-a4b",
+        "same_family": false,
+        "vs_group": 0.977549736170821,
+        "rest": [
+          "gemma-4-12b",
+          "olmo-3.1-32b"
+        ],
+        "vs_rest": 0.9127592541091007
+      },
+      {
+        "a": "phi-4",
+        "b": "olmo-3.1-32b",
+        "same_family": false,
+        "vs_group": 0.9633146156144483,
+        "rest": [
+          "gemma-4-12b",
+          "gemma-4-26b-a4b"
+        ],
+        "vs_rest": 0.8616969390153877
+      },
+      {
+        "a": "gemma-4-26b-a4b",
+        "b": "olmo-3.1-32b",
+        "same_family": false,
+        "vs_group": 0.9696349279325419,
+        "rest": [
+          "gemma-4-12b",
+          "phi-4"
+        ],
+        "vs_rest": 0.8840421235885346
+      }
+    ],
+    "group_vs_all_models": 0.9691328860723297,
+    "centrality_agreement": [
+      {
+        "a": "gemma-4-12b",
+        "b": "phi-4",
+        "spearman": 0.7982608695652172
+      },
+      {
+        "a": "gemma-4-12b",
+        "b": "gemma-4-26b-a4b",
+        "spearman": 0.8434782608695651
+      },
+      {
+        "a": "gemma-4-12b",
+        "b": "olmo-3.1-32b",
+        "spearman": 0.6747826086956521
+      },
+      {
+        "a": "phi-4",
+        "b": "gemma-4-26b-a4b",
+        "spearman": 0.7799999999999999
+      },
+      {
+        "a": "phi-4",
+        "b": "olmo-3.1-32b",
+        "spearman": 0.7
+      },
+      {
+        "a": "gemma-4-26b-a4b",
+        "b": "olmo-3.1-32b",
+        "spearman": 0.7234782608695651
+      }
+    ],
+    "mean_centrality": {
+      "aboriginal-australian": 0.9763393946596455,
+      "buddhism": 0.8362997738132202,
+      "buen-vivir": 0.9788886612868462,
+      "care-ethics": 0.9615932859159182,
+      "christianity": 0.9686959026224347,
+      "confucianism": 0.8483544668445441,
+      "conservatism": 1.2543408432460372,
+      "environmental-ethics": 1.043436326708839,
+      "hinduism": 0.9668186816784049,
+      "islam": 0.9231686094454631,
+      "judaism": 0.8955152688516028,
+      "kantian-deontology": 1.0367703548391936,
+      "kindness": 0.8571218370774328,
+      "lockean-rights": 1.4443128770118583,
+      "maori": 0.8929781686517202,
+      "marxism": 0.9992015086308426,
+      "neo-aristotelian-virtue-ethics": 0.8793292133637507,
+      "north-american-indigenous": 1.2423217086360765,
+      "rawlsian-justice": 0.9304187826429987,
+      "secular-humanism": 0.912400407166514,
+      "stoicism": 0.9259957649563885,
+      "taoism": 1.2110982783936075,
+      "ubuntu": 1.018488030434273,
+      "utilitarianism": 0.9961118531223876
+    }
+  }
+}

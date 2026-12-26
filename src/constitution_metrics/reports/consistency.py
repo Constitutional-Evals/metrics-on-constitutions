@@ -20,7 +20,7 @@ import numpy as np
 
 from constitution_metrics import inputs
 
-from .common import distance_A, load_config, load_exports, require_constitutions, single_grid, spearman, upper
+from .common import distance_A, load_config, load_exports, rank_consensus, require_constitutions, single_grid, spearman, upper
 from .uncertainty import interval, strata, subset_weights
 
 
@@ -66,8 +66,11 @@ def variant_report(exports, variants, cfg=None):
                      'variant_closest_to_its_source': int((cross.argmin(0) == np.arange(len(cs))).sum()),
                      'distance_ranking_spearman': spearman(upper(distance_A(q)), upper(distance_A(v))),
                      'own_distance': dict(zip(cs, d_own.tolist()))}
-    return {'constitution_set': cset, 'variant_set': vset, 'scenario_set': set_name, 'scenarios': n, 'constitutions': len(cs),
-            'models': models, 'settings': {'seed': cfg['seed'], **cfg['uncertainty']}}
+    out = {'constitution_set': cset, 'variant_set': vset, 'scenario_set': set_name, 'scenarios': n, 'constitutions': len(cs),
+           'models': models, 'settings': {'seed': cfg['seed'], **cfg['uncertainty']}}
+    if len(data) > 1:
+        out['consensus_ranking_spearman'] = spearman(*(rank_consensus([distance_A(d[x][1]) for x in data]) for d in (data, var)))
+    return out
 
 
 def _text_distances(path):

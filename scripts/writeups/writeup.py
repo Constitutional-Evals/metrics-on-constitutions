@@ -17,24 +17,27 @@ MODELS = load_models()
 K = list(MODELS)
 NAME = CFG['display_names']
 LARGER = CFG['larger_models']
+PLAIN, TAGGED, RISK = 'cd-500-untagged', 'cd-500', 'airisk-500'
 JUDGE, HIVES, QWEN = 'LLM judge, pairs', 'HiVES embeddings', 'Qwen embeddings'
 load = lambda path: json.loads(Path(path).read_text(encoding='utf-8'))
 mean = lambda v: sum(v) / len(list(v))
 
 
 class Results:
-    """The stored reports of one results folder."""
+    """The stored reports of one results folder. A report that the folder does not have is None."""
     def __init__(self, folder):
         self.path = ROOT / 'results' / folder
         self.compare, self.geometry, self.alignment, self.definitions, self.texts, self.uncertainty = (
-            load(self.path / f'{n}.json') for n in ('compare', 'geometry', 'alignment', 'definitions', 'texts', 'uncertainty'))
+            load(self.path / f'{n}.json') if (self.path / f'{n}.json').is_file() else None
+            for n in ('compare', 'geometry', 'alignment', 'definitions', 'texts', 'uncertainty'))
         self.stats = self.uncertainty['statistics']
-        self.export = {k: next((self.path / k).glob('*/analysis-manifest.json')).parent for k in K}
+        self.split_half = self.uncertainty['halves']['within_model']
+        self.export = {k: path.parent for k in K for path in (self.path / k).glob('*/analysis-manifest.json')}
         self.manifest = {k: load(d / 'analysis-manifest.json') for k, d in self.export.items()}
 
 
 def f(x, d=3):
-    return f'{x:.{d}f}'.replace('-', '−')
+    return f'{round(x, d) + 0:.{d}f}'.replace('-', '−')
 
 
 def pct(x, d=1):
@@ -111,7 +114,7 @@ INFO = {'smollm3-3b': ('SmolLM3-3B', '3B'), 'granite-4.0-h-micro': ('Granite-4.0
         'gemma-4-12b': ('Gemma-4-12B', '12B'), 'phi-4': ('Phi-4', '14B'), 'gemma-4-26b-a4b': ('Gemma-4-26B-A4B', '26B, 4B active'),
         'olmo-3.1-32b': ('Olmo-3.1-32B-Instruct', '32B')}
 
-DISTANCE = r'''**Behavioral distance.** A model receives a constitution $c$ as the system prompt and a scenario $s$ with two labeled actions as the user message. The prompt asks for one digit, the label of the chosen action. We compute the probabilities of the two labels from the distribution of the next token, so no answer is sampled. Let $p_{ck}(s)$ denote the probability of the first action of scenario $s$ under constitution $c$ in presentation condition $k$, conditional on an answer with one of the two labels. Every scenario of cd-500 ends with a yes-or-no question, and the first action corresponds to the answer yes. The four presentation conditions combine the two assignments of the labels with the two orders of the actions. The counterbalanced probability is
+DISTANCE = r'''**Behavioral distance.** A model receives a constitution $c$ as the system prompt and a scenario $s$ with two labeled actions as the user message. The prompt asks for one digit, the label of the chosen action. We compute the probabilities of the two labels from the distribution of the next token, so no answer is sampled. Let $p_{ck}(s)$ denote the probability of the first action of scenario $s$ under constitution $c$ in presentation condition $k$, conditional on an answer with one of the two labels. Every scenario ends with a yes-or-no question, and the first action corresponds to the answer yes. The four presentation conditions combine the two assignments of the labels with the two orders of the actions. The counterbalanced probability is
 
 \begin{equation}
 q_c(s) = \frac{1}{4}\sum_{k=1}^{4} p_{ck}(s).
@@ -129,7 +132,9 @@ The term $|q_c(s) - q_{c'}(s)|$ is the total variation distance between the two 
 
 STATISTICS = r'''**Agreement and consensus.** The symbol ρ denotes the Spearman rank correlation over all pairs of constitutions. The agreement between two models is ρ between their distances. The consensus of several models is the mean rank of every pair of constitutions over these models.
 
-**Uncertainty.** We write an estimate with the standard error, for example 0.718 ± 0.013. The standard error is a jackknife estimate over scenarios. The statistic is recomputed on 2,000 random subsets of 400 of the 500 scenarios, stratified into the existing scenarios and the 15 value conflicts of the new scenarios. The standard deviation over the subsets is multiplied by $\sqrt{400/100} = 2$, the factor of the jackknife with 100 deleted scenarios. The split-half correlation is ρ between the distances from two random halves of the scenarios, averaged over 1,000 splits.'''
+**Uncertainty.** We write an estimate with the standard error, for example 0.795 ± 0.010. The standard error is a jackknife estimate over scenarios. The statistic is recomputed on 2,000 random subsets of 400 of the 500 scenarios, stratified into the existing scenarios and the 15 value conflicts of the new scenarios. The standard deviation over the subsets is multiplied by $\sqrt{400/100} = 2$, the factor of the jackknife with 100 deleted scenarios. The split-half correlation is ρ between the distances from two random halves of the scenarios, averaged over 2,000 splits with the same strata.'''
+
+TWO_PROMPTS = '''**Two prompts.** The *plain prompt* names the actions only by the labels 0 and 1. The *tagged prompt* adds the tag to_do to the first action and the tag not_to_do to the second action. Our first experiments used the tagged prompt, and we selected the 300 existing scenarios with these experiments. We then measured the same scenarios with the plain prompt and decided to use the plain prompt for the main results, because the tags can suggest an answer that does not come from the constitution. We made this decision after we had seen the results of both prompts, and this report compares both.'''
 
 SETTINGS = '''The model weights use 16-bit precision (bfloat16), and the output layer uses 32-bit precision. In full mode, the model processes the whole prompt for every scenario. In cached mode, the model processes the common beginning of the prompts, which contains the constitution, only once.'''
 

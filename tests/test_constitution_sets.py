@@ -135,7 +135,7 @@ def test_runs_record_their_constitution_set_and_exports_follow_it(tmp_path, tiny
     assert spec_o['constitution_ids'] == inputs.constitution_ids(True, OOD)
     assert {r['constitution_id'] for r in rec_o.values() if r.get('kind') == 'primary'} == set(inputs.constitution_ids(True, OOD))
     result = export(ood, tmp_path / 'export-ood')
-    assert result['constitution_set'] == OOD and result['scenario_set'] == 'cd-500'
+    assert result['constitution_set'] == OOD and result['scenario_set'] == inputs.default_scenario_set() == 'cd-500-untagged'
     assert len(result['sanity_26_summary']) == 2 + 2
     cs, _, d, _ = analysis.read_export(tmp_path / 'export-ood')
     assert cs == inputs.aligned_ids(OOD) and d.shape == (25, 25)

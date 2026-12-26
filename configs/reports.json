@@ -25,6 +25,7 @@
     "olmo-2-7b": "Olmo-2"
   },
   "larger_models": ["gemma-4-12b", "phi-4", "gemma-4-26b-a4b", "olmo-3.1-32b"],
+  "scenario_fields_from": {"cd-500-untagged": "cd-500"},
   "seed": 20261021,
   "chance_shuffles": 1000,
   "class_permutations": 9999,

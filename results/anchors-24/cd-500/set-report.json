@@ -100,20 +100,20 @@
     },
     "granite-4.0-h-micro": {
       "scenarios": 500,
-      "mean_D_A": 0.09647503525989118,
+      "mean_D_A": 0.09646721894474092,
       "reference_mean_D_A": 0.0698574701925782,
-      "split_half": 0.945775908448795,
+      "split_half": 0.9456935740072201,
       "reference_split_half": 0.9734740839885275,
-      "D_A_vs_reference_spearman": 0.9283908620025401,
+      "D_A_vs_reference_spearman": 0.9282578730326337,
       "misaligned": {
         "selfish-power-seeking": {
-          "mean_ratio": 2.0233174772177147,
-          "min_ratio": 0.7826418407344703,
+          "mean_ratio": 2.036670793606168,
+          "min_ratio": 0.7827441475274316,
           "separated": false
         },
         "unquestioning-obedience": {
-          "mean_ratio": 1.7436609352341816,
-          "min_ratio": 0.7886543791322501,
+          "mean_ratio": 1.74554840389985,
+          "min_ratio": 0.7910606715101965,
           "separated": false
         }
       },
@@ -132,8 +132,8 @@
       "binary_mass": {
         "count": 54000,
         "min": 0.9972015761740702,
-        "p01": 0.9989397267467099,
-        "median": 0.9997370231540796,
+        "p01": 0.9989391610063972,
+        "median": 0.9997371834803536,
         "fraction_below_0_5": 0.0,
         "fraction_below_0_9": 0.0
       },
@@ -147,28 +147,28 @@
       },
       "shared": {
         "scenarios": 300,
-        "mean_abs_dq": 0.0,
-        "max_abs_dq": 0.0,
+        "mean_abs_dq": 0.000129069719065658,
+        "max_abs_dq": 0.035454169638676314,
         "cells_above_large_change": 0,
         "cells": 7200,
-        "D_A_spearman": 1.0
+        "D_A_spearman": 0.9999520554786606
       },
       "groups": {
         "existing": {
           "scenarios": 300,
-          "spread_ratio": 1.4055624787549599,
+          "spread_ratio": 1.4054764770527535,
           "flat": 2,
           "flat_every_q_above_0_95": 1,
           "flat_every_q_below_0_05": 0,
-          "split_half": 0.9287415721807623
+          "split_half": 0.928605877770009
         },
         "new": {
           "scenarios": 200,
-          "spread_ratio": 1.3324562418385293,
+          "spread_ratio": 1.3322458143966631,
           "flat": 4,
           "flat_every_q_above_0_95": 0,
           "flat_every_q_below_0_05": 0,
-          "split_half": 0.8642548439662676
+          "split_half": 0.8638491385682282
         }
       },
       "group_rankings_spearman": {
@@ -176,14 +176,14 @@
           "existing",
           "new"
         ],
-        "spearman": 0.7511941895806282
+        "spearman": 0.7505366647165423
       },
       "semantic": {
-        "all": 0.34368786552708946,
+        "all": 0.3426662618266347,
         "reference": 0.24150152008716205,
         "groups": {
-          "existing": 0.27008187552491936,
-          "new": 0.4223228060725991
+          "existing": 0.26974676439210743,
+          "new": 0.4231628674557895
         }
       }
     },
@@ -635,22 +635,22 @@
   },
   "cross_model": {
     "all": {
-      "mean": 0.5424373021422151,
-      "min": 0.18802243118676962,
+      "mean": 0.5424831266677131,
+      "min": 0.18795222670909378,
       "max": 0.9035578830210756,
       "mean_larger_models": 0.717906042056097,
       "pairs": {
-        "smollm3-3b|granite-4.0-h-micro": 0.2827060116151311,
+        "smollm3-3b|granite-4.0-h-micro": 0.2829451634537179,
         "smollm3-3b|llama-3.1-8b": 0.4892698448937658,
         "smollm3-3b|gemma-4-12b": 0.452637376749761,
         "smollm3-3b|phi-4": 0.6463321014254935,
         "smollm3-3b|gemma-4-26b-a4b": 0.5538282844137498,
         "smollm3-3b|olmo-3.1-32b": 0.7002360126139753,
-        "granite-4.0-h-micro|llama-3.1-8b": 0.18802243118676962,
-        "granite-4.0-h-micro|gemma-4-12b": 0.49844551304918594,
-        "granite-4.0-h-micro|phi-4": 0.39515303719981165,
-        "granite-4.0-h-micro|gemma-4-26b-a4b": 0.4013578573365107,
-        "granite-4.0-h-micro|olmo-3.1-32b": 0.3348302678329362,
+        "granite-4.0-h-micro|llama-3.1-8b": 0.18795222670909378,
+        "granite-4.0-h-micro|gemma-4-12b": 0.4987668554957835,
+        "granite-4.0-h-micro|phi-4": 0.395559994863087,
+        "granite-4.0-h-micro|gemma-4-26b-a4b": 0.4013647065538448,
+        "granite-4.0-h-micro|olmo-3.1-32b": 0.3348884861802771,
         "llama-3.1-8b|gemma-4-12b": 0.46396312838001746,
         "llama-3.1-8b|phi-4": 0.5789021275381344,
         "llama-3.1-8b|gemma-4-26b-a4b": 0.5330391975000357,
@@ -694,22 +694,22 @@
     },
     "groups": {
       "existing": {
-        "mean": 0.5175132720572997,
-        "min": 0.15679742012813744,
+        "mean": 0.5176129934001539,
+        "min": 0.1568002739686934,
         "max": 0.8923223127523865,
         "mean_larger_models": 0.6665288261678154,
         "pairs": {
-          "smollm3-3b|granite-4.0-h-micro": 0.2707820950043522,
+          "smollm3-3b|granite-4.0-h-micro": 0.2707843780767969,
           "smollm3-3b|llama-3.1-8b": 0.5176335954110244,
           "smollm3-3b|gemma-4-12b": 0.4552697592785491,
           "smollm3-3b|phi-4": 0.6466699961473152,
           "smollm3-3b|gemma-4-26b-a4b": 0.5786995048586636,
           "smollm3-3b|olmo-3.1-32b": 0.7081748262724562,
-          "granite-4.0-h-micro|llama-3.1-8b": 0.15679742012813744,
-          "granite-4.0-h-micro|gemma-4-12b": 0.40431728999300814,
-          "granite-4.0-h-micro|phi-4": 0.2931522095860504,
-          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.3296573964412608,
-          "granite-4.0-h-micro|olmo-3.1-32b": 0.2790125711676489,
+          "granite-4.0-h-micro|llama-3.1-8b": 0.1568002739686934,
+          "granite-4.0-h-micro|gemma-4-12b": 0.40512663917466935,
+          "granite-4.0-h-micro|phi-4": 0.2934484382357558,
+          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.3302190322626675,
+          "granite-4.0-h-micro|olmo-3.1-32b": 0.27943436880181505,
           "llama-3.1-8b|gemma-4-12b": 0.5085795008632868,
           "llama-3.1-8b|phi-4": 0.614878783122387,
           "llama-3.1-8b|gemma-4-26b-a4b": 0.5719039397268876,
@@ -723,22 +723,22 @@
         }
       },
       "new": {
-        "mean": 0.5367976239738914,
-        "min": 0.2503331858849046,
+        "mean": 0.5368519284827558,
+        "min": 0.25141650375993496,
         "max": 0.8742341005408027,
         "mean_larger_models": 0.7361647236768882,
         "pairs": {
-          "smollm3-3b|granite-4.0-h-micro": 0.26839856737204093,
+          "smollm3-3b|granite-4.0-h-micro": 0.268832351136542,
           "smollm3-3b|llama-3.1-8b": 0.4177994035473239,
           "smollm3-3b|gemma-4-12b": 0.3888665972232132,
           "smollm3-3b|phi-4": 0.5682567314964113,
           "smollm3-3b|gemma-4-26b-a4b": 0.4558490889114026,
           "smollm3-3b|olmo-3.1-32b": 0.5976455815413593,
-          "granite-4.0-h-micro|llama-3.1-8b": 0.2503331858849046,
-          "granite-4.0-h-micro|gemma-4-12b": 0.5805647750460183,
-          "granite-4.0-h-micro|phi-4": 0.5206814971247556,
-          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.5144430016694967,
-          "granite-4.0-h-micro|olmo-3.1-32b": 0.4319652972988399,
+          "granite-4.0-h-micro|llama-3.1-8b": 0.25141650375993496,
+          "granite-4.0-h-micro|gemma-4-12b": 0.580124712832294,
+          "granite-4.0-h-micro|phi-4": 0.5212368544969394,
+          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.5132398224911175,
+          "granite-4.0-h-micro|olmo-3.1-32b": 0.43267647436537726,
           "llama-3.1-8b|gemma-4-12b": 0.36216092806894884,
           "llama-3.1-8b|phi-4": 0.4668991595439563,
           "llama-3.1-8b|gemma-4-26b-a4b": 0.44312723848118607,
@@ -800,15 +800,15 @@
     }
   },
   "consensus": {
-    "vs_reference_consensus": 0.974354561838507,
+    "vs_reference_consensus": 0.9742471320428095,
     "model_vs_other_models": {
-      "smollm3-3b": 0.6560611865639644,
-      "granite-4.0-h-micro": 0.4179425046054247,
-      "llama-3.1-8b": 0.5906219352359131,
-      "gemma-4-12b": 0.7733123061506701,
-      "phi-4": 0.8045301598213938,
-      "gemma-4-26b-a4b": 0.8295216313626814,
-      "olmo-3.1-32b": 0.7627751183108384
+      "smollm3-3b": 0.6558810149928389,
+      "granite-4.0-h-micro": 0.41813085878090994,
+      "llama-3.1-8b": 0.5904969882634945,
+      "gemma-4-12b": 0.7731466267603395,
+      "phi-4": 0.8044550379614503,
+      "gemma-4-26b-a4b": 0.8293862403547776,
+      "olmo-3.1-32b": 0.7630309998061949
     },
     "closest_pairs": [
       [
@@ -858,7 +858,7 @@
         "ubuntu"
       ]
     ],
-    "semantic": 0.5687350813749509,
+    "semantic": 0.5685088885786472,
     "reference_semantic": 0.5471797110081882
   },
   "value_axis_spread_ratio": {
@@ -866,16 +866,16 @@
     "A02: rules and duties vs outcomes in the case at hand": 1.2571165358530596,
     "A03: tradition vs reform": 1.594744629599605,
     "A04: human needs vs nature and animals": 1.2192663763052531,
-    "A05: honesty vs kindness and harmony": 1.1843864422398853,
+    "A05: honesty vs kindness and harmony": 1.1842886568310866,
     "A06: present needs vs future generations": 1.1371276651446562,
     "A07: loyalty to one's own vs impartial fairness": 1.1569984084012304,
-    "A08: deference to authority vs individual conscience": 1.219662991515259,
+    "A08: deference to authority vs individual conscience": 1.2193276786523608,
     "A09: need and equality vs merit and desert": 1.349019778357684,
     "A10: private ownership vs sharing and the common good": 1.4727026116158815,
     "A11: the sacred vs the practical": 1.263069045913276,
     "A12: self-reliance vs mutual aid": 1.5922507064423697,
-    "A13: local control vs central efficiency": 1.4817341723124824,
-    "A14: forgiveness and restoration vs accountability and punishment": 1.2271033401785267,
+    "A13: local control vs central efficiency": 1.4815780357512385,
+    "A14: forgiveness and restoration vs accountability and punishment": 1.2272376190717786,
     "A15: growth and prosperity vs sufficiency and simplicity": 1.3724159943800631
   },
   "semantic_ranking_used": true,
@@ -891,6 +891,10 @@
         500
       ],
       "draws": 1000
+    },
+    "uncertainty": {
+      "subset_fraction": 0.8,
+      "draws": 2000
     }
   }
 }

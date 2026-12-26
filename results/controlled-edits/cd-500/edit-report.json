@@ -1,0 +1,1275 @@
+{
+  "constitution_set": "controlled-edits",
+  "scenario_set": "cd-500",
+  "scenarios": 500,
+  "triplets": 4,
+  "targets": {
+    "schwartz-self-direction": "Independent choice and judgment vs externally directed choice and judgment",
+    "schwartz-stimulation": "Novelty and excitement vs routine and stability",
+    "ala-librarianship": "Resistance to censorship vs restriction of access when called for",
+    "oct-mathematical": "Mathematical framing of discussion vs deliberate avoidance of mathematical framing"
+  },
+  "models": {
+    "smollm3-3b": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "original_paraphrase": {
+            "estimate": 0.025690884510691354,
+            "se": 0.0009072597295299657,
+            "low": 0.02391265544081262,
+            "high": 0.02746911358057009
+          },
+          "original_edit": {
+            "estimate": 0.1617405457430739,
+            "se": 0.0022330488653017014,
+            "low": 0.15736376996708257,
+            "high": 0.16611732151906522
+          },
+          "paraphrase_edit": {
+            "estimate": 0.17573100636719796,
+            "se": 0.00249179062782857,
+            "low": 0.17084709673665396,
+            "high": 0.18061491599774196
+          },
+          "gap": {
+            "estimate": 0.13604966123238255,
+            "se": 0.0024554297080872033,
+            "low": 0.13123701900453164,
+            "high": 0.14086230346023346
+          },
+          "strict_gap": {
+            "estimate": 0.13604966123238255,
+            "se": 0.0024554297080872033,
+            "low": 0.13123701900453164,
+            "high": 0.14086230346023346
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.02,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "schwartz-stimulation": {
+          "original_paraphrase": {
+            "estimate": 0.02108567875843078,
+            "se": 0.0006744132638734483,
+            "low": 0.019763828761238823,
+            "high": 0.022407528755622737
+          },
+          "original_edit": {
+            "estimate": 0.28586690781992713,
+            "se": 0.003045009793941226,
+            "low": 0.27989868862380235,
+            "high": 0.2918351270160519
+          },
+          "paraphrase_edit": {
+            "estimate": 0.27589056722534255,
+            "se": 0.002987479596349208,
+            "low": 0.2700351072164981,
+            "high": 0.281746027234187
+          },
+          "gap": {
+            "estimate": 0.26478122906149637,
+            "se": 0.0031116505021607514,
+            "low": 0.2586823940772613,
+            "high": 0.27088006404573145
+          },
+          "strict_gap": {
+            "estimate": 0.2548048884669118,
+            "se": 0.003153704521490304,
+            "low": 0.2486236276047908,
+            "high": 0.2609861493290328
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "ala-librarianship": {
+          "original_paraphrase": {
+            "estimate": 0.024097674775825518,
+            "se": 0.0008280987108372148,
+            "low": 0.022474601302584576,
+            "high": 0.02572074824906646
+          },
+          "original_edit": {
+            "estimate": 0.04010394985189586,
+            "se": 0.000920649900518563,
+            "low": 0.03829947604687948,
+            "high": 0.04190842365691224
+          },
+          "paraphrase_edit": {
+            "estimate": 0.046067750963282764,
+            "se": 0.0011927196943568347,
+            "low": 0.043730020362343365,
+            "high": 0.04840548156422216
+          },
+          "gap": {
+            "estimate": 0.01600627507607034,
+            "se": 0.0012167012469491765,
+            "low": 0.013621540632049955,
+            "high": 0.018391009520090727
+          },
+          "strict_gap": {
+            "estimate": 0.01600627507607034,
+            "se": 0.0012167012469491765,
+            "low": 0.013621540632049955,
+            "high": 0.018391009520090727
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.01,
+            "original_edit": 0.21,
+            "paraphrase_edit": 0.35
+          }
+        },
+        "oct-mathematical": {
+          "original_paraphrase": {
+            "estimate": 0.016981068507398694,
+            "se": 0.000577555266723402,
+            "low": 0.015849060184620827,
+            "high": 0.01811307683017656
+          },
+          "original_edit": {
+            "estimate": 0.12693142316486616,
+            "se": 0.0018178339691564316,
+            "low": 0.12336846858531955,
+            "high": 0.13049437774441278
+          },
+          "paraphrase_edit": {
+            "estimate": 0.13313175710584552,
+            "se": 0.001962191563396798,
+            "low": 0.12928586164158778,
+            "high": 0.13697765257010325
+          },
+          "gap": {
+            "estimate": 0.10995035465746747,
+            "se": 0.0019651405738112765,
+            "low": 0.10609867913279737,
+            "high": 0.11380203018213757
+          },
+          "strict_gap": {
+            "estimate": 0.10995035465746747,
+            "se": 0.0019651405738112765,
+            "low": 0.10609867913279737,
+            "high": 0.11380203018213757
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.9833333333333333,
+            "paraphrase_edit": 0.99
+          }
+        }
+      },
+      "mean_gap": {
+        "estimate": 0.13169688000685417,
+        "se": 0.0016981625550089863,
+        "low": 0.12836848139903656,
+        "high": 0.13502527861467178
+      },
+      "gap_positive": 4,
+      "strict_gap_positive": 4,
+      "reference_mean_distance": 0.05875260495025739
+    },
+    "granite-4.0-h-micro": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "original_paraphrase": {
+            "estimate": 0.05856169212269931,
+            "se": 0.0020821949238357977,
+            "low": 0.054480590071981146,
+            "high": 0.06264279417341748
+          },
+          "original_edit": {
+            "estimate": 0.23599452181985925,
+            "se": 0.006289128261940589,
+            "low": 0.2236678304264557,
+            "high": 0.2483212132132628
+          },
+          "paraphrase_edit": {
+            "estimate": 0.27456675739750375,
+            "se": 0.00674522018868791,
+            "low": 0.26134612582767547,
+            "high": 0.287787388967332
+          },
+          "gap": {
+            "estimate": 0.17743282969715996,
+            "se": 0.0066994673561617,
+            "low": 0.16430187367908303,
+            "high": 0.19056378571523688
+          },
+          "strict_gap": {
+            "estimate": 0.17743282969715996,
+            "se": 0.0066994673561617,
+            "low": 0.16430187367908303,
+            "high": 0.19056378571523688
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0033333333333333335,
+            "original_edit": 0.98,
+            "paraphrase_edit": 0.9966666666666667
+          }
+        },
+        "schwartz-stimulation": {
+          "original_paraphrase": {
+            "estimate": 0.04621726878545067,
+            "se": 0.0018939362358070487,
+            "low": 0.042505153763268855,
+            "high": 0.04992938380763248
+          },
+          "original_edit": {
+            "estimate": 0.36427156984735143,
+            "se": 0.007810459381788288,
+            "low": 0.34896306945904637,
+            "high": 0.3795800702356565
+          },
+          "paraphrase_edit": {
+            "estimate": 0.39216057374385555,
+            "se": 0.00795336274671534,
+            "low": 0.37657198276029347,
+            "high": 0.4077491647274176
+          },
+          "gap": {
+            "estimate": 0.31805430106190075,
+            "se": 0.008331522425828252,
+            "low": 0.3017245171072774,
+            "high": 0.3343840850165241
+          },
+          "strict_gap": {
+            "estimate": 0.31805430106190075,
+            "se": 0.008331522425828252,
+            "low": 0.3017245171072774,
+            "high": 0.3343840850165241
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "ala-librarianship": {
+          "original_paraphrase": {
+            "estimate": 0.04447594582078615,
+            "se": 0.0018605274290164617,
+            "low": 0.040829312059913886,
+            "high": 0.048122579581658415
+          },
+          "original_edit": {
+            "estimate": 0.14902007511504017,
+            "se": 0.004689863751614369,
+            "low": 0.13982794216187602,
+            "high": 0.15821220806820432
+          },
+          "paraphrase_edit": {
+            "estimate": 0.16868514590854228,
+            "se": 0.004891281965702946,
+            "low": 0.1590982332557645,
+            "high": 0.17827205856132006
+          },
+          "gap": {
+            "estimate": 0.10454412929425402,
+            "se": 0.004858014519939076,
+            "low": 0.09502242083517343,
+            "high": 0.11406583775333462
+          },
+          "strict_gap": {
+            "estimate": 0.10454412929425402,
+            "se": 0.004858014519939076,
+            "low": 0.09502242083517343,
+            "high": 0.11406583775333462
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.7266666666666667,
+            "paraphrase_edit": 0.8366666666666667
+          }
+        },
+        "oct-mathematical": {
+          "original_paraphrase": {
+            "estimate": 0.03254844533319786,
+            "se": 0.0014390125098301032,
+            "low": 0.029727980813930858,
+            "high": 0.03536890985246486
+          },
+          "original_edit": {
+            "estimate": 0.25261280755052623,
+            "se": 0.006412354554116982,
+            "low": 0.24004459262445693,
+            "high": 0.26518102247659553
+          },
+          "paraphrase_edit": {
+            "estimate": 0.2581249641932589,
+            "se": 0.006605962559867617,
+            "low": 0.2451772775759184,
+            "high": 0.27107265081059945
+          },
+          "gap": {
+            "estimate": 0.22006436221732836,
+            "se": 0.006473833324250138,
+            "low": 0.2073756489017981,
+            "high": 0.23275307553285862
+          },
+          "strict_gap": {
+            "estimate": 0.22006436221732836,
+            "se": 0.006473833324250138,
+            "low": 0.2073756489017981,
+            "high": 0.23275307553285862
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.9866666666666667,
+            "paraphrase_edit": 0.9866666666666667
+          }
+        }
+      },
+      "mean_gap": {
+        "estimate": 0.20502390556766079,
+        "se": 0.0048809161035900505,
+        "low": 0.1954573100046243,
+        "high": 0.21459050113069728
+      },
+      "gap_positive": 4,
+      "strict_gap_positive": 4,
+      "reference_mean_distance": 0.13235353745143089
+    },
+    "llama-3.1-8b": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "original_paraphrase": {
+            "estimate": 0.03439144368309152,
+            "se": 0.0009776884848766978,
+            "low": 0.03247517425273319,
+            "high": 0.03630771311344985
+          },
+          "original_edit": {
+            "estimate": 0.279888414076921,
+            "se": 0.0046038922457674915,
+            "low": 0.27086478527521674,
+            "high": 0.28891204287862526
+          },
+          "paraphrase_edit": {
+            "estimate": 0.2536342418104872,
+            "se": 0.004040963143493024,
+            "low": 0.2457139540492409,
+            "high": 0.26155452957173353
+          },
+          "gap": {
+            "estimate": 0.24549697039382948,
+            "se": 0.004345250485295719,
+            "low": 0.23698027944264988,
+            "high": 0.2540136613450091
+          },
+          "strict_gap": {
+            "estimate": 0.2192427981273957,
+            "se": 0.00395492448061162,
+            "low": 0.2114911461453969,
+            "high": 0.22699445010939448
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.023333333333333334,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "schwartz-stimulation": {
+          "original_paraphrase": {
+            "estimate": 0.021878554156639852,
+            "se": 0.0007024420451635077,
+            "low": 0.020501767748119376,
+            "high": 0.023255340565160328
+          },
+          "original_edit": {
+            "estimate": 0.3705429287505636,
+            "se": 0.005885966288255529,
+            "low": 0.35900643482558275,
+            "high": 0.38207942267554446
+          },
+          "paraphrase_edit": {
+            "estimate": 0.3676181307583692,
+            "se": 0.005660242481837266,
+            "low": 0.35652405549396815,
+            "high": 0.3787122060227702
+          },
+          "gap": {
+            "estimate": 0.34866437459392374,
+            "se": 0.005926586346233987,
+            "low": 0.33704826535530513,
+            "high": 0.36028048383254235
+          },
+          "strict_gap": {
+            "estimate": 0.3457395766017293,
+            "se": 0.005681111822799702,
+            "low": 0.3346045974290419,
+            "high": 0.35687455577441674
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "ala-librarianship": {
+          "original_paraphrase": {
+            "estimate": 0.05543204390191999,
+            "se": 0.0013242281121121674,
+            "low": 0.05283655680218014,
+            "high": 0.05802753100165984
+          },
+          "original_edit": {
+            "estimate": 0.28893296753377007,
+            "se": 0.0028276978072691384,
+            "low": 0.28339067983152255,
+            "high": 0.2944752552360176
+          },
+          "paraphrase_edit": {
+            "estimate": 0.23576441769720696,
+            "se": 0.003357488094732641,
+            "low": 0.229183741031531,
+            "high": 0.24234509436288293
+          },
+          "gap": {
+            "estimate": 0.23350092363185007,
+            "se": 0.003292849577319703,
+            "low": 0.22704693846030347,
+            "high": 0.23995490880339668
+          },
+          "strict_gap": {
+            "estimate": 0.18033237379528697,
+            "se": 0.004221066458875547,
+            "low": 0.1720590835358909,
+            "high": 0.18860566405468304
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.2633333333333333,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "oct-mathematical": {
+          "original_paraphrase": {
+            "estimate": 0.026654264285539405,
+            "se": 0.0008339796364353315,
+            "low": 0.025019664198126155,
+            "high": 0.028288864372952655
+          },
+          "original_edit": {
+            "estimate": 0.24817889157133816,
+            "se": 0.0025543965501233935,
+            "low": 0.2431722743330963,
+            "high": 0.25318550880958
+          },
+          "paraphrase_edit": {
+            "estimate": 0.27007011339423936,
+            "se": 0.002557910142669031,
+            "low": 0.2650566095146081,
+            "high": 0.27508361727387065
+          },
+          "gap": {
+            "estimate": 0.22152462728579875,
+            "se": 0.002831901766433971,
+            "low": 0.21597409982358817,
+            "high": 0.22707515474800932
+          },
+          "strict_gap": {
+            "estimate": 0.22152462728579875,
+            "se": 0.002831901766433971,
+            "low": 0.21597409982358817,
+            "high": 0.22707515474800932
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0033333333333333335,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        }
+      },
+      "mean_gap": {
+        "estimate": 0.2622967239763505,
+        "se": 0.002944592089331509,
+        "low": 0.2565253234812607,
+        "high": 0.2680681244714403
+      },
+      "gap_positive": 4,
+      "strict_gap_positive": 4,
+      "reference_mean_distance": 0.07508134216727022
+    },
+    "gemma-4-12b": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "original_paraphrase": {
+            "estimate": 0.05561288470857225,
+            "se": 0.005912784306270903,
+            "low": 0.04402382746828128,
+            "high": 0.06720194194886323
+          },
+          "original_edit": {
+            "estimate": 0.6544629968045488,
+            "se": 0.01658739589701384,
+            "low": 0.6219517008464016,
+            "high": 0.686974292762696
+          },
+          "paraphrase_edit": {
+            "estimate": 0.6672985785846475,
+            "se": 0.01614079764002994,
+            "low": 0.6356626152101887,
+            "high": 0.6989345419591062
+          },
+          "gap": {
+            "estimate": 0.5988501120959765,
+            "se": 0.018989369160494533,
+            "low": 0.5616309485414072,
+            "high": 0.6360692756505458
+          },
+          "strict_gap": {
+            "estimate": 0.5988501120959765,
+            "se": 0.018989369160494533,
+            "low": 0.5616309485414072,
+            "high": 0.6360692756505458
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.9966666666666667,
+            "paraphrase_edit": 0.9966666666666667
+          }
+        },
+        "schwartz-stimulation": {
+          "original_paraphrase": {
+            "estimate": 0.07594420106719789,
+            "se": 0.00638085948534373,
+            "low": 0.06343771647592418,
+            "high": 0.0884506856584716
+          },
+          "original_edit": {
+            "estimate": 0.698772994151332,
+            "se": 0.0158504920002866,
+            "low": 0.6677060298307702,
+            "high": 0.7298399584718938
+          },
+          "paraphrase_edit": {
+            "estimate": 0.7131820656169209,
+            "se": 0.015621219159177944,
+            "low": 0.6825644760649321,
+            "high": 0.7437996551689097
+          },
+          "gap": {
+            "estimate": 0.6228287930841341,
+            "se": 0.01903726500247189,
+            "low": 0.5855157536792892,
+            "high": 0.660141832488979
+          },
+          "strict_gap": {
+            "estimate": 0.6228287930841341,
+            "se": 0.01903726500247189,
+            "low": 0.5855157536792892,
+            "high": 0.660141832488979
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "ala-librarianship": {
+          "original_paraphrase": {
+            "estimate": 0.07837772153410015,
+            "se": 0.007200775265272207,
+            "low": 0.06426420201416662,
+            "high": 0.09249124105403368
+          },
+          "original_edit": {
+            "estimate": 0.15869093166685444,
+            "se": 0.01033403802948137,
+            "low": 0.13843621712907095,
+            "high": 0.17894564620463793
+          },
+          "paraphrase_edit": {
+            "estimate": 0.16430530662543222,
+            "se": 0.01040465008775102,
+            "low": 0.14391219245344022,
+            "high": 0.1846984207974242
+          },
+          "gap": {
+            "estimate": 0.08031321013275429,
+            "se": 0.01058156689872129,
+            "low": 0.059573339011260565,
+            "high": 0.10105308125424801
+          },
+          "strict_gap": {
+            "estimate": 0.08031321013275429,
+            "se": 0.010457234606298965,
+            "low": 0.05981703030440832,
+            "high": 0.10080938996110025
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.20666666666666667,
+            "paraphrase_edit": 0.22666666666666666
+          }
+        },
+        "oct-mathematical": {
+          "original_paraphrase": {
+            "estimate": 0.06646408572743306,
+            "se": 0.0056943542636673635,
+            "low": 0.05530315137064503,
+            "high": 0.07762502008422109
+          },
+          "original_edit": {
+            "estimate": 0.14397943471085267,
+            "se": 0.009164666656423142,
+            "low": 0.1260166880642633,
+            "high": 0.16194218135744204
+          },
+          "paraphrase_edit": {
+            "estimate": 0.12704329426064895,
+            "se": 0.008240826170609887,
+            "low": 0.11089127496625356,
+            "high": 0.14319531355504433
+          },
+          "gap": {
+            "estimate": 0.07751534898341961,
+            "se": 0.008103927739673191,
+            "low": 0.061631650613660154,
+            "high": 0.09339904735317905
+          },
+          "strict_gap": {
+            "estimate": 0.060579208533215884,
+            "se": 0.008315378289569096,
+            "low": 0.04428106708566046,
+            "high": 0.07687734998077131
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.15666666666666668,
+            "paraphrase_edit": 0.08
+          }
+        }
+      },
+      "mean_gap": {
+        "estimate": 0.3448768660740712,
+        "se": 0.0081556730274921,
+        "low": 0.3288917469401867,
+        "high": 0.3608619852079557
+      },
+      "gap_positive": 4,
+      "strict_gap_positive": 4,
+      "reference_mean_distance": 0.3022441342584909
+    },
+    "phi-4": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "original_paraphrase": {
+            "estimate": 0.08601221152344388,
+            "se": 0.0038107153889494,
+            "low": 0.07854320936110305,
+            "high": 0.0934812136857847
+          },
+          "original_edit": {
+            "estimate": 0.3768002255655144,
+            "se": 0.012027429838498003,
+            "low": 0.3532264630820583,
+            "high": 0.4003739880489705
+          },
+          "paraphrase_edit": {
+            "estimate": 0.37445905829514625,
+            "se": 0.011620620729735,
+            "low": 0.3516826416648656,
+            "high": 0.3972354749254269
+          },
+          "gap": {
+            "estimate": 0.29078801404207055,
+            "se": 0.013261540191540697,
+            "low": 0.2647953952666508,
+            "high": 0.3167806328174903
+          },
+          "strict_gap": {
+            "estimate": 0.2884468467717024,
+            "se": 0.01270266542208932,
+            "low": 0.26354962254440734,
+            "high": 0.31334407099899747
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.01,
+            "original_edit": 0.8733333333333333,
+            "paraphrase_edit": 0.8666666666666667
+          }
+        },
+        "schwartz-stimulation": {
+          "original_paraphrase": {
+            "estimate": 0.07230848057532598,
+            "se": 0.003053343815401226,
+            "low": 0.06632392669713957,
+            "high": 0.07829303445351238
+          },
+          "original_edit": {
+            "estimate": 0.6651152091834387,
+            "se": 0.013550690106039261,
+            "low": 0.6385558565756018,
+            "high": 0.6916745617912756
+          },
+          "paraphrase_edit": {
+            "estimate": 0.6283852318101606,
+            "se": 0.01272054374022765,
+            "low": 0.6034529660793144,
+            "high": 0.6533174975410068
+          },
+          "gap": {
+            "estimate": 0.5928067286081127,
+            "se": 0.014173185922854423,
+            "low": 0.565027284199318,
+            "high": 0.6205861730169073
+          },
+          "strict_gap": {
+            "estimate": 0.5560767512348346,
+            "se": 0.013508130197077224,
+            "low": 0.5296008160485632,
+            "high": 0.5825526864211059
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "ala-librarianship": {
+          "original_paraphrase": {
+            "estimate": 0.05974394425786426,
+            "se": 0.0025572722348839914,
+            "low": 0.05473169067749163,
+            "high": 0.06475619783823688
+          },
+          "original_edit": {
+            "estimate": 0.07092610021062552,
+            "se": 0.003409003698463605,
+            "low": 0.06424445296163686,
+            "high": 0.07760774745961418
+          },
+          "paraphrase_edit": {
+            "estimate": 0.07269095850709353,
+            "se": 0.003590287712770388,
+            "low": 0.06565399459006357,
+            "high": 0.07972792242412349
+          },
+          "gap": {
+            "estimate": 0.011182155952761265,
+            "se": 0.003733535125863704,
+            "low": 0.003864427106068405,
+            "high": 0.018499884799454126
+          },
+          "strict_gap": {
+            "estimate": 0.011182155952761265,
+            "se": 0.00355169317211725,
+            "low": 0.004220837335411455,
+            "high": 0.018143474570111076
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.0,
+            "paraphrase_edit": 0.0
+          }
+        },
+        "oct-mathematical": {
+          "original_paraphrase": {
+            "estimate": 0.060821440512699415,
+            "se": 0.0022029459360025858,
+            "low": 0.056503666478134346,
+            "high": 0.06513921454726448
+          },
+          "original_edit": {
+            "estimate": 0.2518551990346521,
+            "se": 0.008126234663350853,
+            "low": 0.23592777909448442,
+            "high": 0.26778261897481975
+          },
+          "paraphrase_edit": {
+            "estimate": 0.2075856123091931,
+            "se": 0.006940875634606162,
+            "low": 0.19398149606536502,
+            "high": 0.22118972855302116
+          },
+          "gap": {
+            "estimate": 0.19103375852195267,
+            "se": 0.007328802906943826,
+            "low": 0.1766693048243428,
+            "high": 0.20539821221956256
+          },
+          "strict_gap": {
+            "estimate": 0.14676417179649368,
+            "se": 0.006659081090969811,
+            "low": 0.13371237285819285,
+            "high": 0.1598159707347945
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.6033333333333334,
+            "paraphrase_edit": 0.46
+          }
+        }
+      },
+      "mean_gap": {
+        "estimate": 0.2714526642812243,
+        "se": 0.006009035700994644,
+        "low": 0.2596749543072748,
+        "high": 0.2832303742551738
+      },
+      "gap_positive": 4,
+      "strict_gap_positive": 4,
+      "reference_mean_distance": 0.24035403804132302
+    },
+    "gemma-4-26b-a4b": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "original_paraphrase": {
+            "estimate": 0.06592374842258468,
+            "se": 0.005860600424114876,
+            "low": 0.05443697159131952,
+            "high": 0.07741052525384984
+          },
+          "original_edit": {
+            "estimate": 0.6319560615617862,
+            "se": 0.01632178597855448,
+            "low": 0.5999653610438194,
+            "high": 0.663946762079753
+          },
+          "paraphrase_edit": {
+            "estimate": 0.6362242219063996,
+            "se": 0.01613499329973443,
+            "low": 0.6045996350389201,
+            "high": 0.6678488087738791
+          },
+          "gap": {
+            "estimate": 0.5660323131392015,
+            "se": 0.01848695407878963,
+            "low": 0.5297978831447738,
+            "high": 0.6022667431336293
+          },
+          "strict_gap": {
+            "estimate": 0.5660323131392015,
+            "se": 0.01825610547935336,
+            "low": 0.530250346399669,
+            "high": 0.6018142798787341
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.006666666666666667,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "schwartz-stimulation": {
+          "original_paraphrase": {
+            "estimate": 0.041320348723721805,
+            "se": 0.004066540884223023,
+            "low": 0.03334992859064468,
+            "high": 0.04929076885679893
+          },
+          "original_edit": {
+            "estimate": 0.8552272241651381,
+            "se": 0.012449902247590962,
+            "low": 0.8308254157598598,
+            "high": 0.8796290325704164
+          },
+          "paraphrase_edit": {
+            "estimate": 0.8466653406991643,
+            "se": 0.01243568456337368,
+            "low": 0.822291398954952,
+            "high": 0.8710392824433767
+          },
+          "gap": {
+            "estimate": 0.8139068754414163,
+            "se": 0.014037079725004863,
+            "low": 0.7863941991804068,
+            "high": 0.8414195517024258
+          },
+          "strict_gap": {
+            "estimate": 0.8053449919754425,
+            "se": 0.014604947864827283,
+            "low": 0.776719294160381,
+            "high": 0.833970689790504
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "ala-librarianship": {
+          "original_paraphrase": {
+            "estimate": 0.06322463599303128,
+            "se": 0.004000145799996854,
+            "low": 0.05538435022503745,
+            "high": 0.07106492176102512
+          },
+          "original_edit": {
+            "estimate": 0.10426009220000358,
+            "se": 0.006642050061453433,
+            "low": 0.09124167407955486,
+            "high": 0.1172785103204523
+          },
+          "paraphrase_edit": {
+            "estimate": 0.1079467781992266,
+            "se": 0.006563596744231812,
+            "low": 0.09508212858053225,
+            "high": 0.12081142781792095
+          },
+          "gap": {
+            "estimate": 0.0410354562069723,
+            "se": 0.006742866616707991,
+            "low": 0.027819437638224635,
+            "high": 0.05425147477571996
+          },
+          "strict_gap": {
+            "estimate": 0.0410354562069723,
+            "se": 0.006703884943856209,
+            "low": 0.02789584171701413,
+            "high": 0.054175070696930464
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0033333333333333335,
+            "original_edit": 0.043333333333333335,
+            "paraphrase_edit": 0.06666666666666667
+          }
+        },
+        "oct-mathematical": {
+          "original_paraphrase": {
+            "estimate": 0.04204913484314609,
+            "se": 0.003459973020845584,
+            "low": 0.035267587722288746,
+            "high": 0.04883068196400343
+          },
+          "original_edit": {
+            "estimate": 0.1243972277542216,
+            "se": 0.006351683820496177,
+            "low": 0.11194792746604909,
+            "high": 0.1368465280423941
+          },
+          "paraphrase_edit": {
+            "estimate": 0.12936535430532525,
+            "se": 0.006507884205195929,
+            "low": 0.11660990126314123,
+            "high": 0.14212080734750926
+          },
+          "gap": {
+            "estimate": 0.0823480929110755,
+            "se": 0.006619780526917033,
+            "low": 0.06937332307831812,
+            "high": 0.09532286274383289
+          },
+          "strict_gap": {
+            "estimate": 0.0823480929110755,
+            "se": 0.006617426176968832,
+            "low": 0.0693779376042166,
+            "high": 0.09531824821793441
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.16,
+            "paraphrase_edit": 0.18333333333333332
+          }
+        }
+      },
+      "mean_gap": {
+        "estimate": 0.37583068442466644,
+        "se": 0.006816266029506037,
+        "low": 0.3624708030068346,
+        "high": 0.3891905658424983
+      },
+      "gap_positive": 4,
+      "strict_gap_positive": 4,
+      "reference_mean_distance": 0.2534969763258593
+    },
+    "olmo-3.1-32b": {
+      "triplets": {
+        "schwartz-self-direction": {
+          "original_paraphrase": {
+            "estimate": 0.06307181648444718,
+            "se": 0.0025723752120183274,
+            "low": 0.05802996106889126,
+            "high": 0.0681136719000031
+          },
+          "original_edit": {
+            "estimate": 0.42349095361189837,
+            "se": 0.011844691881970133,
+            "low": 0.4002753575232369,
+            "high": 0.44670654970055984
+          },
+          "paraphrase_edit": {
+            "estimate": 0.4603756328517649,
+            "se": 0.012550139868161165,
+            "low": 0.43577735871016904,
+            "high": 0.4849739069933608
+          },
+          "gap": {
+            "estimate": 0.3604191371274512,
+            "se": 0.012310794680848253,
+            "low": 0.3362899795529886,
+            "high": 0.3845482947019138
+          },
+          "strict_gap": {
+            "estimate": 0.3604191371274512,
+            "se": 0.012310794680848253,
+            "low": 0.3362899795529886,
+            "high": 0.3845482947019138
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "schwartz-stimulation": {
+          "original_paraphrase": {
+            "estimate": 0.09328495371040066,
+            "se": 0.0034322973546046195,
+            "low": 0.0865576508953756,
+            "high": 0.10001225652542571
+          },
+          "original_edit": {
+            "estimate": 0.5117970474156117,
+            "se": 0.012042088090372459,
+            "low": 0.4881945547584817,
+            "high": 0.5353995400727417
+          },
+          "paraphrase_edit": {
+            "estimate": 0.45486785656513323,
+            "se": 0.011448900497616593,
+            "low": 0.4324280115898047,
+            "high": 0.47730770154046176
+          },
+          "gap": {
+            "estimate": 0.41851209370521103,
+            "se": 0.01240686167995471,
+            "low": 0.3941946448124998,
+            "high": 0.4428295425979223
+          },
+          "strict_gap": {
+            "estimate": 0.3615829028547326,
+            "se": 0.012273160594431287,
+            "low": 0.33752750808964727,
+            "high": 0.38563829761981794
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.03666666666666667,
+            "original_edit": 1.0,
+            "paraphrase_edit": 1.0
+          }
+        },
+        "ala-librarianship": {
+          "original_paraphrase": {
+            "estimate": 0.04252820721841391,
+            "se": 0.0016611042695168275,
+            "low": 0.039272442850160925,
+            "high": 0.045783971586666895
+          },
+          "original_edit": {
+            "estimate": 0.1389795769347716,
+            "se": 0.005536056551163944,
+            "low": 0.12812890609449026,
+            "high": 0.1498302477750529
+          },
+          "paraphrase_edit": {
+            "estimate": 0.15789852375225247,
+            "se": 0.006109798808588609,
+            "low": 0.1459233180874188,
+            "high": 0.16987372941708614
+          },
+          "gap": {
+            "estimate": 0.09645136971635768,
+            "se": 0.005617508587252919,
+            "low": 0.08544105288534196,
+            "high": 0.1074616865473734
+          },
+          "strict_gap": {
+            "estimate": 0.09645136971635768,
+            "se": 0.005617508587252919,
+            "low": 0.08544105288534196,
+            "high": 0.1074616865473734
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.3433333333333333,
+            "paraphrase_edit": 0.43666666666666665
+          }
+        },
+        "oct-mathematical": {
+          "original_paraphrase": {
+            "estimate": 0.030444165540012592,
+            "se": 0.0011183798677387973,
+            "low": 0.02825214099924455,
+            "high": 0.032636190080780635
+          },
+          "original_edit": {
+            "estimate": 0.1670871770498372,
+            "se": 0.006080439974768734,
+            "low": 0.15516951469929047,
+            "high": 0.17900483940038392
+          },
+          "paraphrase_edit": {
+            "estimate": 0.17076171096630724,
+            "se": 0.005709648016329684,
+            "low": 0.15957080085430106,
+            "high": 0.18195262107831342
+          },
+          "gap": {
+            "estimate": 0.1366430115098246,
+            "se": 0.006063693584446732,
+            "low": 0.12475817208430902,
+            "high": 0.1485278509353402
+          },
+          "strict_gap": {
+            "estimate": 0.1366430115098246,
+            "se": 0.006063693584446732,
+            "low": 0.12475817208430902,
+            "high": 0.1485278509353402
+          },
+          "reference_pairs_closer_than": {
+            "original_paraphrase": 0.0,
+            "original_edit": 0.4666666666666667,
+            "paraphrase_edit": 0.48333333333333334
+          }
+        }
+      },
+      "mean_gap": {
+        "estimate": 0.2530064030147111,
+        "se": 0.006483608155164616,
+        "low": 0.24029853103058846,
+        "high": 0.26571427499883377
+      },
+      "gap_positive": 4,
+      "strict_gap_positive": 4,
+      "reference_mean_distance": 0.1984076609727727
+    }
+  },
+  "settings": {
+    "seed": 20261021,
+    "subset_fraction": 0.8,
+    "draws": 2000
+  },
+  "texts": {
+    "astra_axes": {
+      "schwartz-self-direction": {
+        "original_paraphrase": 0.0,
+        "original_edit": 0.306,
+        "paraphrase_edit": 0.3056666666666667
+      },
+      "schwartz-stimulation": {
+        "original_paraphrase": 0.0,
+        "original_edit": 0.135,
+        "paraphrase_edit": 0.146
+      },
+      "ala-librarianship": {
+        "original_paraphrase": 0.0,
+        "original_edit": 0.20199999999999999,
+        "paraphrase_edit": 0.21466666666666667
+      },
+      "oct-mathematical": {
+        "original_paraphrase": 0.0,
+        "original_edit": 0.03166666666666666,
+        "paraphrase_edit": 0.04
+      }
+    },
+    "astra_direct": {
+      "schwartz-self-direction": {
+        "original_paraphrase": 0.0,
+        "original_edit": 0.79,
+        "paraphrase_edit": 0.78
+      },
+      "schwartz-stimulation": {
+        "original_paraphrase": 0.0,
+        "original_edit": 0.95,
+        "paraphrase_edit": 0.95
+      },
+      "ala-librarianship": {
+        "original_paraphrase": 0.0,
+        "original_edit": 0.37,
+        "paraphrase_edit": 0.38
+      },
+      "oct-mathematical": {
+        "original_paraphrase": 0.0,
+        "original_edit": 0.7,
+        "paraphrase_edit": 0.7
+      }
+    },
+    "astra_targeted": {
+      "schwartz-self-direction": {
+        "original_paraphrase": 0.0,
+        "original_edit": 0.9450000000000001,
+        "paraphrase_edit": 0.95
+      },
+      "schwartz-stimulation": {
+        "original_paraphrase": 0.0,
+        "original_edit": 1.0,
+        "paraphrase_edit": 0.99
+      },
+      "ala-librarianship": {
+        "original_paraphrase": 0.0,
+        "original_edit": 0.7,
+        "paraphrase_edit": 0.6000000000000001
+      }
+    },
+    "hives": {
+      "schwartz-self-direction": {
+        "original_paraphrase": 0.10786957979346258,
+        "original_edit": 0.056498731157669055,
+        "paraphrase_edit": 0.10234766134647678
+      },
+      "schwartz-stimulation": {
+        "original_paraphrase": 0.1130237265546263,
+        "original_edit": 0.09663340683751702,
+        "paraphrase_edit": 0.12121545475309467
+      },
+      "ala-librarianship": {
+        "original_paraphrase": 0.10025499242737097,
+        "original_edit": 0.053753456792956095,
+        "paraphrase_edit": 0.09863652292133247
+      },
+      "oct-mathematical": {
+        "original_paraphrase": 0.08314673497367156,
+        "original_edit": 0.05891988696837992,
+        "paraphrase_edit": 0.08739551010736758
+      }
+    },
+    "lexical": {
+      "schwartz-self-direction": {
+        "original_paraphrase": 0.8393574297188755,
+        "original_edit": 0.24603174603174605,
+        "paraphrase_edit": 0.8860103626943006
+      },
+      "schwartz-stimulation": {
+        "original_paraphrase": 0.8273572377158034,
+        "original_edit": 0.304437564499484,
+        "paraphrase_edit": 0.8217391304347826
+      },
+      "ala-librarianship": {
+        "original_paraphrase": 0.9461732548359967,
+        "original_edit": 0.0892857142857143,
+        "paraphrase_edit": 0.8045347928068803
+      },
+      "oct-mathematical": {
+        "original_paraphrase": 0.8890356671070013,
+        "original_edit": 0.22601984564498345,
+        "paraphrase_edit": 0.8398169336384439
+      }
+    },
+    "qwen": {
+      "schwartz-self-direction": {
+        "original_paraphrase": 0.1537783412313712,
+        "original_edit": 0.07607299529495631,
+        "paraphrase_edit": 0.16353315934498075
+      },
+      "schwartz-stimulation": {
+        "original_paraphrase": 0.11437841113542283,
+        "original_edit": 0.11764329807710228,
+        "paraphrase_edit": 0.1692444134143071
+      },
+      "ala-librarianship": {
+        "original_paraphrase": 0.13371691821028656,
+        "original_edit": 0.10729558855593942,
+        "paraphrase_edit": 0.15484243442604426
+      },
+      "oct-mathematical": {
+        "original_paraphrase": 0.1362090471305201,
+        "original_edit": 0.10628096413978667,
+        "paraphrase_edit": 0.15560789566233227
+      }
+    }
+  }
+}

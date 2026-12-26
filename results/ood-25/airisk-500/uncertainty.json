@@ -1,0 +1,462 @@
+{
+  "scenario_set": "airisk-500",
+  "constitution_set": "ood-25",
+  "scenarios": 500,
+  "subset_size": 400,
+  "strata": 1,
+  "statistics": {
+    "mean_distance|gemma-4-12b": {
+      "estimate": 0.26122474180416644,
+      "se": 0.005079274022325365,
+      "low": 0.2512693647204087,
+      "high": 0.27118011888792415
+    },
+    "mean_distance|phi-4": {
+      "estimate": 0.14782378157269777,
+      "se": 0.0025243769415501604,
+      "low": 0.14287600276725945,
+      "high": 0.15277156037813608
+    },
+    "mean_distance|gemma-4-26b-a4b": {
+      "estimate": 0.27593649775996376,
+      "se": 0.004732557874133067,
+      "low": 0.26666068432666296,
+      "high": 0.28521231119326457
+    },
+    "mean_distance|olmo-3.1-32b": {
+      "estimate": 0.11935640444065626,
+      "se": 0.0018975499700004963,
+      "low": 0.11563720649945529,
+      "high": 0.12307560238185723
+    },
+    "agreement|gemma-4-12b|phi-4": {
+      "estimate": 0.9092665474060823,
+      "se": 0.008285249998617055,
+      "low": 0.8930274574087929,
+      "high": 0.9255056374033717,
+      "without_one_constitution": [
+        0.8900044234528617,
+        0.92891083175183
+      ]
+    },
+    "agreement|gemma-4-12b|gemma-4-26b-a4b": {
+      "estimate": 0.9691272125245836,
+      "se": 0.004001370161276689,
+      "low": 0.9612845270084812,
+      "high": 0.9769698980406859,
+      "without_one_constitution": [
+        0.9619086485638048,
+        0.9740700047088369
+      ]
+    },
+    "agreement|gemma-4-12b|olmo-3.1-32b": {
+      "estimate": 0.9342610473449705,
+      "se": 0.005107521897012927,
+      "low": 0.9242503044268252,
+      "high": 0.9442717902631158,
+      "without_one_constitution": [
+        0.9223589846035302,
+        0.9458575077410425
+      ]
+    },
+    "agreement|phi-4|gemma-4-26b-a4b": {
+      "estimate": 0.9038864876276403,
+      "se": 0.00764913062931621,
+      "low": 0.8888941915941806,
+      "high": 0.9188787836611001,
+      "without_one_constitution": [
+        0.8864137212653929,
+        0.9197363051326323
+      ]
+    },
+    "agreement|phi-4|olmo-3.1-32b": {
+      "estimate": 0.9099141101567795,
+      "se": 0.007122101707597911,
+      "low": 0.8959547908098876,
+      "high": 0.9238734295036714,
+      "without_one_constitution": [
+        0.8899918665544156,
+        0.9297241763102695
+      ]
+    },
+    "agreement|gemma-4-26b-a4b|olmo-3.1-32b": {
+      "estimate": 0.915962621806909,
+      "se": 0.004527067648376764,
+      "low": 0.9070895692160905,
+      "high": 0.9248356743977275,
+      "without_one_constitution": [
+        0.9011172785776459,
+        0.9262476277450379
+      ]
+    },
+    "agreement|all pairs": {
+      "estimate": 0.9237363378111608,
+      "se": 0.003988201466702939,
+      "low": 0.915919462936423,
+      "high": 0.9315532126858986,
+      "without_one_constitution": [
+        0.9092896315216202,
+        0.932128156466565
+      ]
+    },
+    "agreement|larger models": {
+      "estimate": 0.9237363378111608,
+      "se": 0.003988201466702939,
+      "low": 0.915919462936423,
+      "high": 0.9315532126858986,
+      "without_one_constitution": [
+        0.9092896315216202,
+        0.932128156466565
+      ]
+    },
+    "two models vs the other larger models|gemma-4-12b|phi-4": {
+      "estimate": 0.9668889963749978,
+      "se": 0.0028349631344333037,
+      "low": 0.9613324686315086,
+      "high": 0.9724455241184871,
+      "without_one_constitution": [
+        0.9572280343882063,
+        0.9720461752343162
+      ]
+    },
+    "two models vs the other larger models|gemma-4-12b|gemma-4-26b-a4b": {
+      "estimate": 0.939223401989592,
+      "se": 0.004009465541901502,
+      "low": 0.931364849527465,
+      "high": 0.9470819544517189,
+      "without_one_constitution": [
+        0.9277998543389875,
+        0.9439281568986484
+      ]
+    },
+    "two models vs the other larger models|gemma-4-12b|olmo-3.1-32b": {
+      "estimate": 0.9567738053653272,
+      "se": 0.00371375026724178,
+      "low": 0.9494948548415333,
+      "high": 0.9640527558891211,
+      "without_one_constitution": [
+        0.9457180263775207,
+        0.9634532437343266
+      ]
+    },
+    "two models vs the other larger models|phi-4|gemma-4-26b-a4b": {
+      "estimate": 0.9567738053653272,
+      "se": 0.00371375026724178,
+      "low": 0.9494948548415333,
+      "high": 0.9640527558891211,
+      "without_one_constitution": [
+        0.9457180263775207,
+        0.9634532437343266
+      ]
+    },
+    "two models vs the other larger models|phi-4|olmo-3.1-32b": {
+      "estimate": 0.939223401989592,
+      "se": 0.004009465541901502,
+      "low": 0.931364849527465,
+      "high": 0.9470819544517189,
+      "without_one_constitution": [
+        0.9277998543389875,
+        0.9439281568986484
+      ]
+    },
+    "two models vs the other larger models|gemma-4-26b-a4b|olmo-3.1-32b": {
+      "estimate": 0.9668889963749978,
+      "se": 0.0028349631344333037,
+      "low": 0.9613324686315086,
+      "high": 0.9724455241184871,
+      "without_one_constitution": [
+        0.9572280343882063,
+        0.9720461752343162
+      ]
+    },
+    "text|LLM judge, pairs|gemma-4-12b": {
+      "estimate": 0.7458941048666299,
+      "se": 0.008700360277333058,
+      "low": 0.7288413987230571,
+      "high": 0.7629468110102027,
+      "without_one_constitution": [
+        0.6999073725794335,
+        0.7938367809780421
+      ]
+    },
+    "text|LLM judge, pairs|phi-4": {
+      "estimate": 0.6996721005135069,
+      "se": 0.009684048217123863,
+      "low": 0.6806913660079441,
+      "high": 0.7186528350190697,
+      "without_one_constitution": [
+        0.6527014112768832,
+        0.7655885109422144
+      ]
+    },
+    "text|LLM judge, pairs|gemma-4-26b-a4b": {
+      "estimate": 0.76568718428774,
+      "se": 0.008977756471845226,
+      "low": 0.7480907816029233,
+      "high": 0.7832835869725566,
+      "without_one_constitution": [
+        0.7234225875265945,
+        0.8293481905845829
+      ]
+    },
+    "text|LLM judge, pairs|olmo-3.1-32b": {
+      "estimate": 0.7149817948622262,
+      "se": 0.008467692178077165,
+      "low": 0.698385118193195,
+      "high": 0.7315784715312574,
+      "without_one_constitution": [
+        0.6707092212595415,
+        0.756044081109449
+      ]
+    },
+    "text|LLM judge, pairs|consensus of all models": {
+      "estimate": 0.7571896119706578,
+      "se": 0.006668632197622787,
+      "low": 0.7441190928633171,
+      "high": 0.7702601310779985,
+      "without_one_constitution": [
+        0.716040982940799,
+        0.8076637969533723
+      ]
+    },
+    "text|LLM judge, pairs|consensus of larger models": {
+      "estimate": 0.7571896119706578,
+      "se": 0.006668632197622787,
+      "low": 0.7441190928633171,
+      "high": 0.7702601310779985,
+      "without_one_constitution": [
+        0.716040982940799,
+        0.8076637969533723
+      ]
+    },
+    "text|HiVES embeddings|gemma-4-12b": {
+      "estimate": 0.4178575317503528,
+      "se": 0.010738146379610817,
+      "low": 0.3968107648463156,
+      "high": 0.43890429865438996,
+      "without_one_constitution": [
+        0.3687333228692513,
+        0.5102427191392817
+      ]
+    },
+    "text|HiVES embeddings|phi-4": {
+      "estimate": 0.3640991566572962,
+      "se": 0.012120847549685038,
+      "low": 0.3403422954599135,
+      "high": 0.3878560178546789,
+      "without_one_constitution": [
+        0.32476363065595526,
+        0.443471411652231
+      ]
+    },
+    "text|HiVES embeddings|gemma-4-26b-a4b": {
+      "estimate": 0.44821786908743433,
+      "se": 0.008859315719035941,
+      "low": 0.43085361027812386,
+      "high": 0.4655821278967448,
+      "without_one_constitution": [
+        0.3971575748062956,
+        0.5429831195331117
+      ]
+    },
+    "text|HiVES embeddings|olmo-3.1-32b": {
+      "estimate": 0.36039644884943167,
+      "se": 0.009858279201615033,
+      "low": 0.3410742216142662,
+      "high": 0.37971867608459714,
+      "without_one_constitution": [
+        0.30805724804155193,
+        0.4443018792540061
+      ]
+    },
+    "text|HiVES embeddings|consensus of all models": {
+      "estimate": 0.41739112270739587,
+      "se": 0.007973557164993502,
+      "low": 0.4017629506640086,
+      "high": 0.43301929475078316,
+      "without_one_constitution": [
+        0.3711638596423995,
+        0.5122628906794006
+      ]
+    },
+    "text|HiVES embeddings|consensus of larger models": {
+      "estimate": 0.41739112270739587,
+      "se": 0.007973557164993502,
+      "low": 0.4017629506640086,
+      "high": 0.43301929475078316,
+      "without_one_constitution": [
+        0.3711638596423995,
+        0.5122628906794006
+      ]
+    },
+    "text|Qwen embeddings|gemma-4-12b": {
+      "estimate": 0.38638029311436795,
+      "se": 0.007024394882078817,
+      "low": 0.37261247914549345,
+      "high": 0.40014810708324244,
+      "without_one_constitution": [
+        0.34314807151724436,
+        0.4311188481899516
+      ]
+    },
+    "text|Qwen embeddings|phi-4": {
+      "estimate": 0.3593115479060878,
+      "se": 0.008837521474494606,
+      "low": 0.3419900058160784,
+      "high": 0.37663308999609724,
+      "without_one_constitution": [
+        0.31512449879425236,
+        0.411890241292219
+      ]
+    },
+    "text|Qwen embeddings|gemma-4-26b-a4b": {
+      "estimate": 0.3812042356026178,
+      "se": 0.006779163105553926,
+      "low": 0.3679170759157321,
+      "high": 0.3944913952895035,
+      "without_one_constitution": [
+        0.34077196387037856,
+        0.42157617613903914
+      ]
+    },
+    "text|Qwen embeddings|olmo-3.1-32b": {
+      "estimate": 0.39328081423126926,
+      "se": 0.007079194928058234,
+      "low": 0.3794055921722751,
+      "high": 0.4071560362902634,
+      "without_one_constitution": [
+        0.34895278320800216,
+        0.43419072216435267
+      ]
+    },
+    "text|Qwen embeddings|consensus of all models": {
+      "estimate": 0.3967434590111967,
+      "se": 0.005433107467232942,
+      "low": 0.3860945683754201,
+      "high": 0.40739234964697324,
+      "without_one_constitution": [
+        0.3519387015031883,
+        0.4411822916350888
+      ]
+    },
+    "text|Qwen embeddings|consensus of larger models": {
+      "estimate": 0.3967434590111967,
+      "se": 0.005433107467232942,
+      "low": 0.3860945683754201,
+      "high": 0.40739234964697324,
+      "without_one_constitution": [
+        0.3519387015031883,
+        0.4411822916350888
+      ]
+    },
+    "text difference|LLM judge, pairs - HiVES embeddings|consensus of all models": {
+      "estimate": 0.33979848926326195,
+      "se": 0.006893447487525471,
+      "low": 0.326287332187712,
+      "high": 0.3533096463388119,
+      "without_one_constitution": [
+        0.20377809226139842,
+        0.38672320188847453
+      ]
+    },
+    "text difference|LLM judge, pairs - Qwen embeddings|consensus of all models": {
+      "estimate": 0.36044615295946114,
+      "se": 0.0046487592532794535,
+      "low": 0.3513345848230334,
+      "high": 0.36955772109588886,
+      "without_one_constitution": [
+        0.3130157485512517,
+        0.38881437912973343
+      ]
+    },
+    "text difference|HiVES embeddings - Qwen embeddings|consensus of all models": {
+      "estimate": 0.020647663696199192,
+      "se": 0.007835528230883435,
+      "low": 0.005290028363667659,
+      "high": 0.036005299028730724,
+      "without_one_constitution": [
+        -0.05077495033651691,
+        0.120555007141526
+      ]
+    }
+  },
+  "nearest_neighbor_stability": {
+    "gemma-4-12b": 0.87636,
+    "phi-4": 0.93424,
+    "gemma-4-26b-a4b": 0.89112,
+    "olmo-3.1-32b": 0.89788
+  },
+  "halves": {
+    "scenarios_per_half": 250,
+    "within_model": {
+      "gemma-4-12b": 0.9855678947543861,
+      "phi-4": 0.9853429951443904,
+      "gemma-4-26b-a4b": 0.9857928181424238,
+      "olmo-3.1-32b": 0.9856907287858754
+    },
+    "pairs": [
+      {
+        "a": "gemma-4-12b",
+        "b": "phi-4",
+        "between_models": 0.903901646018289,
+        "within_models": 0.9854554385335941,
+        "noise_corrected": 0.9172425364695728
+      },
+      {
+        "a": "gemma-4-12b",
+        "b": "gemma-4-26b-a4b",
+        "between_models": 0.959780644118268,
+        "within_models": 0.9856803500327183,
+        "noise_corrected": 0.9737240314128303
+      },
+      {
+        "a": "gemma-4-12b",
+        "b": "olmo-3.1-32b",
+        "between_models": 0.9284677163079589,
+        "within_models": 0.9856293098566072,
+        "noise_corrected": 0.942004977959752
+      },
+      {
+        "a": "phi-4",
+        "b": "gemma-4-26b-a4b",
+        "between_models": 0.8981022931365903,
+        "within_models": 0.9855678809804453,
+        "noise_corrected": 0.911253613747189
+      },
+      {
+        "a": "phi-4",
+        "b": "olmo-3.1-32b",
+        "between_models": 0.9034341548239424,
+        "within_models": 0.9855168466281697,
+        "noise_corrected": 0.9167110211407713
+      },
+      {
+        "a": "gemma-4-26b-a4b",
+        "b": "olmo-3.1-32b",
+        "between_models": 0.9097764218491315,
+        "within_models": 0.985741772142526,
+        "noise_corrected": 0.9229358515179056
+      }
+    ],
+    "mean_all": {
+      "between_models": 0.91724381270903,
+      "within_models": 0.9855985996956768,
+      "noise_corrected": 0.9306453387080036
+    },
+    "mean_larger": {
+      "between_models": 0.91724381270903,
+      "within_models": 0.9855985996956768,
+      "noise_corrected": 0.9306453387080036
+    }
+  },
+  "texts": {
+    "LLM judge, pairs": "semantic/astra-ood25/direct.csv",
+    "HiVES embeddings": "semantic/embeddings/ood-25/hives.csv",
+    "Qwen embeddings": "semantic/embeddings/ood-25/qwen.csv"
+  },
+  "settings": {
+    "seed": 20261021,
+    "subset_fraction": 0.8,
+    "draws": 2000
+  }
+}

@@ -281,11 +281,30 @@ def test_character_report(tmp_path):
     row = r['predictors']['prompted: base']
     assert row['spearman'] == pytest.approx(1) and row['mantel_p'] < 0.01 and r['shift_spearman'] == pytest.approx(1)
     assert r['mean_trained_distance'] == pytest.approx(r['mean_prompted_distance'] / 2)
+    assert r['mean_of_q_subtracted']['spearman'] == pytest.approx(1)
+    common_personas = character_report(prompted, {'base': trained}, cfg=config())['common_personas']
+    match, joint = common_personas['match']['base'], common_personas['distances']
+    assert common_personas['personas'] == cs[:-1] and match['highest_for_same_persona'] == 10
+    assert match['same_persona'] == pytest.approx(1) and match['different_personas'] < 0.3 and match['permutation_p'] < 0.05
+    assert joint['spearman'] == pytest.approx(1) and joint['permutation_p'] < 0.05
     with pytest.raises(ValueError, match='not a baseline-only export'):
         character_report(prompted, {'base': {**trained, cs[0]: trained[cs[1]]}}, cfg=config())
 
 
 # ---------------------------------------------------------------- undefined tests
+
+def test_joint_test_uses_one_permutation_for_all_models():
+    from constitution_metrics.reports.character import joint_test, persona_match
+    rng = np.random.default_rng(3)
+    a, b = (common.distance_A(rng.random((6, 80))) for _ in range(2))
+    joint = joint_test([a, b], [a, b], 999, np.random.default_rng(0))
+    assert joint['spearman'] == pytest.approx(1) and joint['permutation_p'] <= 0.01
+    shuffled = np.array([1, 0, 3, 2, 5, 4])
+    mixed = joint_test([a, a], [a, a[np.ix_(shuffled, shuffled)]], 99, np.random.default_rng(0))
+    assert mixed['spearman'] == pytest.approx((1 + common.spearman(common.upper(a), common.upper(a[np.ix_(shuffled, shuffled)]))) / 2)
+    q = rng.random((6, 200))
+    assert persona_match(q[shuffled], q, 99, rng)['highest_for_same_persona'] == 0
+
 
 def test_class_structure_is_unavailable_when_undefined():
     d = np.array([[0, .1, .3], [.1, 0, .2], [.3, .2, 0]])

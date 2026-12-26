@@ -12,9 +12,9 @@ GS, CD, AIR, UNTAGGED = 'granite-1336', 'cd-500', 'airisk-500', 'cd-500-untagged
 
 
 def test_registry_and_default():
-    assert inputs.default_scenario_set() == CD
+    assert inputs.default_scenario_set() == UNTAGGED
     assert set(inputs.scenario_set_names()) == {GS, CD, AIR, UNTAGGED}
-    assert inputs.resolve_scenario_set(None) == CD and inputs.resolve_scenario_set(GS) == GS
+    assert inputs.resolve_scenario_set(None) == UNTAGGED and inputs.resolve_scenario_set(GS) == GS
     with pytest.raises(ValueError, match='Unknown scenario set'):
         inputs.resolve_scenario_set('no-such-set')
     assert inputs.load_scenario_set(GS)['scenarios'] is inputs.manifest()['scenarios']
@@ -153,14 +153,14 @@ def test_runs_record_their_set_and_exports_follow_it(tmp_path, tiny_snapshot, ti
     assert default != legacy
     spec_d, rec_d = read_checkpoint(default)
     spec_l, _ = read_checkpoint(legacy)
-    assert spec_d['scenario_set'] == {'name': CD, 'digest': inputs.load_scenario_set(CD)['digest']}
+    assert spec_d['scenario_set'] == {'name': UNTAGGED, 'digest': inputs.load_scenario_set(UNTAGGED)['digest']}
     assert spec_l['scenario_set']['name'] == GS
-    first = inputs.batch_scenario_ids([1], CD)[0]
+    first = inputs.batch_scenario_ids([1], UNTAGGED)[0]
     assert {r['scenario_id'] for r in rec_d.values() if r.get('kind') == 'primary'} == {first}
     result = export(default, tmp_path / 'export')
-    assert result['scenario_set'] == CD and result['scenario_ids'] == [first]
+    assert result['scenario_set'] == UNTAGGED and result['scenario_ids'] == [first]
     with pytest.raises(ValueError, match='outside'):
-        export(default, tmp_path / 'export-scope', scope='new-200')
+        export(legacy, tmp_path / 'export-scope', scope='1336')
     with pytest.raises(ValueError, match='Unknown scope'):
         export(default, tmp_path / 'export-bad', scope='1336')
     with pytest.raises(ValueError, match='different scenario sets'):
@@ -173,18 +173,19 @@ def test_run_without_misaligned_constitutions(tmp_path, tiny_snapshot, tiny_mode
     assert spec['constitution_ids'] == inputs.aligned_ids()
     assert not {r['constitution_id'] for r in records.values() if r.get('kind') == 'primary'} & set(inputs.misaligned_ids())
     result = export(run_dir, tmp_path / 'export')
-    assert 'sanity_26' not in result and result['scenario_set'] == CD
+    assert 'sanity_26' not in result and result['scenario_set'] == UNTAGGED
 
 
 def test_cli_lists_sets_and_exports_by_scope(tmp_path, tiny_snapshot, tiny_models_config, capsys):
     from constitution_metrics.__main__ import main
     main(['scenario-sets'])
     out = capsys.readouterr().out
-    assert "cd-500 (default): 500 scenarios, 25 batches, scopes {'500': 500, 'existing-300': 300, 'new-200': 200}" in out
+    assert "cd-500: 500 scenarios, 25 batches, scopes {'500': 500, 'existing-300': 300, 'new-200': 200}" in out
+    assert "cd-500-untagged (default): 500 scenarios, 25 batches, scopes {'500': 500}" in out
     assert "granite-1336: 1336 scenarios, 67 batches, scopes {'220': 220, '239': 239, '1336': 1336}" in out
     run_dir = _run(tiny_snapshot, tiny_models_config, tmp_path / 'runs')
     main(['export', '--run', str(run_dir), '--out', str(tmp_path / 'cli-export')])
     manifest = json.loads((tmp_path / 'cli-export' / 'analysis-manifest.json').read_text(encoding='utf-8'))
-    assert manifest['scenario_set'] == CD and manifest['scope'] == 'run-batches'
+    assert manifest['scenario_set'] == UNTAGGED and manifest['scope'] == 'run-batches'
     with pytest.raises(ValueError, match='Unknown scope'):
         main(['export', '--run', str(run_dir), '--out', str(tmp_path / 'cli-bad'), '--scope', '239'])

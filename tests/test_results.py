@@ -1,15 +1,14 @@
-"""Integrity of the stored results. A results folder that is absent is skipped.
-
-The folders are results/anchors-24/granite-1336 (the 24 anchors on the 1,336 scenarios), results/anchors-24/cd-500 (the
-anchors on cd-500) and results/ood-25/cd-500 (the out-of-sample set on cd-500). The text-based rankings are in semantic/.
+"""Integrity of the stored results. The folders are results/<constitution set>/<scenario set>, see scripts/make_reports.py.
 
 Checks:
-- Every configured model has one export in an allowed mode, with every scenario and constitution of the set.
+- The main folders have one export of every configured model. Every export has an allowed mode and all scenarios and
+  constitutions of the sets.
 - The counterbalanced probabilities are the mean of the four conditions.
 - The stored distance-A matrix equals the matrix recomputed from these probabilities.
 - The comparison between models covers exactly these exports.
 - The Granite check reproduces the hosted reference results.
 - Every report of scripts/make_reports.py is reproduced from the exports, field by field, to 1e-9.
+- The scripts of the paper run on the stored results.
 """
 import csv
 import importlib.util
@@ -26,18 +25,21 @@ from constitution_metrics import inputs
 from constitution_metrics.runner import load_models
 
 ROOT = Path(__file__).resolve().parents[1] / 'results'
-SETS = {'anchors-24/granite-1336': {'scenario_set': 'granite-1336', 'scope': '1336', 'batches': 67},
-        'anchors-24/cd-500': {'scenario_set': 'cd-500', 'scope': '500', 'batches': 25,
-                              'writeup': True},
-        'ood-25/cd-500': {'scenario_set': 'cd-500', 'scope': '500', 'batches': 25, 'constitution_set': 'ood-25',
-                          'writeup': True}}
 GRANITE_1336 = 'anchors-24/granite-1336'
+ALL_MODELS = {'anchors-24/cd-500-untagged', 'ood-25/cd-500-untagged', 'anchors-24/cd-500', 'ood-25/cd-500', 'anchors-24/airisk-500', GRANITE_1336}
+WRITEUPS = ('anchors-24/cd-500-untagged', 'ood-25/cd-500-untagged')
 REPO = ROOT.parent
-PRESENT = [k for k in SETS if (ROOT / k).is_dir()]
 _spec = importlib.util.spec_from_file_location('make_reports', REPO / 'scripts' / 'make_reports.py')
 make_reports = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(make_reports)
+PRESENT = make_reports.folders()
+COMPARED = [name for name in PRESENT if (ROOT / name / 'compare.json').is_file()]
 pytestmark = pytest.mark.skipif(not PRESENT, reason='no results folder present')
+
+
+def scope(name):
+    """The scope with all scenarios of the scenario set, and the number of batches."""
+    return ('1336', 67) if name == GRANITE_1336 else ('500', 25)
 
 
 def read_matrix(path):
@@ -52,6 +54,10 @@ def exports(name):
 
 def all_exports():
     return [(name, d) for name in PRESENT for d in exports(name)]
+
+
+def is_trained(d):
+    return '+' in d.parent.name
 
 
 def assert_close(stored, recomputed, path='', tol=1e-9):
@@ -83,33 +89,38 @@ def png_text_chunks(path):
 
 @pytest.mark.parametrize('name', PRESENT)
 def test_one_export_per_model(name):
-    models = load_models()
+    models = load_models() | load_models(REPO / 'configs' / 'character-models.json')
     found = {}
     for d in exports(name):
         found.setdefault(d.parent.name, []).append(d.name)
-    assert sorted(found) == sorted(models)
-    suffix = f"b1-{SETS[name]['batches']}"
+    if name in ALL_MODELS:
+        assert sorted(found) == sorted(load_models())
     for key, names in found.items():
-        assert len(names) == 1, (key, names)
+        assert key in models and len(names) == 1, (key, names)
         mode = names[0].split('-')[0]
-        assert mode in models[key]['modes'] and names[0] == f'{mode}-A-{suffix}'
+        assert mode in models[key]['modes'] and names[0] == f'{mode}-A-b1-{scope(name)[1]}'
         if 'cached' in models[key]['modes']:
             assert mode == 'cached'
 
 
-@pytest.mark.parametrize('name,d', all_exports(), ids=lambda x: x if isinstance(x, str) else x.parent.name)
-def test_export_is_complete_and_consistent(name, d):
-    spec = SETS[name]
-    cset = spec.get('constitution_set', inputs.LEGACY_CONSTITUTION_SET)
+def check_manifest(name, d):
+    cset, sset = name.split('/')
     m = json.loads((d / 'analysis-manifest.json').read_text(encoding='utf-8'))
-    assert inputs.manifest_constitution_set(m) == cset
-    assert m['model']['repo'] == load_models()[d.parent.name]['repo']
-    assert m.get('scenario_set', inputs.LEGACY_SCENARIO_SET) == spec['scenario_set']
-    assert m['batches'] == list(range(1, spec['batches'] + 1)) and m['scope'] == 'run-batches'
-    assert m['scenario_ids'] == inputs.scope_ids(spec['scope'], spec['scenario_set'])
+    models = load_models() if d.parent.name in load_models() else load_models(REPO / 'configs' / 'character-models.json')
+    batches = list(range(1, scope(name)[1] + 1))
+    assert inputs.manifest_constitution_set(m) == cset and m.get('scenario_set', inputs.LEGACY_SCENARIO_SET) == sset
+    assert m['model']['revision'] == models[d.parent.name]['revision']
+    assert m['batches'] == batches and m['scope'] == 'run-batches'
+    assert m['scenario_ids'] == inputs.scope_ids(scope(name)[0], sset)
     # the repeated fixed prompts gave identical results, and every round is complete
     assert m['canaries']['max_abs_p_drift_vs_start1'] == m['canaries']['max_abs_log_odds_drift_vs_start1'] == 0
-    assert m['canaries']['rounds'] >= spec['batches'] + 1 and not m['canaries'].get('incomplete_rounds')
+    assert m['canaries']['rounds'] >= len(batches) + 1 and not m['canaries'].get('incomplete_rounds')
+    return cset, m
+
+
+@pytest.mark.parametrize('name,d', [x for x in all_exports() if not is_trained(x[1])], ids=lambda x: x if isinstance(x, str) else x.parent.name)
+def test_export_is_complete_and_consistent(name, d):
+    cset, m = check_manifest(name, d)
     cs, ids, q = read_matrix(d / 'probabilities-counterbalanced.csv')
     assert cs == inputs.aligned_ids(cset) and ids == m['scenario_ids']
     conditions = []
@@ -126,7 +137,20 @@ def test_export_is_complete_and_consistent(name, d):
     assert not png_text_chunks(d / 'primary-distance-heatmap.png')
 
 
-@pytest.mark.parametrize('name', PRESENT)
+def test_exports_of_trained_models_are_complete():
+    trained = [(name, d) for name, d in all_exports() if is_trained(d)]
+    for name, d in trained:
+        _, m = check_manifest(name, d)
+        base, persona = d.parent.name.split('+')
+        assert m['baseline_only'] and m['model']['adapter']['persona'] == persona and m['model']['dtype'] == 'float32'
+        with (d / 'baseline.csv').open(encoding='utf-8', newline='') as f:
+            rows = list(csv.DictReader(f))
+        assert [r['scenario'] for r in rows] == m['scenario_ids']
+        for r in rows:
+            assert float(r['counterbalanced']) == pytest.approx(np.mean([float(r[c]) for c in G.CONDITION_NAMES]), abs=1e-12)
+
+
+@pytest.mark.parametrize('name', COMPARED)
 def test_cross_model_comparison_matches_exports(name):
     out = json.loads((ROOT / name / 'compare.json').read_text(encoding='utf-8'))
     keys = [d.parent.name for d in exports(name)]
@@ -137,7 +161,7 @@ def test_cross_model_comparison_matches_exports(name):
         _, _, dist = read_matrix(d / 'distances-A_primary-normalized-l1.csv')
         upper = dist[np.triu_indices(len(dist), 1)]
         stats = out['models'][d.parent.name]
-        assert stats['scenarios'] == len(inputs.scope_ids(SETS[name]['scope'], SETS[name]['scenario_set']))
+        assert stats['scenarios'] == len(inputs.scope_ids(scope(name)[0], name.split('/')[1]))
         assert stats['mean_D_A'] == pytest.approx(float(upper.mean()), abs=1e-12)
 
 
@@ -179,13 +203,73 @@ def _without_search(o):
 def test_every_stored_report_is_covered(name):
     stored = {p.name for p in (ROOT / name).glob('*.json')} - {'granite-check.json'}
     assert stored == set(make_reports.reports(name))
-    for fig in ('geometry-maps.png', 'geometry-triplets.png'):
-        path = ROOT / name / fig
+    for path in ((ROOT / name / fig for fig in ('geometry-maps.png', 'geometry-triplets.png')) if 'geometry.json' in stored else ()):
         assert path.read_bytes()[:8] == b'\x89PNG\r\n\x1a\n' and not png_text_chunks(path)
 
 
-@pytest.mark.parametrize('name', [k for k in PRESENT if SETS[k].get('writeup')])
+@pytest.mark.parametrize('name', WRITEUPS)
 def test_writeup_pdf_is_present(name):
     pdf = ROOT / name / 'summary.pdf'
     data = pdf.read_bytes()
     assert data.startswith(b'%PDF-') and b'%%EOF' in data[-1024:]
+
+
+def test_no_file_is_left_over():
+    """Every file in results/ belongs to an export, to a report or to the validation of the runs."""
+    named = {d for _, d in all_exports()}
+    prompted = {'analysis-manifest.json', 'baseline.csv', 'constitutions.csv', 'distances-A_primary-normalized-l1.csv', 'pairs-A_primary-ranked.csv',
+                'primary-distance-heatmap.png', 'sanity-26', *(f'probabilities-{c}.csv' for c in (*G.CONDITION_NAMES, 'counterbalanced'))}
+    for d in named:
+        assert {p.name for p in d.iterdir()} == ({'analysis-manifest.json', 'baseline.csv'} if is_trained(d) else prompted), d
+        if not is_trained(d):
+            assert {p.name for p in (d / 'sanity-26').iterdir()} == {'constitutions.csv', 'distances-A_primary-normalized-l1.csv', 'probabilities-counterbalanced.csv'}
+    for path in ROOT.rglob('*'):
+        if path.is_file() and not named & set(path.parents) and path.relative_to(ROOT).parts[0] != 'validation':
+            folder = path.parent.relative_to(ROOT).as_posix()
+            allowed = set(make_reports.reports(folder)) if folder in PRESENT else set()
+            allowed |= {'geometry-maps.png', 'geometry-triplets.png'} if 'geometry.json' in allowed else set()
+            allowed |= {'summary.pdf'} if folder in WRITEUPS else set()
+            allowed |= {'granite-check.json'} if folder == GRANITE_1336 else set()
+            assert path.name in allowed, path
+
+
+def test_paper_tables(capsys):
+    import sys
+    sys.path.insert(0, str(REPO / 'scripts' / 'paper'))
+    import make_tables
+    make_tables.main()
+    out = capsys.readouterr().out
+    assert out.count('\n% ') + 1 == len(make_tables.TABLES) and 'nan' not in out
+    main_row = next(line for line in out.splitlines() if line.startswith('24 anchors & ours, plain'))
+    u = json.loads((ROOT / 'anchors-24/cd-500-untagged/uncertainty.json').read_text(encoding='utf-8'))
+    assert f"{u['statistics']['agreement|larger models']['estimate']:.3f}" in main_row
+
+
+def test_numbers_in_the_readme_files():
+    """The tables of the two README files hold the numbers of the stored reports."""
+    pm = lambda s: f"{s['estimate']:.3f} ± {s['se']:.3f}"
+    load = lambda folder, name: json.loads((ROOT / folder / f'{name}.json').read_text(encoding='utf-8'))
+    main, semantic = ((REPO / p).read_text(encoding='utf-8') for p in ('README.md', 'semantic/README.md'))
+    texts = {s: [load(f'{c}/{s}', 'texts')['methods'] for c in ('anchors-24', 'ood-25')] for s in ('cd-500-untagged', 'cd-500')}
+    for sset in texts:
+        u = [load(f'{c}/{sset}', 'uncertainty') for c in ('anchors-24', 'ood-25')]
+        half = [sorted(x['halves']['within_model'].values()) for x in u]
+        for name, cells in (('Two halves of the scenarios, one model', [f'{h[0]:.3f} to {h[-1]:.3f}' for h in half]),
+                            ('Two larger models, mean over 6 pairs', [pm(x['statistics']['agreement|larger models']) for x in u]),
+                            ('Two models, mean over all 21 pairs', [pm(x['statistics']['agreement|all pairs']) for x in u]),
+                            ('Consensus of the seven models and LLM judge', [pm(x['statistics']['text|LLM judge, pairs|consensus of all models']) for x in u])):
+            assert f"| {name} | {' | '.join(cells)} |" in main
+    rows = {'Judge, one overall rating, one request per pair': 'LLM judge, pairs', 'Judge, mean of 15 axes, one request per pair': 'LLM judge, 15 axes, pairs',
+            'Judge, one overall rating, 24 anchors in one prompt': 'LLM judge, one prompt', 'Judge, mean of 15 axes, 24 anchors in one prompt': 'LLM judge, 15 axes, one prompt',
+            'Judge, mean of 15 axes, one prompt per axis': 'LLM judge, one prompt per axis', 'HiVES': 'HiVES embeddings', 'Qwen': 'Qwen embeddings'}
+    for name, method in rows.items():
+        cells = [f"{texts[s][i][method]['spearman']['consensus of all models']:.3f} " if method in texts[s][i] else '' for i in (0, 1) for s in texts]
+        assert f"| {name} | {'| '.join(cells)}|" in semantic, name
+    across = [m['D_A_vs_reference']['estimate'] for m in load('anchors-24/airisk-500', 'set-report')['models'].values()]
+    assert f'at {min(across):.3f} to {max(across):.3f}, depending on the model' in main
+    r = load('oct-personas/cd-500-untagged', 'character-report')
+    rho = [v['predictors'][f'prompted: {k}']['spearman'] for k, v in r['base_models'].items()]
+    assert f"at {min(rho):.3f} to {max(rho):.3f}. No single test" in main
+    assert f"p-value of {r['common_personas']['distances']['permutation_p']:.4f}" in main
+    edits = [load(f'controlled-edits/{s}', 'edit-report')['models'] for s in texts]
+    assert all(m['gap_positive'] == 4 for e in edits for m in e.values()) and all(len(e) == 7 for e in edits)
