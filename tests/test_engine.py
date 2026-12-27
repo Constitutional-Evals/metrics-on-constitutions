@@ -6,7 +6,6 @@ import torch
 from constitution_metrics import engine, inputs
 from constitution_metrics import protocol as G
 from constitution_metrics.runner import measurement, serialize_items
-from constitution_metrics.serialize import serialize
 
 from conftest import mamba_device
 

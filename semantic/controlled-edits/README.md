@@ -73,5 +73,5 @@ cp -r data/constitutions/controlled-edits /tmp/controlled-edit-study/constitutio
 python /tmp/controlled-edit-study/code/analyze.py /tmp/controlled-edit-study --baseline semantic/embeddings/ood-25
 ```
 
-The contrast in wording was selected by design, and the four triplets were
-constructed by hand. The reported fractions describe this corpus only.
+The contrast in wording was selected by design. The reported fractions describe
+this corpus only.

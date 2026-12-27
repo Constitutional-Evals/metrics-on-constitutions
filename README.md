@@ -45,7 +45,7 @@ pip install -r requirements.txt
 pip install --no-deps -e .            # or run everything with PYTHONPATH=src
 ```
 
-`configs/models.json` lists the seven models with the exact Hugging Face revisions. The code loads the models from the local Hugging Face cache, so every model must be downloaded once, for example:
+`configs/models.json` lists the seven models with the exact Hugging Face revisions. The code loads the models from the local Hugging Face cache, so every model must be downloaded once. For some models, for example Llama, you must first accept a license on the page of the model. The following command downloads Phi-4:
 
 ```sh
 hf download microsoft/phi-4 --revision 2db69c1c3e91a05d2c64a3185acfbaf36f744e25
@@ -152,9 +152,9 @@ python scripts/paper/make_figures.py figures/  # figures with results
 | Random order and metadata | `results/anchors-24-reordered/`, `results/anchors-24-guidance/` |
 | Trained models | `results/oct-personas/` |
 | Prompt with tags | the subfolders `cd-500` of `anchors-24/`, `ood-25/`, `controlled-edits/` and `oct-personas/` in `results/` |
-| Two modes and precision | `results/validation/` |
+| Two modes and precision | `results/validation/anchors-24/cd-500-untagged/` |
 
-The repository also contains results that are not in the paper: the Gromov–Hausdorff distances and the triplet comparisons between models, other designs of the LLM judge, and the measurements on `granite-1336`.
+The repository also contains results that are not in the paper: the Gromov–Hausdorff distances and the triplet comparisons between models, other designs of the LLM judge, the measurements on `granite-1336`, and earlier comparisons of the two modes and of the precision with the tagged prompt (`results/validation/cached-vs-full.json` and `results/validation/anchors-24/cd-500/`).
 
 **Measurements.** The following commands repeat the measurement of the out-of-sample set on two GPUs:
 

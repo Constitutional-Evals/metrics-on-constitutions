@@ -18,7 +18,7 @@ import numpy as np
 from constitution_metrics import inputs
 from constitution_metrics.analysis import column_correlations, column_ranks, pair_differences, semantic_matrix, tied
 
-from .common import (load_config, load_exports, pair_labels, rank_consensus, require_constitutions, scenario_groups, single_grid, upper)
+from .common import (load_config, load_exports, pair_labels, require_constitutions, scenario_groups, single_grid, upper)
 
 Z = 1.96
 

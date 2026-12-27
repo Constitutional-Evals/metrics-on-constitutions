@@ -186,7 +186,6 @@ def _pairs(exports, labels):
 
 def test_gromov_hausdorff_bounds():
     rng = np.random.default_rng(2)
-    x = np.abs(rng.normal(size=(9, 1, 5)) - rng.normal(size=(1, 9, 5)))
     pts = rng.normal(size=(9, 3))
     d = np.sqrt(((pts[:, None] - pts[None]) ** 2).sum(-1))
     p = rng.permutation(9)

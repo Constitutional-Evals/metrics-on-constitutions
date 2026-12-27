@@ -5,7 +5,7 @@ import sqlite3
 import numpy as np
 import pytest
 
-from constitution_metrics import analysis, engine, inputs, runner
+from constitution_metrics import analysis, engine, runner
 from constitution_metrics import protocol as G
 from constitution_metrics.export import canary_drift, export, read_cells, read_checkpoint
 

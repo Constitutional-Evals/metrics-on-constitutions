@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'src'))
-from constitution_metrics import inputs  # noqa: E402
+from constitution_metrics import inputs  # noqa: E402,F401 (used by the two reports)
 from constitution_metrics.reports.common import load_config  # noqa: E402
 from constitution_metrics.runner import load_models  # noqa: E402
 

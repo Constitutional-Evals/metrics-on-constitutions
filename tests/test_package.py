@@ -241,3 +241,19 @@ def test_controlled_edits_are_registered_as_documented():
     assert inputs.constitution_set_config()['sets']['controlled-edits'] == entry
     manifest = json.loads((REPO / 'semantic' / 'controlled-edits' / 'manifest.json').read_text(encoding='utf-8'))
     assert sorted(manifest['order']) == entry['order']
+
+
+def test_missing_models_are_named_with_the_download_command(tmp_path):
+    from constitution_metrics.__main__ import main
+    revision = json.loads((REPO / 'configs' / 'models.json').read_text(encoding='utf-8'))['models']['phi-4']['revision']
+    command = f'hf download microsoft/phi-4 --revision {revision}'
+    for args in (['check-models', '--models', 'phi-4'], ['run', '--model', 'phi-4', '--mode', 'cached', '--batches', '1', '--out', str(tmp_path / 'runs')]):
+        with pytest.raises(SystemExit, match=command):
+            main([*args, '--hf-home', str(tmp_path)])
+    with pytest.raises(SystemExit, match='Unknown model'):
+        main(['check-models', '--models', 'phi-5', '--hf-home', str(tmp_path)])
+    # a trained model needs the base model and the adapter
+    with pytest.raises(SystemExit) as error:
+        main(['check-models', '--models', 'llama-3.1-8b+loving', '--model-config', str(REPO / 'configs' / 'character-models.json'), '--hf-home', str(tmp_path)])
+    assert str(error.value).count('hf download') == 2
+    assert not (tmp_path / 'runs').exists()

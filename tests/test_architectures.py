@@ -4,9 +4,7 @@ The tests run if the model snapshots (config and tokenizer files, without the we
 and are skipped otherwise. Checks per model: the class Transformers builds is the one in the config, full mode
 equals unbatched forward passes, and cached mode equals full mode (or is refused where not allowed).
 """
-import copy
 import json
-import os
 
 import pytest
 import torch

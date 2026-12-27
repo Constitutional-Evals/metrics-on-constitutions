@@ -11,6 +11,21 @@ REPORT_COMMANDS = ('geometry', 'alignment-report', 'uncertainty-report', 'defini
                    'transfer-report', 'variant-report', 'edit-report', 'character-report')
 
 
+def require_downloads(keys, models, hf_home=None):
+    """Stop with the download commands if a model or an adapter is not in the local Hugging Face cache."""
+    from .runner import snapshot_path
+    missing = []
+    for key in keys:
+        if key not in models:
+            raise SystemExit(f'Unknown model {key!r}. Defined models: {", ".join(models)}')
+        for source in filter(None, (models[key], models[key].get('adapter'))):
+            command = f"hf download {source['repo']} --revision {source['revision']}"
+            if not snapshot_path(source, hf_home).is_dir() and command not in missing:
+                missing.append(command)
+    if missing:
+        raise SystemExit('These files are not in the local Hugging Face cache. Download them first:\n  ' + '\n  '.join(missing))
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else list(argv)
     if argv and argv[0] in REPORT_COMMANDS:
@@ -83,6 +98,7 @@ def main(argv=None):
         from .runner import check_models, load_models
         models = load_models(a.model_config)
         keys = list(models) if a.models == 'all' else a.models.split(',')
+        require_downloads(keys, models, a.hf_home)
         check_models(keys, a.hf_home, models=models, scenario_set=a.scenario_set, constitution_set=a.constitution_set)
         print(f'check-models: {len(keys)} OK')
     elif a.command == 'scenario-sets':
@@ -111,9 +127,11 @@ def main(argv=None):
     elif a.command == 'run':
         from .inputs import parse_batches, resolve_constitution_set, resolve_scenario_set
         from .runner import load_models, run
-        set_name = resolve_scenario_set(a.scenario_set)
+        set_name, models = resolve_scenario_set(a.scenario_set), load_models(a.model_config)
+        if a.snapshot is None:
+            require_downloads([a.model], models, a.hf_home)
         path = run(a.model, a.mode, parse_batches(a.batches, set_name), a.out, a.replicate, a.batch_size, a.device,
-                   a.hf_home, a.snapshot, include_misaligned=not a.no_misaligned, models=load_models(a.model_config),
+                   a.hf_home, a.snapshot, include_misaligned=not a.no_misaligned, models=models,
                    scenario_limit=a.limit_scenarios, baseline_only=a.baseline_only,
                    scenario_set=set_name, constitution_set=resolve_constitution_set(a.constitution_set))
         print(f'run complete: {path}')

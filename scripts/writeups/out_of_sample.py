@@ -11,8 +11,8 @@ from itertools import combinations
 import numpy as np
 from scipy.stats import rankdata
 
-from writeup import (CFG, DISTANCE, HIVES, JUDGE, K, LARGER, NAME, PLAIN, QWEN, RISK, ROOT, SETTINGS, STATISTICS, TAGGED, TEXT_METHODS,
-                     TWO_PROMPTS, Results, build, definition_table, definitions_appendix, draw_two_maps, f, front_matter, inputs, load, mean, models_table, names, pct, pm, pvalue, ref, rng,
+from writeup import (DISTANCE, HIVES, JUDGE, K, LARGER, NAME, PLAIN, QWEN, RISK, ROOT, SETTINGS, STATISTICS, TAGGED, TEXT_METHODS,
+                     TWO_PROMPTS, Results, build, definition_table, definitions_appendix, draw_two_maps, f, front_matter, inputs, load, mean, models_table, pct, pm, pvalue, ref, rng,
                      table, text_table)
 from constitution_metrics.analysis import read_export, semantic_matrix, spearman, upper
 

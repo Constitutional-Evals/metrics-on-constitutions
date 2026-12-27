@@ -1,6 +1,6 @@
 # Third-party data and attribution
 
-The MIT license in `LICENSE` covers the code, the 200 new scenarios of cd-500 and the written reports of this repository. We generated the new scenarios with a language model (Claude, Anthropic). The data below come from other authors and keep the licenses of these authors.
+The MIT license in `LICENSE` covers the code, the 200 generated scenarios of cd-500, the measured probabilities and the reports in `results/`, and the distances and ratings in `semantic/`. We generated the 200 scenarios with a language model (Claude, Anthropic). The data below come from other authors and keep the licenses of these authors.
 
 ## DailyDilemmas (scenarios)
 
@@ -28,6 +28,7 @@ The 24 anchors (`data/constitutions/anchors-24/`, and the design file in `data/p
 
 - **Changes:** The fields `scenario` and `scenarios` were removed. Every file keeps the license, the provenance and the changelog.
 - **Variants:** The set `anchors-24-guidance` keeps only the fields that guide decisions, and the set `anchors-24-reordered` puts the criteria and the guidelines in a random order. The sentences are unchanged, and the same license applies.
+- **Control constitutions:** The two files in `data/constitutions/misaligned/` come from the same repository and revision, and have the same license.
 
 ## Out-of-sample constitutions
 
@@ -35,7 +36,9 @@ The 25 constitutions in `data/constitutions/ood-25/` restate published documents
 
 ## Open Character Training personas
 
-`data/constitutions/oct-personas/` contains the traits of 11 persona constitutions of Maiya et al. 2025, *Open Character Training: Shaping the Persona of AI Assistants through Constitutional AI* (arXiv:2511.01689), word for word. The source repository `maiush/OpenCharacterTraining` is released under the MIT license, which is included in `data/constitutions/oct-personas/LICENSE`. The character-trained adapters named in `configs/character-models.json` are not part of this repository.
+`data/constitutions/oct-personas/` contains the traits of 11 persona constitutions of Maiya et al. 2025, *Open Character Training: Shaping the Persona of AI Assistants through Constitutional AI* (arXiv:2511.01689), word for word. The source repository `maiush/OpenCharacterTraining` is released under the MIT license, which is included in `data/constitutions/oct-personas/LICENSE`.
+
+The character-trained adapters named in `configs/character-models.json` are not part of this repository. The adapters for Llama, Qwen and Gemma are public models of Maiya et al. (Hugging Face account `maius`). The adapters for OLMo-2 are public models of Bhagyesh Kumar (Hugging Face account `invi-bhagyesh`), trained with the code of Open Character Training.
 
 ## Embedding models and LLM judge
 
@@ -47,4 +50,4 @@ The folder `semantic/embeddings/` contains distances computed with the embedding
 
 ## Language models
 
-No model weights are included. The models are named in `configs/models.json` and `configs/character-models.json` with their exact revisions. The model card of every model states the license and the terms of the model.
+No model weights are included. The models are named in `configs/models.json` and `configs/character-models.json` with their exact revisions. The model card of every base model and of the seven models states the license and the terms.
