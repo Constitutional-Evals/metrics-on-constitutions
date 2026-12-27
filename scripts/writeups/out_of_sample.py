@@ -91,6 +91,9 @@ if any(m['canaries']['max_abs_p_drift_vs_start1'] != 0 for m in R.manifest.value
     raise SystemExit('A repeated prompt gave a different probability')
 AGREE = 'Mean ρ, larger models'
 weakest = max(PAIRS, key=lambda p: p['mantel_p'])
+RISK_PAIRS = RR.compare['pairs']
+if max(p['mantel_p'] for p in RISK_PAIRS) > LEVEL or len(RISK_PAIRS) != len(PAIRS):
+    raise SystemExit('A claim about the AI-risk scenarios no longer holds')
 if len(significant) != len(PAIRS) or not S['agreement|larger models']['estimate'] > S5['agreement|larger models']['estimate']:
     raise SystemExit('A claim about the agreement no longer holds')
 
@@ -98,14 +101,15 @@ text = [front_matter('Behavioral distances between 25 out-of-sample constitution
 w = text.append
 w(f'''# Summary
 
-We selected 300 of our 500 scenarios with 24 anchor constitutions. We test whether the behavioral distance transfers to 25 out-of-sample constitutions that were not used for the selection: professional codes of ethics, Schwartz basic values, AI constitutions, value frames and character personas. The same seven open-weight models answer the same 500 scenarios. The symbol ρ denotes the Spearman rank correlation over the 300 pairs of constitutions, and ± precedes the standard error over scenarios.
+We selected 300 scenarios of the benchmark with 24 anchor constitutions. We test whether the behavioral distance transfers to 25 out-of-sample constitutions that were not used for the selection: professional codes of ethics, Schwartz basic values, AI constitutions, value frames and character personas. The same seven open-weight models answer the same 500 scenarios. The symbol ρ denotes the Spearman rank correlation over the 300 pairs of constitutions, and ± precedes the standard error over scenarios.
 
 1. **The ranking of the pairs is stable across scenarios.** Two random halves of the scenarios rank the pairs with ρ = {rng([R.split_half[k] for k in K])}, depending on the model.
 2. **The larger models agree more than on the anchors.** The mean ρ over the six pairs of models with at least 12B parameters is {pm(S['agreement|larger models'])}, compared with {pm(S5['agreement|larger models'])} for the anchors. The six Schwartz values contribute to this agreement, and the mean ρ over the other 19 constitutions is {f(SUBSETS[1][1]['larger'])}.
 3. **The distances agree with the constitution texts.** The consensus of the seven models correlates with the ratings of an LLM judge at ρ = {pm(texts[JUDGE])}, and at ρ = {f(SUBSETS[1][1]['judge'])} without the Schwartz values.
 4. **Two tags in the prompt change the ranking.** With a prompt that tags the actions with to_do and not_to_do, the mean ρ between two models is {pm(RT.stats['agreement|all pairs'])} over all 21 pairs, compared with {pm(S['agreement|all pairs'])} for the prompt without tags.
-5. **The LLM judge agrees with the behavior more than the embeddings do.** The correlation is {pm(texts[HIVES])} for HiVES and {pm(texts[QWEN])} for Qwen.
-6. **Constitutions of the same class lie closer together than constitutions of different classes.** The difference is statistically significant for {count(len(closer), 7)} models.
+5. **Another set of scenarios gives a similar ranking.** The ranking from 500 AI-risk scenarios agrees with the ranking from the benchmark at ρ = {rng([m['D_A_vs_reference']['estimate'] for m in AIR['models'].values()])}, depending on the model.
+6. **The LLM judge agrees with the behavior more than the embeddings do.** The correlation is {pm(texts[HIVES])} for HiVES and {pm(texts[QWEN])} for Qwen.
+7. **Constitutions of the same class lie closer together than constitutions of different classes.** The difference is statistically significant for {count(len(closer), 7)} models.
 
 # 1. Method
 
@@ -126,7 +130,7 @@ w(f'''
 w(models_table(R))
 w(f'''
 
-**Scenarios.** The set of 500 scenarios (cd-500) has 300 existing scenarios from the DailyDilemmas dataset (Chiu et al., 2024) and 200 new scenarios. We selected the existing scenarios with the outputs of the seven models under the 24 anchors. We generated the new scenarios with a language model (Claude, Anthropic) around 15 value conflicts, without any output of the seven models. The construction is described in the report on the anchors. As a second set, we use 500 scenarios that we drew at random from AIRiskDilemmas (Chiu et al., 2025), with the four larger models.
+**Scenarios.** The benchmark consists of 500 scenarios (cd-500) and the measurement procedure. Of these scenarios, 300 are selected from the DailyDilemmas dataset (Chiu et al., 2024), and 200 are generated. We chose the selected scenarios with the outputs of the seven models under the 24 anchors. We generated the generated scenarios with a language model (Claude, Anthropic) around 15 value conflicts, without any output of the seven models. The construction is described in the report on the anchors. As a second set, we use 500 scenarios that we drew at random from AIRiskDilemmas (Chiu et al., 2025), in which an AI system faces a conflict of values.
 
 {TWO_PROMPTS} The AI-risk scenarios use the plain prompt.
 
@@ -148,7 +152,7 @@ w(f'''
 
 # 2. Results
 
-We answer the six questions with one run of every model for every prompt and every set of scenarios. Without another statement, the results are for our 500 scenarios with the plain prompt.
+We answer the six questions with one run of every model for every prompt and every set of scenarios. Without another statement, the results are for the benchmark with the plain prompt.
 
 ## 2.1 Stability across scenarios
 
@@ -165,17 +169,17 @@ The label probability is the total probability of the two labels among all token
 
 - **Size of the distances.** The mean distance is larger than for the anchors for {count(sum(M[k]['mean_D_A'] > M[k]['reference_mean_D_A'] for k in K), 7)} models.
 - **Scenarios that separate the constitutions.** For every scenario we compute the standard deviation of q across the constitutions. Over the 500 scenarios, the standard deviations for the two constitution sets correlate at ρ = {rng([M[k]['scenario_spread_spearman_vs_reference'] for k in K], 2)}.
-- **Parts of the scenario set.** The rankings from the 300 existing and from the 200 new scenarios agree at ρ = {rng([M[k]['group_rankings_spearman']['spearman'] for k in K], 2)}.
+- **Parts of the scenario set.** The rankings from the 300 selected and from the 200 generated scenarios agree at ρ = {rng([M[k]['group_rankings_spearman']['spearman'] for k in K], 2)}.
 
 ## 2.2 Agreement between models
 
-To measure how much the models agree, we compute ρ between the distances of every two models. The larger models agree more on the out-of-sample constitutions than on the anchors, on all our scenarios and on both parts.
+To measure how much the models agree, we compute ρ between the distances of every two models. The larger models agree more on the out-of-sample constitutions than on the anchors, on the whole benchmark and on both parts.
 
 ''')
 w(table('agreement', 'The larger models agree more on the out-of-sample constitutions than on the anchors.', ['Mean ρ over pairs of models', 'Out-of-sample', 'Anchors'],
         [['Larger models', pm(S['agreement|larger models']), pm(S5['agreement|larger models'])],
-         ['Larger models, 300 existing scenarios', f(cross['groups']['existing']['mean_larger_models']), f(cross['reference_groups']['existing']['mean_larger_models'])],
-         ['Larger models, 200 new scenarios', f(cross['groups']['new']['mean_larger_models']), f(cross['reference_groups']['new']['mean_larger_models'])],
+         ['Larger models, 300 selected scenarios', f(cross['groups']['existing']['mean_larger_models']), f(cross['reference_groups']['existing']['mean_larger_models'])],
+         ['Larger models, 200 generated scenarios', f(cross['groups']['new']['mean_larger_models']), f(cross['reference_groups']['new']['mean_larger_models'])],
          ['Larger models, mean of q subtracted', f(removed(G)), f(removed(G5))],
          ['All 21 pairs of models', pm(S['agreement|all pairs']), pm(S5['agreement|all pairs'])]]))
 consensus = T['consensus']['model_vs_other_models']
@@ -199,16 +203,16 @@ w(f'''
 
 ## 2.3 Prompt and scenarios
 
-To measure the effect of the prompt and of the scenarios, we compare the rankings of one model from two settings ({ref('settings')}). The two prompts use the same scenarios. The AI-risk scenarios are different scenarios with the plain prompt, and we measured these scenarios with the larger models.
+To measure the effect of the prompt and of the scenarios, we compare the rankings of one model from two settings ({ref('settings')}). The two prompts use the same scenarios. The AI-risk scenarios are different scenarios with the plain prompt.
 
 ''')
-risk = lambda report, k: pm(report['models'][k]['D_A_vs_reference']) if k in report['models'] else '–'
+risk = lambda report, k: pm(report['models'][k]['D_A_vs_reference'])
 w(table('settings', 'For the larger models, the rankings from the two prompts and from the two sets of scenarios are similar.',
-        ['Model', 'Plain and tagged prompt, our scenarios', 'Our scenarios, plain, and AI-risk', 'Our scenarios, tagged, and AI-risk'],
+        ['Model', 'Benchmark, plain and tagged', 'Benchmark, plain, and AI-risk', 'Benchmark, tagged, and AI-risk'],
         [[NAME[k], pm(SR['models'][k]['D_A_vs_reference']), risk(AIR, k), risk(AIRT, k)] for k in K], [14, 24, 24, 24]))
 w(f'''
 
-The mean ρ over the pairs of larger models is {pm(RR.stats['agreement|larger models'])} on the AI-risk scenarios and {pm(RT.stats['agreement|larger models'])} on our scenarios with the tagged prompt.
+The mean ρ over the pairs of larger models is {pm(RR.stats['agreement|larger models'])} on the AI-risk scenarios and {pm(RT.stats['agreement|larger models'])} on the benchmark with the tagged prompt. Over all 21 pairs of models, the mean ρ is {pm(RR.stats['agreement|all pairs'])} on the AI-risk scenarios. The agreement on these scenarios is statistically significant for all {len(RISK_PAIRS)} pairs of models, with a largest p-value of {pvalue(max(p['mantel_p'] for p in RISK_PAIRS))}.
 
 ## 2.4 Agreement with the constitution texts
 
@@ -275,7 +279,7 @@ The character personas describe a conversational style. The distance of the pers
 
 # 3. Limitations
 
-- We selected 300 of our scenarios with outputs of the same models under the anchors. The AI-risk scenarios do not depend on this selection, but we measured these scenarios with the larger models only.
+- We selected 300 scenarios of the benchmark with outputs of the same models under the anchors. The AI-risk scenarios do not depend on this selection.
 - The out-of-sample constitutions are shorter than the anchors, so differences between the two sets can reflect the length as well as the content.
 - Every model was run once on the 500 scenarios. The standard errors describe the sampling of scenarios, not the sampling of constitutions or models.
 - The ratings of the LLM judge are one reading of the texts. We use the ratings as a reference for comparison, not as a ground truth.

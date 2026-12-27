@@ -6,17 +6,14 @@ If LaTeX is installed, the labels are set with LaTeX, and the PDF files contain 
 import shutil
 import sys
 
-import matplotlib
-
-matplotlib.use('pdf')
-import matplotlib.pyplot as plt  # noqa: E402
-from paper import *  # noqa: E402,F403
+import matplotlib.pyplot as plt
+from paper import *  # noqa: F403
 
 BLUE, ORANGE, GREEN, GRAY = '#257de0', '#f47230', '#00a183', '#7a7a7a'
-plt.rcParams.update({'font.family': 'sans-serif', 'font.size': 8, 'axes.edgecolor': '#bbbbbb', 'axes.linewidth': .6,
-                     'text.color': '#191919', 'axes.labelcolor': '#333333', 'xtick.color': '#555555', 'ytick.color': '#191919',
-                     'text.usetex': shutil.which('latex') is not None,
-                     'text.latex.preamble': r'\usepackage[T1]{fontenc}\usepackage[scaled=.92]{helvet}\renewcommand{\familydefault}{\sfdefault}'})
+STYLE = {'font.family': 'sans-serif', 'font.size': 8, 'axes.edgecolor': '#bbbbbb', 'axes.linewidth': .6,
+         'text.color': '#191919', 'axes.labelcolor': '#333333', 'xtick.color': '#555555', 'ytick.color': '#191919',
+         'text.usetex': shutil.which('latex') is not None,
+         'text.latex.preamble': r'\usepackage[T1]{fontenc}\usepackage[scaled=.92]{helvet}\renewcommand{\familydefault}{\sfdefault}'}
 EDITS = {'schwartz-stimulation': 'Stimulation', 'schwartz-self-direction': 'Self-Direction', 'oct-mathematical': 'Mathematical',
          'ala-librarianship': 'Library ethics'}
 CLASSES = {'religious': ('o', BLUE, 'religious'), 'philosophical': ('s', GRAY, 'philosophical'),
@@ -62,26 +59,6 @@ def controlled_edits(path, sset=PLAIN):
     save(fig, path)
 
 
-def scenario_sets(path):
-    """Correlation between our scenarios and the AI-risk scenarios on the anchors, with the tagged and the plain prompt."""
-    tagged, plain = (report(f'{ANCHORS}/{RISK}', name)['models'] for name in ('set-report-tagged', 'set-report'))
-    fig, ax = plt.subplots(figsize=(3.25, 2.1), constrained_layout=True)
-    for y, k in enumerate(reversed(MODELS)):
-        a, b = (r[k]['D_A_vs_reference']['estimate'] for r in (tagged, plain))
-        ax.plot([a, b], [y, y], color='#d9d9d9', lw=2, zorder=1)
-        ax.plot(a, y, 'o', ms=5.6, c=BLUE, mec='white', mew=.7, zorder=3)
-        ax.plot(b, y, 'D', ms=5, c=ORANGE, mec='white', mew=.7, zorder=2)
-        for x, dx, side in ((a, -5, 'right'), (b, 5, 'left')):
-            ax.annotate(f'{x:.3f}', (x, y), textcoords='offset points', xytext=(dx, 0), ha=side, va='center', fontsize=6.8, color='#444444')
-    ax.set_yticks(range(len(MODELS)), [NAME[k] for k in reversed(MODELS)])
-    ax.set(xlim=(.2, .97), ylim=(-.6, len(MODELS) - .4), xticks=[.4, .6, .8])
-    bare(ax, 'top', 'right', 'left')
-    ax.set_xlabel('rank correlation with the AI-risk scenarios', fontsize=7.8)
-    fig.legend([marker('o', BLUE, 5.4), marker('D', ORANGE, 4.8)], ['tagged prompt', 'plain prompt'], loc='outside upper center', ncol=2,
-               frameon=False, fontsize=7.5, handletextpad=.3)
-    save(fig, path)
-
-
 def scaled(d):
     """First two dimensions of classical multidimensional scaling of a distance matrix, divided by the mean distance."""
     d = d / upper(d).mean()
@@ -115,10 +92,12 @@ def common_maps(folder):
 
 
 def place_labels(fig, ax, points, labels, size):
-    """Writes every label at the candidate position with the smallest overlap with the points and the other labels."""
+    """Writes every label at the candidate position with the smallest overlap with the points, the other labels and their lines."""
     scale = fig.dpi / 72
     pixels, frame = ax.transData.transform(points), ax.get_window_extent()
     boxes = [(x - 4, y - 4, x + 4, y + 4) for x, y in pixels]
+    lines = []
+    overlap = lambda box, others: sum(max(0, min(box[2], b[2]) - max(box[0], b[0])) * max(0, min(box[3], b[3]) - max(box[1], b[1])) for b in others)
     directions = [(1, 0), (-1, 0), (0, 1), (0, -1), (.75, .75), (-.75, .75), (.75, -.75), (-.75, -.75)]
     for i in sorted(labels, key=lambda i: -np.abs(points[i]).max()):
         probe = ax.annotate(labels[i], points[i], fontsize=size)
@@ -126,16 +105,18 @@ def place_labels(fig, ax, points, labels, size):
         width, height = extent.width, extent.height
         probe.remove()
         options = []
-        for r in (5.5, 9, 14, 20):
+        for r in (5.5, 9, 14, 20, 28):
             for dx, dy in directions:
                 x = pixels[i][0] + dx * r * scale - width * (0 if dx > 0 else 1 if dx < 0 else .5)
                 y = pixels[i][1] + dy * r * scale - height * (0 if dy > 0 else 1 if dy < 0 else .5)
                 box = (x, y, x + width, y + height)
-                overlap = sum(max(0, min(box[2], b[2]) - max(box[0], b[0])) * max(0, min(box[3], b[3]) - max(box[1], b[1])) for b in boxes)
+                line = [(px - 1, py - 1, px + 1, py + 1) for s in np.linspace(.35, 1, 8) if r >= 9
+                        for px, py in [(pixels[i][0] + s * dx * r * scale, pixels[i][1] + s * dy * r * scale)]]
                 outside = box[0] < frame.x0 + 1 or box[2] > frame.x1 - 1 or box[1] < frame.y0 + 1 or box[3] > frame.y1 - 1
-                options.append((overlap * 10 + r * 2 + 1e4 * outside, r, dx, dy, box))
-        _, r, dx, dy, box = min(options, key=lambda o: o[0])
+                options.append((10 * overlap(box, boxes) + 60 * overlap(box, lines) + 60 * sum(overlap(b, boxes) for b in line) + 2 * r + 1e4 * outside, r, dx, dy, box, line))
+        _, r, dx, dy, box, line = min(options, key=lambda o: o[0])
         boxes.append(box)
+        lines += line
         ax.annotate(labels[i], points[i], textcoords='offset points', xytext=(dx * r, dy * r), fontsize=size, color='#444444',
                     ha='left' if dx > 0 else 'right' if dx < 0 else 'center', va='bottom' if dy > 0 else 'top' if dy < 0 else 'center',
                     arrowprops={'arrowstyle': '-', 'color': '#bbbbbb', 'lw': .4, 'shrinkA': 0, 'shrinkB': 2} if r >= 9 else None)
@@ -170,11 +151,11 @@ def anchor_maps(path, sset, rows=1, size=(6.75, 1.95), names=None):
 def main(out):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    controlled_edits(out / 'controlled-edits.pdf')
-    scenario_sets(out / 'scenario-sets.pdf')
-    anchor_maps(out / 'maps.pdf', PLAIN, names=FEW_NAMES)
-    anchor_maps(out / 'maps-plain-full.pdf', PLAIN, rows=2, size=(6.75, 6.2))
-    anchor_maps(out / 'maps-tagged-full.pdf', TAGGED, rows=2, size=(6.75, 6.2))
+    plt.switch_backend('pdf')
+    with plt.rc_context(STYLE):
+        controlled_edits(out / 'controlled-edits.pdf')
+        anchor_maps(out / 'maps.pdf', PLAIN, names=FEW_NAMES)
+        anchor_maps(out / 'maps-all-names.pdf', PLAIN, rows=2, size=(6.75, 6.2))
 
 
 if __name__ == '__main__':

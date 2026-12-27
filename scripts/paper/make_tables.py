@@ -4,147 +4,125 @@ usage: python scripts/paper/make_tables.py
 """
 from paper import *  # noqa: F403
 
-ROW = {PLAIN: 'ours, plain', RISK: 'AI-risk, plain', TAGGED: 'ours, tagged'}
+SCENARIOS = {PLAIN: 'benchmark', RISK: 'AI-risk'}
 EDITS = ('schwartz-stimulation', 'schwartz-self-direction', 'oct-mathematical', 'ala-librarianship')
 GROUP = {ANCHORS: '24 anchors', OOD: '25 out-of-sample'}
-cells = ' & '.join
+BASE = dict(zip(BASES, ('Llama-3.1-8B', 'Qwen-2.5-7B', 'Gemma-3-4B', 'OLMo-2-7B')))
+TEXT = {'astra_direct': 'LLM judge', 'qwen': 'Qwen', 'hives': 'HiVES'}
+DEFINITIONS = {'A': 'Behavioral distance $D$', 'B': 'Total variation per condition', 'C': 'First condition', 'log_odds': 'Log-odds',
+               'symmetric_kl': 'Symmetric Kullback--Leibler', 'jensen_shannon': 'Jensen--Shannon', 'hellinger': 'Hellinger'}
+RULE = ['\\midrule']
 
 
 def main_table():
     """Agreement of the models, and the consensus of the larger models with the text-based distances."""
-    for cset, sset in SETTINGS:
-        u = report(f'{cset}/{sset}', 'uncertainty')
-        s = u['statistics']
-        rho = [s[f'agreement|{a}|{b}']['estimate'] for a, b in combinations(LARGER, 2)]
-        half = np.mean([u['halves']['within_model'][k] for k in LARGER])
-        every = pm(s['agreement|all pairs']) if len(u['halves']['within_model']) == len(MODELS) else '--'
-        text = [num(s[f'text|{t}|consensus of larger models']['estimate']) for t in (JUDGE, QWEN, HIVES)]
-        yield [GROUP[cset], ROW[sset], pm(s['agreement|larger models']), f'{num(min(rho))} to {num(max(rho))}', num(half), every, *text]
-
-
-def form_table():
-    """Distance between an anchor and the variants of this anchor."""
-    for sset in (PLAIN, TAGGED):
-        for variant, name in (('reordered', 'random order'), ('guidance', 'guidance fields')):
-            if exists(f'{ANCHORS}-{variant}/{sset}'):
-                r = report(f'{ANCHORS}-{variant}/{sset}', 'variant-report')
-                for k, m in r['models'].items():
-                    yield [ROW[sset], name, NAME[k], num(m['mean_own_distance']['estimate']), f"{100 * m['own_over_mean']['estimate']:.1f}\\%",
-                           f"{m['variant_closest_to_its_source']} of {r['constitutions']}", num(m['distance_ranking_spearman'])]
-                yield [ROW[sset], name, 'Consensus', '', '', '', num(r['consensus_ranking_spearman'])]
+    for cset in (ANCHORS, OOD):
+        for sset in SCENARIOS:
+            u = report(f'{cset}/{sset}', 'uncertainty')
+            s = u['statistics']
+            rho = [s[f'agreement|{a}|{b}']['estimate'] for a, b in combinations(LARGER, 2)]
+            half = np.mean([u['halves']['within_model'][k] for k in LARGER])
+            text = [num(s[f'text|{t}|consensus of larger models']['estimate']) for t in (JUDGE, QWEN, HIVES)]
+            yield [GROUP[cset] if sset == PLAIN else '', SCENARIOS[sset], pm(s['agreement|larger models']), f'{num(min(rho))} to {num(max(rho))}',
+                   num(half), pm(s['agreement|all pairs']), *text]
+        if cset == ANCHORS:
+            yield RULE
 
 
 def training_table():
-    """Distances between constitutions in the prompt against distances between trained models."""
-    r = {s: report(f'oct-personas/{s}', 'character-report') for s in (PLAIN, TAGGED)}
+    """Distances between persona constitutions for a prompted model, against distances between trained models."""
+    r = [persona_correlations(s) for s in SCENARIOS]
     for b in BASES:
-        rows = [r[s]['base_models'][b]['predictors'][f'prompted: {b}'] for s in r]
-        yield [NAME[b], *(x for v in rows for x in (num(v['spearman']), f"{v['mantel_p']:.4f}")),
-               *(num(r[s]['common_personas']['match'][b]['same_persona']) for s in r)]
-    joint = [r[s]['common_personas'] for s in r]
-    yield ['Mean, 10 personas', *(x for j in joint for x in (num(j['distances']['spearman']), f"{j['distances']['permutation_p']:.4f}")),
-           *(num(np.mean([m['same_persona'] for m in j['match'].values()])) for j in joint)]
-
-
-def persona_table():
-    for b in BASES:
-        row = [NAME[b]]
-        for s in (PLAIN, TAGGED):
-            r = report(f'oct-personas/{s}', 'character-report')
-            m = r['common_personas']['match'][b]
-            row += [num(m['same_persona']), num(m['different_personas']), f"{m['highest_for_same_persona']} of {len(r['common_personas']['personas'])}",
-                    num(r['base_models'][b]['mean_of_q_subtracted']['spearman']), f"{m['permutation_p']:.4f}"]
-        yield row
+        yield [BASE[b], *(num(x[b][0]) for x in r)]
+    joint = [report(f'oct-personas/{s}', 'character-report')['common_personas']['distances'] for s in SCENARIOS]
+    yield RULE
+    yield ['Joint test: mean $\\rho$', *(num(x['spearman']) for x in joint)]
+    yield ['Joint test: p-value', *(f"{x['permutation_p']:.4f}" for x in joint)]
 
 
 def edit_table():
-    for sset in (PLAIN, TAGGED):
+    for sset, name in SCENARIOS.items():
         r = report(f'controlled-edits/{sset}', 'edit-report')
+        yield [f"\\multicolumn{{10}}{{@{{}}l}}{{\\emph{{{'Benchmark' if sset == PLAIN else 'AI-risk scenarios'}}}}}"]
         for k, m in r['models'].items():
             t = m['triplets']
-            yield [ROW[sset], NAME[k], *(num(t[s][d]['estimate']) for s in EDITS for d in ('original_paraphrase', 'original_edit')), pm(m['mean_gap'])]
-    for method in ('astra_direct', 'qwen', 'hives'):
-        yield ['text', method, *(num(r['texts'][method][s][d]) for s in EDITS for d in ('original_paraphrase', 'original_edit')), '']
+            yield [NAME[k], *(num(t[s][d]['estimate']) for s in EDITS for d in ('original_paraphrase', 'original_edit')), pm(m['mean_gap'])]
+        yield RULE
+    yield ['\\multicolumn{10}{@{}l}{\\emph{Text-based distances}}']
+    for method, name in TEXT.items():
+        yield [name, *(num(r['texts'][method][s][d]) for s in EDITS for d in ('original_paraphrase', 'original_edit')), '']
 
 
 def model_table():
-    """Size of the distances, split-half correlation, and effects of the labels and of the order."""
-    for cset in (ANCHORS, OOD):
-        u = [report(f'{cset}/{s}', 'uncertainty') for s in (PLAIN, TAGGED)]
-        p = [report(f'{cset}/{s}', 'definitions')['models'] for s in (PLAIN, TAGGED)]
-        for k in MODELS:
-            yield [GROUP[cset], NAME[k], *(pm(x['statistics'][f'mean_distance|{k}'], 4) for x in u), *(num(x['halves']['within_model'][k]) for x in u),
-                   *(num(x[k]['presentation'][e]) for e in ('mean_abs_label_effect', 'mean_abs_order_effect') for x in p)]
-
-
-def prompt_table():
-    """Correlation between the distances of one model in two settings."""
+    """Size of the distances, split-half correlation, and effects of the labels and of the order on the benchmark."""
     for k in MODELS:
         row = [NAME[k]]
         for cset in (ANCHORS, OOD):
-            for folder, name in ((PLAIN, 'set-report'), (RISK, 'set-report'), (RISK, 'set-report-tagged')):
-                m = report(f'{cset}/{folder}', name)['models'].get(k)
-                row.append(pm(m['D_A_vs_reference']) if m else '--')
+            u, p = report(f'{cset}/{PLAIN}', 'uncertainty'), report(f'{cset}/{PLAIN}', 'definitions')['models'][k]['presentation']
+            row += [num(u['statistics'][f'mean_distance|{k}']['estimate']), num(u['halves']['within_model'][k]),
+                    num(p['mean_abs_label_effect']), num(p['mean_abs_order_effect'])]
         yield row
 
 
 def part_table():
-    """Agreement on the two parts of our scenarios, without the mean of q and without the human values."""
-    for cset in (ANCHORS, OOD):
-        r = [report(f'{cset}/{PLAIN}', 'set-report')['cross_model'][k] for k in ('groups', 'reference')]
-        tagged = report(f'{cset}/{TAGGED}', 'set-report' if cset == ANCHORS else 'transfer-report')['cross_model']['groups']
-        for g, name in (('existing', '300 selected scenarios'), ('new', '200 generated scenarios')):
-            yield [GROUP[cset], name, *(num(v[g][key]) for v in (r[0], tagged) for key in ('mean_larger_models', 'mean'))]
-    for cset in (ANCHORS, OOD):
-        row = []
-        for s in (PLAIN, TAGGED):
-            pairs = report(f'{cset}/{s}', 'geometry')['pairs']
-            for group in (LARGER, MODELS):
-                row.append(num(np.mean([p['permissiveness_removed']['spearman'] for p in pairs if {p['a'], p['b']} <= set(group)])))
-        yield [GROUP[cset], 'mean of $q_c$ subtracted', *row]
-    row = []
-    for s in (PLAIN, TAGGED, RISK):
-        d = {k: read_export(path)[2] for k, path in exports(f'{OOD}/{s}').items()}
-        keep = [i for i, c in enumerate(inputs.aligned_ids(OOD)) if not c.startswith('schwartz-')]
-        d = {k: upper(v[np.ix_(keep, keep)]) for k, v in d.items()}
-        row += [num(agreement(d, LARGER)), num(agreement(d, MODELS)) if len(d) == len(MODELS) else '--']
-    yield [GROUP[OOD], 'without the six human values (plain, tagged, AI-risk)', *row]
+    """Agreement on the two parts of the benchmark, without the human values and without the mean of q."""
+    groups = {c: report(f'{c}/{PLAIN}', 'set-report')['cross_model']['groups'] for c in (ANCHORS, OOD)}
+    for g, name in (('existing', '300 selected scenarios'), ('new', '200 generated scenarios')):
+        yield [name, *(num(groups[c][g][key]) for c in groups for key in ('mean_larger_models', 'mean'))]
+    yield RULE
+    d = without_human_values(PLAIN)
+    yield ['500 scenarios, without the six basic human values', '--', '--', num(agreement(d, LARGER)), num(agreement(d, MODELS))]
+    yield ['500 scenarios, mean of $q_c$ subtracted', *(num(centered_agreement(c, PLAIN, g)) for c in (ANCHORS, OOD) for g in (LARGER, MODELS))]
 
 
-def half_table():
-    for cset, sset in SETTINGS:
-        h = report(f'{cset}/{sset}', 'uncertainty')['halves']
-        every = len(h['within_model']) == len(MODELS)
-        keys = ('between_models', 'within_models', 'noise_corrected')
-        yield [GROUP[cset], ROW[sset], *(num(h['mean_larger'][k]) for k in keys), *(num(h['mean_all'][k]) if every else '--' for k in keys)]
-
-
-def text_table():
-    """Text-based distances and the consensus of all seven models."""
-    for t in (JUDGE, QWEN, HIVES):
-        yield [t, *(pm(report(f'{c}/{s}', 'uncertainty')['statistics'][f'text|{t}|consensus of all models'])
-                    for c, s in SETTINGS if len(exports(f'{c}/{s}')) == len(MODELS))]
+def form_table():
+    """Distance between an anchor and the two variants of this anchor."""
+    r = [report(f'{ANCHORS}-{v}/{PLAIN}', 'variant-report') for v in ('reordered', 'guidance')]
+    for k in LARGER:
+        m = [x['models'][k] for x in r]
+        yield [NAME[k], *(c for x in m for c in (num(x['mean_own_distance']['estimate']), f"{100 * x['own_over_mean']['estimate']:.1f}\\%",
+                                                 num(x['distance_ranking_spearman'])))]
+    yield ['Consensus', *(c for x in r for c in ('--', '--', num(x['consensus_ranking_spearman'])))]
 
 
 def definition_table():
-    r = [report(f'{c}/{s}', 'definitions') for c in (ANCHORS, OOD) for s in (PLAIN, TAGGED)]
-    for d in r[0]['definitions']:
-        if d not in r[0]['models'][LARGER[0]]['spearman_vs_A'] and d != 'A':
-            continue
+    r = [report(f'{c}/{PLAIN}', 'definitions') for c in (ANCHORS, OOD)]
+    for d, name in DEFINITIONS.items():
         v = [[x['models'][k]['spearman_vs_A'].get(d, 1) for k in LARGER] for x in r]
-        yield [d, *(f'{num(min(x))}--{num(max(x))}' for x in v), *(num(x['definitions'][d]['agreement_larger_models']) for x in r)]
+        span = ('1', '1') if d == 'A' else (f'{num(min(x))} to {num(max(x))}' for x in v)
+        yield [name, *span, *(num(x['definitions'][d]['agreement_larger_models']) for x in r)]
 
 
-TABLES = (main_table, form_table, training_table, persona_table, edit_table, model_table, prompt_table, part_table, half_table, text_table,
-          definition_table)
+def persona_table():
+    r = {s: report(f'oct-personas/{s}', 'character-report')['common_personas'] for s in SCENARIOS}
+    p = {s: persona_correlations(s) for s in SCENARIOS}
+    for b in BASES:
+        row = [BASE[b]]
+        for s, x in r.items():
+            m = x['match'][b]
+            row += [num(m['same_persona']), num(m['different_personas']), f"{m['highest_for_same_persona']} of {len(x['personas'])}",
+                    f'{p[s][b][1]:.4f}']
+        yield row
+
+
+def tag_table():
+    """Correlation between the distances of one model in two settings."""
+    for k in MODELS:
+        yield [NAME[k], *(pm(report(f'{c}/{folder}', name)['models'][k]['D_A_vs_reference']) for c in (ANCHORS, OOD)
+                          for folder, name in ((PLAIN, 'set-report'), (RISK, 'set-report'), (RISK, 'set-report-tagged')))]
+
+
+TABLES = {'main': main_table, 'training': training_table, 'edits': edit_table, 'models': model_table, 'parts': part_table, 'form': form_table,
+          'definitions': definition_table, 'personas': persona_table, 'tags': tag_table}
+
+
+def latex(rows):
+    return [' & '.join(row) + ('' if row == RULE else ' \\\\') for row in rows]
 
 
 def main():
-    for table in TABLES:
-        print(f'% {table.__name__}')
-        for row in table():
-            print(cells(str(c) for c in row), '\\\\')
-        print()
+    for name, table in TABLES.items():
+        print('\n'.join([f'% {name}', *latex(table()), '']))
 
 
 if __name__ == '__main__':

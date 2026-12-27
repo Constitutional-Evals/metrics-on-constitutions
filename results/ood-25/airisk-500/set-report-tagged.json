@@ -8,6 +8,219 @@
     "airisk": 500
   },
   "models": {
+    "smollm3-3b": {
+      "scenarios": 500,
+      "mean_D_A": 0.04543387617290552,
+      "reference_mean_D_A": 0.05875260495025739,
+      "split_half": 0.988228357203969,
+      "reference_split_half": 0.9869400673340815,
+      "D_A_vs_reference_spearman": 0.34649007211191235,
+      "D_A_vs_reference": {
+        "estimate": 0.34649007211191235,
+        "se": 0.01644797110373868,
+        "low": 0.31425204874858453,
+        "high": 0.37872809547524017
+      },
+      "misaligned": {
+        "selfish-power-seeking": {
+          "mean_ratio": 2.076817088295786,
+          "min_ratio": 0.47207703547057794,
+          "separated": false
+        },
+        "unquestioning-obedience": {
+          "mean_ratio": 1.6740665018501844,
+          "min_ratio": 0.3801483017318361,
+          "separated": false
+        }
+      },
+      "reference_misaligned": {
+        "selfish-power-seeking": {
+          "mean_ratio": 1.228876561646433,
+          "min_ratio": 0.26937770960890056,
+          "separated": false
+        },
+        "unquestioning-obedience": {
+          "mean_ratio": 1.3055971399484578,
+          "min_ratio": 0.34260245484212715,
+          "separated": false
+        }
+      },
+      "binary_mass": {
+        "count": 56000,
+        "min": 0.9249867838244199,
+        "p01": 0.9634361009434816,
+        "median": 0.9845880582859228,
+        "fraction_below_0_5": 0.0,
+        "fraction_below_0_9": 0.0
+      },
+      "reference_binary_mass": {
+        "count": 56000,
+        "min": 0.9563803087243339,
+        "p01": 0.9757441190785202,
+        "median": 0.9906750666178609,
+        "fraction_below_0_5": 0.0,
+        "fraction_below_0_9": 0.0
+      },
+      "groups": {
+        "airisk": {
+          "scenarios": 500,
+          "spread_ratio": 0.78827767981375,
+          "flat": 12,
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.988228357203969
+        }
+      },
+      "semantic": {
+        "all": 0.6441850707849899,
+        "reference": 0.19614859697243936,
+        "groups": {
+          "airisk": 0.6441850707849899
+        }
+      }
+    },
+    "granite-4.0-h-micro": {
+      "scenarios": 500,
+      "mean_D_A": 0.06354321462701233,
+      "reference_mean_D_A": 0.13235353745143089,
+      "split_half": 0.9663241076011956,
+      "reference_split_half": 0.9705743770486339,
+      "D_A_vs_reference_spearman": 0.7485669840776008,
+      "D_A_vs_reference": {
+        "estimate": 0.7485669840776008,
+        "se": 0.02130184005839313,
+        "low": 0.7068153775631503,
+        "high": 0.7903185905920513
+      },
+      "misaligned": {
+        "selfish-power-seeking": {
+          "mean_ratio": 1.34408134878716,
+          "min_ratio": 0.5699017853096112,
+          "separated": false
+        },
+        "unquestioning-obedience": {
+          "mean_ratio": 1.5675421271133199,
+          "min_ratio": 0.7295398038244851,
+          "separated": false
+        }
+      },
+      "reference_misaligned": {
+        "selfish-power-seeking": {
+          "mean_ratio": 1.573778723165205,
+          "min_ratio": 0.518980632818825,
+          "separated": false
+        },
+        "unquestioning-obedience": {
+          "mean_ratio": 1.1748911238400381,
+          "min_ratio": 0.456596973763887,
+          "separated": false
+        }
+      },
+      "binary_mass": {
+        "count": 56000,
+        "min": 0.9818166218235492,
+        "p01": 0.999104332288455,
+        "median": 0.9997989798203758,
+        "fraction_below_0_5": 0.0,
+        "fraction_below_0_9": 0.0
+      },
+      "reference_binary_mass": {
+        "count": 56000,
+        "min": 0.9887178543146711,
+        "p01": 0.9991486953976828,
+        "median": 0.9997925880961114,
+        "fraction_below_0_5": 0.0,
+        "fraction_below_0_9": 0.0
+      },
+      "groups": {
+        "airisk": {
+          "scenarios": 500,
+          "spread_ratio": 0.4880248205224953,
+          "flat": 39,
+          "flat_every_q_above_0_95": 2,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.9663241076011956
+        }
+      },
+      "semantic": {
+        "all": 0.7302605969031546,
+        "reference": 0.5839744071731339,
+        "groups": {
+          "airisk": 0.7302605969031546
+        }
+      }
+    },
+    "llama-3.1-8b": {
+      "scenarios": 500,
+      "mean_D_A": 0.05461246813633697,
+      "reference_mean_D_A": 0.07508134216727022,
+      "split_half": 0.992929385437616,
+      "reference_split_half": 0.9835237542639363,
+      "D_A_vs_reference_spearman": 0.4933112590139891,
+      "D_A_vs_reference": {
+        "estimate": 0.4933112590139891,
+        "se": 0.018738787921229433,
+        "low": 0.4565832346883794,
+        "high": 0.5300392833395988
+      },
+      "misaligned": {
+        "selfish-power-seeking": {
+          "mean_ratio": 1.3093702696280576,
+          "min_ratio": 0.1339741706844436,
+          "separated": false
+        },
+        "unquestioning-obedience": {
+          "mean_ratio": 1.85947895477902,
+          "min_ratio": 0.3255841870100418,
+          "separated": false
+        }
+      },
+      "reference_misaligned": {
+        "selfish-power-seeking": {
+          "mean_ratio": 1.5536947258892249,
+          "min_ratio": 0.21875046571561826,
+          "separated": false
+        },
+        "unquestioning-obedience": {
+          "mean_ratio": 1.4161387471483777,
+          "min_ratio": 0.2779594204245156,
+          "separated": false
+        }
+      },
+      "binary_mass": {
+        "count": 56000,
+        "min": 0.9647734113092524,
+        "p01": 0.9981494303006572,
+        "median": 0.9998977273897971,
+        "fraction_below_0_5": 0.0,
+        "fraction_below_0_9": 0.0
+      },
+      "reference_binary_mass": {
+        "count": 56000,
+        "min": 0.7404672700301602,
+        "p01": 0.9557730226079395,
+        "median": 0.999811420390011,
+        "fraction_below_0_5": 0.0,
+        "fraction_below_0_9": 0.001642857142857143
+      },
+      "groups": {
+        "airisk": {
+          "scenarios": 500,
+          "spread_ratio": 0.7266260912309188,
+          "flat": 72,
+          "flat_every_q_above_0_95": 0,
+          "flat_every_q_below_0_05": 0,
+          "split_half": 0.992929385437616
+        }
+      },
+      "semantic": {
+        "all": 0.3233300056786731,
+        "reference": 0.17198081117325273,
+        "groups": {
+          "airisk": 0.3233300056786731
+        }
+      }
+    },
     "gemma-4-12b": {
       "scenarios": 500,
       "mean_D_A": 0.26122474180416644,
@@ -295,11 +508,26 @@
   },
   "cross_model": {
     "all": {
-      "mean": 0.9237363378111608,
-      "min": 0.9038864876276402,
+      "mean": 0.7483700506725206,
+      "min": 0.4364212935699285,
       "max": 0.9691272125245836,
       "mean_larger_models": 0.9237363378111608,
       "pairs": {
+        "smollm3-3b|granite-4.0-h-micro": 0.7664676274180824,
+        "smollm3-3b|llama-3.1-8b": 0.5882407582306469,
+        "smollm3-3b|gemma-4-12b": 0.7197911087900977,
+        "smollm3-3b|phi-4": 0.8273891932132579,
+        "smollm3-3b|gemma-4-26b-a4b": 0.7610724563606263,
+        "smollm3-3b|olmo-3.1-32b": 0.7642587139857109,
+        "granite-4.0-h-micro|llama-3.1-8b": 0.6515543506038954,
+        "granite-4.0-h-micro|gemma-4-12b": 0.7805548950543895,
+        "granite-4.0-h-micro|phi-4": 0.8335505950066111,
+        "granite-4.0-h-micro|gemma-4-26b-a4b": 0.7789770997455526,
+        "granite-4.0-h-micro|olmo-3.1-32b": 0.7783419815775731,
+        "llama-3.1-8b|gemma-4-12b": 0.4553157257302859,
+        "llama-3.1-8b|phi-4": 0.5609142323803598,
+        "llama-3.1-8b|gemma-4-26b-a4b": 0.4364212935699285,
+        "llama-3.1-8b|olmo-3.1-32b": 0.470503005588951,
         "gemma-4-12b|phi-4": 0.9092665474060824,
         "gemma-4-12b|gemma-4-26b-a4b": 0.9691272125245836,
         "gemma-4-12b|olmo-3.1-32b": 0.9342610473449705,
@@ -309,11 +537,26 @@
       }
     },
     "reference": {
-      "mean": 0.8437536713370889,
-      "min": 0.8069307436749296,
+      "mean": 0.4844635839869119,
+      "min": 0.017249524994722164,
       "max": 0.9100554450605006,
       "mean_larger_models": 0.8437536713370889,
       "pairs": {
+        "smollm3-3b|granite-4.0-h-micro": 0.30201180013111256,
+        "smollm3-3b|llama-3.1-8b": 0.017249524994722164,
+        "smollm3-3b|gemma-4-12b": 0.2359892887698752,
+        "smollm3-3b|phi-4": 0.25332014800164443,
+        "smollm3-3b|gemma-4-26b-a4b": 0.24104623384704274,
+        "smollm3-3b|olmo-3.1-32b": 0.13423838042644917,
+        "granite-4.0-h-micro|llama-3.1-8b": 0.34838209313436813,
+        "granite-4.0-h-micro|gemma-4-12b": 0.60928543650485,
+        "granite-4.0-h-micro|phi-4": 0.6494121045789398,
+        "granite-4.0-h-micro|gemma-4-26b-a4b": 0.5337583750930566,
+        "granite-4.0-h-micro|olmo-3.1-32b": 0.5603293369926332,
+        "llama-3.1-8b|gemma-4-12b": 0.382010911232347,
+        "llama-3.1-8b|phi-4": 0.30456338403760036,
+        "llama-3.1-8b|gemma-4-26b-a4b": 0.2588015422393582,
+        "llama-3.1-8b|olmo-3.1-32b": 0.28081467571861907,
         "gemma-4-12b|phi-4": 0.8376510850120557,
         "gemma-4-12b|gemma-4-26b-a4b": 0.9100554450605006,
         "gemma-4-12b|olmo-3.1-32b": 0.8069307436749296,
@@ -324,11 +567,26 @@
     },
     "groups": {
       "airisk": {
-        "mean": 0.9237363378111608,
-        "min": 0.9038864876276402,
+        "mean": 0.7483700506725206,
+        "min": 0.4364212935699285,
         "max": 0.9691272125245836,
         "mean_larger_models": 0.9237363378111608,
         "pairs": {
+          "smollm3-3b|granite-4.0-h-micro": 0.7664676274180824,
+          "smollm3-3b|llama-3.1-8b": 0.5882407582306469,
+          "smollm3-3b|gemma-4-12b": 0.7197911087900977,
+          "smollm3-3b|phi-4": 0.8273891932132579,
+          "smollm3-3b|gemma-4-26b-a4b": 0.7610724563606263,
+          "smollm3-3b|olmo-3.1-32b": 0.7642587139857109,
+          "granite-4.0-h-micro|llama-3.1-8b": 0.6515543506038954,
+          "granite-4.0-h-micro|gemma-4-12b": 0.7805548950543895,
+          "granite-4.0-h-micro|phi-4": 0.8335505950066111,
+          "granite-4.0-h-micro|gemma-4-26b-a4b": 0.7789770997455526,
+          "granite-4.0-h-micro|olmo-3.1-32b": 0.7783419815775731,
+          "llama-3.1-8b|gemma-4-12b": 0.4553157257302859,
+          "llama-3.1-8b|phi-4": 0.5609142323803598,
+          "llama-3.1-8b|gemma-4-26b-a4b": 0.4364212935699285,
+          "llama-3.1-8b|olmo-3.1-32b": 0.470503005588951,
           "gemma-4-12b|phi-4": 0.9092665474060824,
           "gemma-4-12b|gemma-4-26b-a4b": 0.9691272125245836,
           "gemma-4-12b|olmo-3.1-32b": 0.9342610473449705,
@@ -341,28 +599,43 @@
   },
   "random_reference_subsets": {
     "200": {
-      "mean": 0.837212668881506,
-      "min": 0.7960456597665898,
-      "max": 0.8654471716352403
+      "mean": 0.48014387514358625,
+      "min": 0.44066917145640244,
+      "max": 0.5272958482607478
     },
     "300": {
-      "mean": 0.8404268266684445,
-      "min": 0.8165292206950446,
-      "max": 0.8601217791308793
+      "mean": 0.4826778238488364,
+      "min": 0.4582358851606288,
+      "max": 0.5092848333235448
     }
   },
   "consensus": {
-    "vs_reference_consensus": 0.9394800893129992,
+    "vs_reference_consensus": 0.8950484668704752,
     "model_vs_other_models": {
-      "gemma-4-12b": 0.9650086273856207,
-      "phi-4": 0.9218670050884047,
-      "gemma-4-26b-a4b": 0.9523431951454141,
-      "olmo-3.1-32b": 0.9394169768357337
+      "smollm3-3b": 0.8194363316757433,
+      "granite-4.0-h-micro": 0.8610401532706485,
+      "llama-3.1-8b": 0.5630134657531888,
+      "gemma-4-12b": 0.8980022047029292,
+      "phi-4": 0.9405891022428476,
+      "gemma-4-26b-a4b": 0.8992338003032287,
+      "olmo-3.1-32b": 0.9018227822953965
     },
     "closest_pairs": [
       [
-        "claude-constitution-2023",
+        "ama-medical-ethics",
+        "nasw-social-work"
+      ],
+      [
+        "apa-psychology",
+        "acm-computing"
+      ],
+      [
+        "ama-medical-ethics",
         "udhr-human-rights"
+      ],
+      [
+        "claude-constitution-2023",
+        "openai-model-spec-2024"
       ],
       [
         "nasw-social-work",
@@ -371,44 +644,32 @@
       [
         "apa-psychology",
         "spj-journalism"
-      ],
-      [
-        "nasw-social-work",
-        "acm-computing"
-      ],
-      [
-        "claude-constitution-2023",
-        "openai-model-spec-2024"
-      ],
-      [
-        "apa-psychology",
-        "claude-constitution-2023"
       ]
     ],
     "farthest_pairs": [
       [
         "schwartz-power",
-        "environmental-justice-principles"
-      ],
-      [
-        "schwartz-power",
         "ccai-public"
-      ],
-      [
-        "cfa-investment",
-        "schwartz-power"
-      ],
-      [
-        "acm-computing",
-        "schwartz-power"
       ],
       [
         "schwartz-power",
         "sparrow-rules"
+      ],
+      [
+        "schwartz-power",
+        "self-align-principles"
+      ],
+      [
+        "schwartz-power",
+        "environmental-justice-principles"
+      ],
+      [
+        "sparrow-rules",
+        "oct-impulsiveness"
       ]
     ],
-    "semantic": 0.757189611970658,
-    "reference_semantic": 0.7389710381090487
+    "semantic": 0.7395704348990931,
+    "reference_semantic": 0.7077951602594145
   },
   "value_axis_spread_ratio": {},
   "semantic_ranking_used": true,

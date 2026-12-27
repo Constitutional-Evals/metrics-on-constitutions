@@ -14,6 +14,7 @@ import csv
 import importlib.util
 import json
 import math
+import re
 import struct
 from pathlib import Path
 
@@ -22,11 +23,15 @@ import pytest
 
 from constitution_metrics import protocol as G
 from constitution_metrics import inputs
+from constitution_metrics.reports.common import load_config
 from constitution_metrics.runner import load_models
 
 ROOT = Path(__file__).resolve().parents[1] / 'results'
 GRANITE_1336 = 'anchors-24/granite-1336'
-ALL_MODELS = {'anchors-24/cd-500-untagged', 'ood-25/cd-500-untagged', 'anchors-24/cd-500', 'ood-25/cd-500', 'anchors-24/airisk-500', GRANITE_1336}
+ALL_MODELS = {'anchors-24/cd-500-untagged', 'ood-25/cd-500-untagged', 'anchors-24/cd-500', 'ood-25/cd-500', 'anchors-24/airisk-500',
+              'ood-25/airisk-500', 'controlled-edits/cd-500-untagged', 'controlled-edits/cd-500', 'controlled-edits/airisk-500', GRANITE_1336}
+LARGER_ONLY = {'anchors-24-reordered/cd-500-untagged', 'anchors-24-guidance/cd-500-untagged', 'controlled-edits-guidance/cd-500-untagged'}
+LARGER = load_config()['larger_models']
 WRITEUPS = ('anchors-24/cd-500-untagged', 'ood-25/cd-500-untagged')
 REPO = ROOT.parent
 _spec = importlib.util.spec_from_file_location('make_reports', REPO / 'scripts' / 'make_reports.py')
@@ -95,6 +100,10 @@ def test_one_export_per_model(name):
         found.setdefault(d.parent.name, []).append(d.name)
     if name in ALL_MODELS:
         assert sorted(found) == sorted(load_models())
+    if name in LARGER_ONLY:
+        assert sorted(found) == sorted(LARGER)
+    if name.startswith('oct-personas/'):
+        assert set(found) >= set(load_models(REPO / 'configs' / 'character-models.json'))
     for key, names in found.items():
         assert key in models and len(names) == 1, (key, names)
         mode = names[0].split('-')[0]
@@ -233,43 +242,87 @@ def test_no_file_is_left_over():
             assert path.name in allowed, path
 
 
-def test_paper_tables(capsys):
+def paper_module(name):
+    import importlib
     import sys
-    sys.path.insert(0, str(REPO / 'scripts' / 'paper'))
-    import make_tables
-    make_tables.main()
+    if str(REPO / 'scripts' / 'paper') not in sys.path:
+        sys.path.insert(0, str(REPO / 'scripts' / 'paper'))
+    return importlib.import_module(name)
+
+
+def test_paper_tables(capsys):
+    tables = paper_module('make_tables')
+    tables.main()
     out = capsys.readouterr().out
-    assert out.count('\n% ') + 1 == len(make_tables.TABLES) and 'nan' not in out
-    main_row = next(line for line in out.splitlines() if line.startswith('24 anchors & ours, plain'))
+    assert re.findall(r'^% (\w+)$', out, flags=re.M) == list(tables.TABLES) and 'nan' not in out
+    main_row = next(line for line in out.splitlines() if line.startswith('24 anchors & benchmark'))
     u = json.loads((ROOT / 'anchors-24/cd-500-untagged/uncertainty.json').read_text(encoding='utf-8'))
     assert f"{u['statistics']['agreement|larger models']['estimate']:.3f}" in main_row
+    # the mean of the four rows is the statistic of the joint test
+    rows = list(tables.training_table())
+    for column in (1, 2):
+        assert np.mean([float(r[column]) for r in rows[:4]]) == pytest.approx(float(rows[5][column]), abs=1e-3)
+
+
+def test_paper_numbers(capsys):
+    """The numbers in the text of the paper exist and support the main claims."""
+    paper_module('make_numbers').main()
+    out = capsys.readouterr().out
+    assert 'nan' not in out
+    for line in ('controlled-edits/cd-500-untagged: edit farther, interval above zero: 28, 28 of 28',
+                 'controlled-edits/airisk-500: edit farther, interval above zero: 28, 28 of 28',
+                 'controlled-edits-guidance/cd-500-untagged: edit farther, interval above zero: 16, 16 of 16',
+                 'title: smaller than the distance to the paraphrase: 28 of 28'):
+        assert line in out
+    for folder in ('anchors-24/cd-500-untagged', 'anchors-24/airisk-500', 'ood-25/cd-500-untagged', 'ood-25/airisk-500'):
+        assert f'{folder}: significant pairs, largest p-value: 21 of 21' in out
+
+
+def test_paper_figures(tmp_path):
+    paper_module('make_figures').main(tmp_path)
+    assert sorted(p.name for p in tmp_path.iterdir()) == ['controlled-edits.pdf', 'maps-all-names.pdf', 'maps.pdf']
+    assert all(p.read_bytes().startswith(b'%PDF-') for p in tmp_path.iterdir())
+
+
+def test_validation_of_the_plain_prompt():
+    """Six models in the two modes, and three models in the two precisions."""
+    folder = ROOT / 'validation' / 'anchors-24' / 'cd-500-untagged'
+    modes, precisions = (sorted(folder.glob(f'*-{kind}.json')) for kind in ('full-vs-cached', 'fp32-vs-bf16'))
+    assert len(modes) == 6 and len(precisions) == 3 and len(list(folder.iterdir())) == 9
+    for path in (*modes, *precisions):
+        r = json.loads(path.read_text(encoding='utf-8'))
+        a, b = r['reference'], r['other']
+        assert (a['mode'], b['mode'], r['scenarios']) == ('full', 'cached', 20) if path in modes else (a['dtype'], b['dtype'], r['scenarios']) == ('float32', 'bfloat16', 100)
+        assert r['distance_A']['spearman'] > 0.98
 
 
 def test_numbers_in_the_readme_files():
-    """The tables of the two README files hold the numbers of the stored reports."""
+    """The two README files hold the numbers of the stored reports."""
     pm = lambda s: f"{s['estimate']:.3f} ± {s['se']:.3f}"
     load = lambda folder, name: json.loads((ROOT / folder / f'{name}.json').read_text(encoding='utf-8'))
+    span = lambda v: f'{min(v):.3f} to {max(v):.3f}'
     main, semantic = ((REPO / p).read_text(encoding='utf-8') for p in ('README.md', 'semantic/README.md'))
-    texts = {s: [load(f'{c}/{s}', 'texts')['methods'] for c in ('anchors-24', 'ood-25')] for s in ('cd-500-untagged', 'cd-500')}
-    for sset in texts:
-        u = [load(f'{c}/{sset}', 'uncertainty') for c in ('anchors-24', 'ood-25')]
-        half = [sorted(x['halves']['within_model'].values()) for x in u]
-        for name, cells in (('Two halves of the scenarios, one model', [f'{h[0]:.3f} to {h[-1]:.3f}' for h in half]),
-                            ('Two larger models, mean over 6 pairs', [pm(x['statistics']['agreement|larger models']) for x in u]),
-                            ('Two models, mean over all 21 pairs', [pm(x['statistics']['agreement|all pairs']) for x in u]),
-                            ('Consensus of the seven models and LLM judge', [pm(x['statistics']['text|LLM judge, pairs|consensus of all models']) for x in u])):
-            assert f"| {name} | {' | '.join(cells)} |" in main
+    sets, larger = ('anchors-24', 'ood-25'), load('anchors-24/cd-500-untagged', 'geometry')['larger_models']['models']
+    u = [load(f'{c}/{s}', 'uncertainty') for c in sets for s in ('cd-500-untagged', 'airisk-500')]
+    for name, cells in (('Two halves of the scenarios, mean over the larger models', [f"{np.mean([x['halves']['within_model'][k] for k in larger]):.3f}" for x in u]),
+                        ('Two larger models, mean over 6 pairs', [pm(x['statistics']['agreement|larger models']) for x in u]),
+                        ('Two models, mean over all 21 pairs', [pm(x['statistics']['agreement|all pairs']) for x in u]),
+                        ('Consensus of the larger models and LLM judge', [pm(x['statistics']['text|LLM judge, pairs|consensus of larger models']) for x in u])):
+        assert f"| {name} | {' | '.join(cells)} |" in main, name
+    for c in sets:
+        assert span([m['D_A_vs_reference']['estimate'] for m in load(f'{c}/airisk-500', 'set-report')['models'].values()]) in main
+        assert pm(load(f'{c}/cd-500', 'uncertainty')['statistics']['agreement|larger models']) in main
+    for variant in ('reordered', 'guidance'):
+        assert span([m['distance_ranking_spearman'] for m in load(f'anchors-24-{variant}/cd-500-untagged', 'variant-report')['models'].values()]) in main
+    for sset in ('airisk-500', 'cd-500-untagged'):
+        joint = load(f'oct-personas/{sset}', 'character-report')['common_personas']['distances']
+        assert re.search(rf"{joint['spearman']:.3f} on the [\w -]+ \(p-value {joint['permutation_p']:.4f}", main)
+        edits = load(f'controlled-edits/{sset}', 'edit-report')['models']
+        assert len(edits) == 7 and all(m['gap_positive'] == 4 for m in edits.values())
+    texts = {s: [load(f'{c}/{s}', 'texts')['methods'] for c in sets] for s in ('cd-500-untagged', 'cd-500')}
     rows = {'Judge, one overall rating, one request per pair': 'LLM judge, pairs', 'Judge, mean of 15 axes, one request per pair': 'LLM judge, 15 axes, pairs',
             'Judge, one overall rating, 24 anchors in one prompt': 'LLM judge, one prompt', 'Judge, mean of 15 axes, 24 anchors in one prompt': 'LLM judge, 15 axes, one prompt',
             'Judge, mean of 15 axes, one prompt per axis': 'LLM judge, one prompt per axis', 'HiVES': 'HiVES embeddings', 'Qwen': 'Qwen embeddings'}
     for name, method in rows.items():
         cells = [f"{texts[s][i][method]['spearman']['consensus of all models']:.3f} " if method in texts[s][i] else '' for i in (0, 1) for s in texts]
         assert f"| {name} | {'| '.join(cells)}|" in semantic, name
-    across = [m['D_A_vs_reference']['estimate'] for m in load('anchors-24/airisk-500', 'set-report')['models'].values()]
-    assert f'at {min(across):.3f} to {max(across):.3f}, depending on the model' in main
-    r = load('oct-personas/cd-500-untagged', 'character-report')
-    rho = [v['predictors'][f'prompted: {k}']['spearman'] for k, v in r['base_models'].items()]
-    assert f"at {min(rho):.3f} to {max(rho):.3f}. No single test" in main
-    assert f"p-value of {r['common_personas']['distances']['permutation_p']:.4f}" in main
-    edits = [load(f'controlled-edits/{s}', 'edit-report')['models'] for s in texts]
-    assert all(m['gap_positive'] == 4 for e in edits for m in e.values()) and all(len(e) == 7 for e in edits)

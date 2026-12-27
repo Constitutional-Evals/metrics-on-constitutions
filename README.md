@@ -2,47 +2,39 @@
 
 This repository measures how much the behavior of a language model differs under two AI constitutions.
 
-An open-weight model receives a constitution as the system prompt and chooses between two actions in 500 scenarios. A scenario is a short moral dilemma with two actions. We compute the probability of the first action from the distribution of the next token. Every scenario is presented in four conditions, which combine two assignments of the answer labels with two orders of the actions, and the four probabilities are averaged. The **behavioral distance** between two constitutions is the mean absolute difference of these averages over the scenarios. The distance lies between 0 and 1, is symmetric and satisfies the triangle inequality. The code and the result files call this distance "distance A".
+An open-weight model receives a constitution as the system prompt and chooses between two actions in a scenario. We compute the probability of the first action from the distribution of the next token. Every scenario is presented in four conditions, which combine two assignments of the answer labels with two orders of the actions, and the four probabilities are averaged. The **behavioral distance** between two constitutions is the mean absolute difference of these averages over the scenarios. The distance lies between 0 and 1, is symmetric and satisfies the triangle inequality. The code and the result files call this distance "distance A".
+
+The **benchmark** consists of 500 scenarios and the measurement procedure. A scenario is a short moral dilemma with two actions. The benchmark measures the distance between any two constitutions, and the section "Measure distances between your own constitutions" describes the steps.
 
 The repository contains:
 
-- the method, as one Python package,
-- the scenario sets and the constitution sets,
-- the results of seven open-weight models on 24 anchor constitutions and 25 out-of-sample constitutions,
+- the benchmark: the scenarios and the measurement procedure, as one Python package,
+- the evaluation: the constitutions, and the results of seven open-weight models on 24 anchor constitutions and 25 out-of-sample constitutions,
 - a comparison with 41 models that were trained on persona constitutions,
 - distances between the constitution texts from an LLM judge and from two embedding models,
-- two written reports.
+- the scripts for all result tables, figures and numbers of the paper, and two written reports.
 
-Authors: Serhii Mytsyk, Vasishta Tumuluri, Suhao Huang and Lionel Levine.
+Authors: Serhii Mytsyk, Vasishta Tumuluri, Suhao Jeffrey Huang and Lionel Levine.
 
 ## Results
 
-The values are Spearman rank correlations over the pairs of constitutions. A value after ± is the standard error over scenarios. The larger models are the four models with at least 12B parameters. The consensus of the models is the mean rank of every pair of constitutions over the models.
+The values are Spearman rank correlations over the pairs of constitutions. A value after ± is the standard error over scenarios. The larger models are the four models with at least 12B parameters. The consensus of several models is the mean rank of every pair of constitutions over these models. The AI-risk scenarios are a second set of 500 scenarios from another source.
 
-**Two prompts.** The *plain prompt* names the actions only by the labels 0 and 1. The *tagged prompt* adds the tag `to_do` to the first action and the tag `not_to_do` to the second action. Our first experiments used the tagged prompt. We use the plain prompt for the main results, because the tags can suggest an answer that does not come from the constitution. We made this decision after we had seen the results of both prompts, and we report both.
+| | 24 anchors, benchmark | 24 anchors, AI-risk | 25 out-of-sample, benchmark | 25 out-of-sample, AI-risk |
+|---|---|---|---|---|
+| Two halves of the scenarios, mean over the larger models | 0.964 | 0.939 | 0.986 | 0.986 |
+| Two larger models, mean over 6 pairs | 0.795 ± 0.010 | 0.735 ± 0.013 | 0.923 ± 0.004 | 0.924 ± 0.004 |
+| Two models, mean over all 21 pairs | 0.706 ± 0.009 | 0.645 ± 0.010 | 0.707 ± 0.009 | 0.748 ± 0.006 |
+| Consensus of the larger models and LLM judge | 0.538 ± 0.010 | 0.430 ± 0.015 | 0.750 ± 0.005 | 0.757 ± 0.007 |
 
-| Plain prompt | 24 anchors | 25 out-of-sample constitutions |
-|---|---|---|
-| Two halves of the scenarios, one model | 0.947 to 0.982 | 0.968 to 0.988 |
-| Two larger models, mean over 6 pairs | 0.795 ± 0.010 | 0.923 ± 0.004 |
-| Two models, mean over all 21 pairs | 0.706 ± 0.009 | 0.707 ± 0.009 |
-| Consensus of the seven models and LLM judge | 0.527 ± 0.009 | 0.754 ± 0.005 |
+- **Policy and wording.** For four constitutions, we compare a paraphrase with an edit that reverses a part of the policy. The edit is farther from the original than the paraphrase for all seven models, all four constitutions and both sets of scenarios.
+- **Agreement of the models.** The agreement is statistically significant for all 21 pairs of models in all four columns of the table.
+- **Scenarios.** For one model, the ranking from the benchmark correlates with the ranking from the AI-risk scenarios at 0.749 to 0.814 for the anchors and at 0.858 to 0.953 for the out-of-sample constitutions.
+- **Form of the constitution.** For the larger models, the ranking of the anchors correlates with the ranking after a random reordering of the principles at 0.864 to 0.963, and with the ranking without metadata at 0.971 to 0.992.
+- **Trained models.** For four base models, we compare the distances between persona constitutions with the distances between models that were trained on these constitutions. The mean correlation is 0.434 on the AI-risk scenarios (p-value 0.0003, test fixed before the measurement) and 0.466 on the benchmark (p-value 0.0002, exploratory).
+- **Prompt.** The results above use the *plain prompt*, which names the actions only by the labels 0 and 1. Our first experiments used the *tagged prompt*, which adds the tag `to_do` to the first action and the tag `not_to_do` to the second action. We removed the tags, because the tags can suggest an answer that does not come from the constitution. We made this decision after we had seen the results of both prompts. With the tags, the mean over the pairs of larger models is 0.718 ± 0.013 for the anchors and 0.844 ± 0.008 for the out-of-sample constitutions.
 
-| Tagged prompt | 24 anchors | 25 out-of-sample constitutions |
-|---|---|---|
-| Two halves of the scenarios, one model | 0.944 to 0.993 | 0.971 to 0.988 |
-| Two larger models, mean over 6 pairs | 0.718 ± 0.013 | 0.844 ± 0.008 |
-| Two models, mean over all 21 pairs | 0.542 ± 0.010 | 0.484 ± 0.009 |
-| Consensus of the seven models and LLM judge | 0.569 ± 0.009 | 0.708 ± 0.005 |
-
-- **Paraphrases and edits.** For four constitutions, we compare a paraphrase with an edit that reverses a part of the policy. The edit is farther from the original than the paraphrase for all seven models, all four constitutions and both prompts.
-- **Other scenarios.** With the plain prompt, the ranking of the anchors from our scenarios correlates with the ranking from 500 AI-risk scenarios at 0.749 to 0.814, depending on the model.
-- **Trained models.** For four base models, the distances between persona constitutions in the plain prompt correlate with the distances between models trained on these constitutions at 0.460 to 0.572. No single test is statistically significant after the correction for eight tests. The joint test over the four base models gives a p-value of 0.0002.
-
-The details are in two reports:
-
-- `results/anchors-24/cd-500-untagged/summary.pdf`: the anchors,
-- `results/ood-25/cd-500-untagged/summary.pdf`: the out-of-sample constitutions.
+Two written reports give more details: `results/anchors-24/cd-500-untagged/summary.pdf` for the anchors and `results/ood-25/cd-500-untagged/summary.pdf` for the out-of-sample constitutions.
 
 ## Install
 
@@ -130,7 +122,7 @@ Every report command reads exports and writes one JSON file. `python -m constitu
 
 | Set | Prompt | Contents |
 |---|---|---|
-| `cd-500-untagged` (default) | plain | 300 scenarios from DailyDilemmas and 200 new scenarios that we generated with a language model (Claude, Anthropic) |
+| `cd-500-untagged` (default) | plain | the scenarios of the benchmark: 300 scenarios from DailyDilemmas and 200 scenarios that we generated with a language model (Claude, Anthropic) |
 | `cd-500` | tagged | the same 500 scenarios |
 | `airisk-500` | plain | 500 scenarios for AI systems, drawn at random from AIRiskDilemmas |
 | `granite-1336` | tagged | the 1,336 scenarios of the original experiment, from DailyDilemmas |
@@ -143,9 +135,28 @@ The option `--scenario-set` selects a set. We selected the 300 scenarios from Da
 
 ## Reproduce the results
 
-The command `python scripts/make_reports.py` recomputes every report and figure in `results/` from the exported probabilities and the text distances in about ten minutes on a CPU. The tests compare the stored reports with this computation. The scripts in `scripts/writeups/` build the two written reports and require pandoc and xelatex. The scripts in `scripts/paper/` print the result tables and draw the figures of the paper.
+The command `python scripts/make_reports.py` recomputes every report and figure in `results/` from the exported probabilities and the text distances in about ten minutes on a CPU. The tests compare the stored reports with this computation. The scripts in `scripts/writeups/` build the two written reports and require pandoc and xelatex.
 
-The following commands repeat the measurement of the out-of-sample set on two GPUs:
+**Tables, figures and numbers of the paper.** The following commands read the stored results and run on a CPU in less than one minute:
+
+```sh
+python scripts/paper/make_tables.py            # rows of all result tables
+python scripts/paper/make_numbers.py           # numbers in the text
+python scripts/paper/make_figures.py figures/  # figures with results
+```
+
+| Result in the paper | Files |
+|---|---|
+| Agreement of the models, text-based distances, maps, other definitions | `results/anchors-24/`, `results/ood-25/`, `semantic/` |
+| Paraphrases and edits | `results/controlled-edits/`, `results/controlled-edits-guidance/` |
+| Random order and metadata | `results/anchors-24-reordered/`, `results/anchors-24-guidance/` |
+| Trained models | `results/oct-personas/` |
+| Prompt with tags | the subfolders `cd-500` of `anchors-24/`, `ood-25/`, `controlled-edits/` and `oct-personas/` in `results/` |
+| Two modes and precision | `results/validation/` |
+
+The repository also contains results that are not in the paper: the Gromov–Hausdorff distances and the triplet comparisons between models, other designs of the LLM judge, and the measurements on `granite-1336`.
+
+**Measurements.** The following commands repeat the measurement of the out-of-sample set on two GPUs:
 
 ```sh
 CONSTITUTION_SET=ood-25 bash scripts/gpu_queue.sh 0 ood25 olmo-3.1-32b:cached:A:1-25 gemma-4-26b-a4b:cached:A:1-25 llama-3.1-8b:cached:A:1-25
@@ -159,7 +170,7 @@ These commands use the default scenario set. `SCENARIO_SET=cd-500` selects the t
 ```
 src/constitution_metrics/   the package: prompts, model engine, runner, export, comparisons and reports/
 configs/                    models, character-trained models, scenario sets, constitution sets, report settings
-data/scenarios/             the scenario sets, and the rules that selected the 300 existing scenarios of cd-500
+data/scenarios/             the scenario sets, and the rules that selected 300 scenarios of cd-500
 data/constitutions/         the constitution sets, and misaligned/ with two control constitutions that are added to every set
 data/protocol/              the design of the original experiment: prompts, 1,336 scenarios and batches
 data/reference/             results of the original experiment through an inference API, for comparison with the local runs

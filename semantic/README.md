@@ -1,8 +1,8 @@
 # Distances between constitution texts
 
 This folder contains distances between the texts of the constitutions. We compare
-these distances with the behavioral distances of seven language models on our
-500 scenarios. The reference is the consensus of the models, which is the mean
+these distances with the behavioral distances of seven language models on the
+benchmark. The reference is the consensus of the models, which is the mean
 rank of every pair of constitutions over the models.
 
 | Study | Folder |

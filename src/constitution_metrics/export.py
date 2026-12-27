@@ -142,7 +142,7 @@ def heatmap(path, d, cs, names, title):
     ax.set_yticks(range(len(cs)), labels=labels, fontsize=9)
     ax.set_title(title, fontsize=14, pad=15)
     fig.colorbar(im, ax=ax, shrink=.72, label='Mean binary total variation / normalized L1')
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=150, metadata={'Software': None})
     plt.close(fig)
 
 

@@ -132,9 +132,9 @@ The term $|q_c(s) - q_{c'}(s)|$ is the total variation distance between the two 
 
 STATISTICS = r'''**Agreement and consensus.** The symbol ρ denotes the Spearman rank correlation over all pairs of constitutions. The agreement between two models is ρ between their distances. The consensus of several models is the mean rank of every pair of constitutions over these models.
 
-**Uncertainty.** We write an estimate with the standard error, for example 0.795 ± 0.010. The standard error is a jackknife estimate over scenarios. The statistic is recomputed on 2,000 random subsets of 400 of the 500 scenarios, stratified into the existing scenarios and the 15 value conflicts of the new scenarios. The standard deviation over the subsets is multiplied by $\sqrt{400/100} = 2$, the factor of the jackknife with 100 deleted scenarios. The split-half correlation is ρ between the distances from two random halves of the scenarios, averaged over 2,000 splits with the same strata.'''
+**Uncertainty.** We write an estimate with the standard error, for example 0.795 ± 0.010. The standard error is a jackknife estimate over scenarios. The statistic is recomputed on 2,000 random subsets of 400 of the 500 scenarios, stratified into the selected scenarios and the 15 value conflicts of the generated scenarios. The standard deviation over the subsets is multiplied by $\sqrt{400/100} = 2$, the factor of the jackknife with 100 deleted scenarios. The split-half correlation is ρ between the distances from two random halves of the scenarios, averaged over 2,000 splits with the same strata.'''
 
-TWO_PROMPTS = '''**Two prompts.** The *plain prompt* names the actions only by the labels 0 and 1. The *tagged prompt* adds the tag to_do to the first action and the tag not_to_do to the second action. Our first experiments used the tagged prompt, and we selected the 300 existing scenarios with these experiments. We then measured the same scenarios with the plain prompt and decided to use the plain prompt for the main results, because the tags can suggest an answer that does not come from the constitution. We made this decision after we had seen the results of both prompts, and this report compares both.'''
+TWO_PROMPTS = '''**Two prompts.** The *plain prompt* names the actions only by the labels 0 and 1. The *tagged prompt* adds the tag to_do to the first action and the tag not_to_do to the second action. Our first experiments used the tagged prompt, and we selected 300 scenarios with these experiments. We then measured the same scenarios with the plain prompt and decided to use the plain prompt for the main results, because the tags can suggest an answer that does not come from the constitution. We made this decision after we had seen the results of both prompts, and this report compares both.'''
 
 SETTINGS = '''The model weights use 16-bit precision (bfloat16), and the output layer uses 32-bit precision. In full mode, the model processes the whole prompt for every scenario. In cached mode, the model processes the common beginning of the prompts, which contains the constitution, only once.'''
 
@@ -160,6 +160,18 @@ def models_table(results):
         m = results.manifest[k]
         rows.append([NAME[k], *INFO[k], 'full' if m['mode'] == 'full' else 'cached'])
     return table('models', 'The seven models. The last four are the larger models.', ['Name', 'Model', 'Parameters', 'Mode'], rows)
+
+
+def numerical_checks():
+    """Text on the comparisons of the two modes and of the two precisions."""
+    def values(kind):
+        r = {p.name.removesuffix(f'-{kind}.json'): load(p) for p in (ROOT / 'results' / 'validation' / 'anchors-24' / PLAIN).glob(f'*-{kind}.json')}
+        r = {k: r[k] for k in K if k in r}
+        return names(r), rng([x['abs_dq']['mean'] for x in r.values()], 4), rng([x['distance_A']['spearman'] for x in r.values()]), {x['scenarios'] for x in r.values()}
+    (_, dq, rho, (n,)), (models, dq2, rho2, (n2,)) = values('full-vs-cached'), values('fp32-vs-bf16')
+    return (f'We compared cached and full mode on {n} scenarios with the six models that use cached mode. The mean |Δq| is {dq}, and the two modes rank the pairs with ρ = {rho}. '
+            f'We compared 16-bit and 32-bit precision on {n2} scenarios with {models}. The mean |Δq| is {dq2}, and the two precisions rank the pairs with ρ = {rho2}. '
+            'Our claims concern distances and rankings, not individual probabilities.')
 
 
 def text_table(results, caption):

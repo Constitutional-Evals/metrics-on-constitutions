@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
-authors = [{name = "Serhii Mytsyk"}, {name = "Vasishta Tumuluri"}, {name = "Suhao Huang"}, {name = "Lionel Levine"}]
+authors = [{name = "Serhii Mytsyk"}, {name = "Vasishta Tumuluri"}, {name = "Suhao Jeffrey Huang"}, {name = "Lionel Levine"}]
 # requirements.txt holds the exact versions of the stored results.
 dependencies = ["torch>=2.11", "transformers>=5.24", "accelerate>=1.16", "numpy>=2.0", "scipy>=1.15", "matplotlib>=3.10"]
 

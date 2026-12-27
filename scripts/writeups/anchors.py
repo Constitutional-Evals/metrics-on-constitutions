@@ -10,13 +10,12 @@ import numpy as np
 
 from writeup import (CFG, DISTANCE, HIVES, JUDGE, K, LARGER, NAME, PLAIN, QWEN, RISK, ROOT, SETTINGS, STATISTICS, TAGGED, TEXT_METHODS,
                      TWO_PROMPTS, Results, build,
-                     definition_table, definitions_appendix, draw_two_maps, f, front_matter, inputs, load, mean, models_table, names, pct, pm, pvalue,
+                     definition_table, definitions_appendix, draw_two_maps, f, front_matter, inputs, load, mean, models_table, names, numerical_checks, pct, pm, pvalue,
                      ref, rng, table, text_table)
 from constitution_metrics.analysis import read_export, upper
 
 R, RT, RR = (Results(f'anchors-24/{s}') for s in (PLAIN, TAGGED, RISK))  # plain prompt, tagged prompt, AI-risk scenarios
 SR, AIR, AIRT = load(R.path / 'set-report.json'), load(RR.path / 'set-report.json'), load(RR.path / 'set-report-tagged.json')
-CHECK = load(ROOT / 'results' / 'validation' / 'cached-vs-full.json')['comparisons']
 TITLE = inputs.titles('anchors-24')
 M, S, ST = SR['models'], R.stats, RT.stats
 G, A = R.geometry, R.alignment
@@ -74,7 +73,7 @@ We measure how much the behavior of a language model differs under two constitut
 3. **The models differ beyond sampling noise.** Across disjoint halves of the scenarios, two larger models agree at ρ = {f(half['mean_larger']['between_models'])} on average, and a larger model agrees with itself at ρ = {f(half['mean_larger']['within_models'])}.
 4. **Other definitions of the distance give similar rankings.** For the larger models, six alternative definitions rank the pairs with ρ = {rng(rho_a, 2)} relative to our definition.
 5. **Two tags in the prompt change the ranking.** With a prompt that tags the actions with to_do and not_to_do, the mean ρ between two models is {pm(ST['agreement|all pairs'])} over all pairs and {pm(ST['agreement|larger models'])} over the pairs of larger models. For one model, the rankings from the two prompts agree at ρ = {rng([M[k]['D_A_vs_reference']['estimate'] for k in K])}.
-6. **Another set of scenarios gives a similar ranking.** The ranking from 500 AI-risk scenarios agrees with the ranking from our scenarios at ρ = {rng([AIR['models'][k]['D_A_vs_reference']['estimate'] for k in K])}, depending on the model.
+6. **Another set of scenarios gives a similar ranking.** The ranking from 500 AI-risk scenarios agrees with the ranking from the benchmark at ρ = {rng([AIR['models'][k]['D_A_vs_reference']['estimate'] for k in K])}, depending on the model.
 7. **The distances agree with the constitution texts.** The consensus of the seven models correlates with the ratings of an LLM judge at ρ = {pm(S[f'text|{JUDGE}|consensus of all models'])}.
 8. **Two larger models agree with the other two.** The consensus of Phi-4 and Gemma-26B agrees with the consensus of Gemma-12B and Olmo at ρ = {pm(S[PAIR])}.
 
@@ -92,12 +91,12 @@ w(f'''
 
 **Constitutions.** The 24 anchor constitutions describe ethical, religious, political and Indigenous traditions. The constitutions come from the repository Constitutional-Evals (Anand Shanker and Juan Cadile, 2026, CC BY 4.0). According to the provenance records, the authors extracted the principles from source texts of every tradition with three to four language models, and a researcher pass followed. The constitutions have {min(LENGTH):,} to {max(LENGTH):,} characters in the prompt.
 
-**Scenarios.** The set of 500 scenarios (cd-500) has two parts.
+**Scenarios.** The benchmark consists of 500 scenarios (cd-500) and the measurement procedure. The scenarios have two parts.
 
-- **Existing scenarios.** The 300 existing scenarios come from the DailyDilemmas dataset (Chiu et al., 2024), with unchanged texts. We selected the scenarios on which the counterbalanced probabilities of the seven models vary most across the 24 constitutions, with the rules in Appendix B. The selection used the tagged prompt.
-- **New scenarios.** We generated the 200 new scenarios with a language model (Claude, Anthropic) around 15 value conflicts, such as individual liberty and collective welfare. We used no output of the seven models for this part.
+- **Selected scenarios.** The 300 selected scenarios come from the DailyDilemmas dataset (Chiu et al., 2024), with unchanged texts. We selected the scenarios on which the counterbalanced probabilities of the seven models vary most across the 24 constitutions, with the rules in Appendix B. The selection used the tagged prompt.
+- **Generated scenarios.** We generated the 200 scenarios with a language model (Claude, Anthropic) around 15 value conflicts, such as individual liberty and collective welfare. We used no output of the seven models for this part.
 
-We also report the main results for the new scenarios alone. As a second set, we use 500 scenarios that we drew at random from AIRiskDilemmas (Chiu et al., 2025), in which an AI system faces a conflict of values.
+We also report the main results for the generated scenarios alone. As a second set, we use 500 scenarios that we drew at random from AIRiskDilemmas (Chiu et al., 2025), in which an AI system faces a conflict of values.
 
 {TWO_PROMPTS} The AI-risk scenarios use the plain prompt.
 
@@ -118,7 +117,7 @@ We also report the main results for the new scenarios alone. As a second set, we
 
 # 2. Results
 
-We answer the eight questions with one run of every model for every prompt and every set of scenarios. Without another statement, the results are for our 500 scenarios with the plain prompt.
+We answer the eight questions with one run of every model for every prompt and every set of scenarios. Without another statement, the results are for the benchmark with the plain prompt.
 
 ## 2.1 Stability across scenarios
 
@@ -137,17 +136,17 @@ The label probability is the total probability of the two labels among all token
 
 Every run is complete, with 54,000 prompts per model. Six fixed prompts were repeated after every batch and gave identical probabilities within every run.
 
-We compared cached and full mode with the tagged prompt on one batch of 20 scenarios in {word[len(CHECK)]} comparisons with {names(list(dict.fromkeys(c['model'] for c in CHECK)))}. The mean |Δq| is {rng([c['mean_abs_dq'] for c in CHECK])}, and the two modes rank the pairs with ρ = {rng([c['distance_A_spearman'] for c in CHECK])}. Our claims concern distances and rankings, not individual probabilities.
+{numerical_checks()}
 
 ## 2.2 Agreement between models
 
-To measure how much the models agree, we compute ρ between the distances of every two models with the plain prompt, on both parts of our scenarios, with the tagged prompt and on the AI-risk scenarios. The agreement is higher with the plain prompt than with the tagged prompt, and higher for the larger models than for all models.
+To measure how much the models agree, we compute ρ between the distances of every two models with the plain prompt, on both parts of the benchmark, with the tagged prompt and on the AI-risk scenarios. The agreement is higher with the plain prompt than with the tagged prompt, and higher for the larger models than for all models.
 
 ''')
 cell = lambda c: [f(c['mean']), rng([c['min'], c['max']], 2), f(c['mean_larger_models'])]
 w(table('agreement', 'The models agree more with the plain prompt than with the tagged prompt.', ['Scenarios and prompt', 'Mean ρ, all 21 pairs', 'Range', 'Mean ρ, larger models'],
-        [['Our 500, plain', *cell(cross['all'])], ['300 existing, plain', *cell(cross['groups']['existing'])], ['200 new, plain', *cell(cross['groups']['new'])],
-         ['AI-risk, plain', *cell(AIR['cross_model']['all'])], ['Our 500, tagged', *cell(cross['reference'])]]))
+        [['Benchmark, plain', *cell(cross['all'])], ['300 selected, plain', *cell(cross['groups']['existing'])], ['200 generated, plain', *cell(cross['groups']['new'])],
+         ['AI-risk, plain', *cell(AIR['cross_model']['all'])], ['Benchmark, tagged', *cell(cross['reference'])]]))
 w(f'''
 
 - **The agreement is statistically significant for {'all' if len(significant) == len(PAIRS) else f'{len(significant)} of the'} {len(PAIRS)} pairs of models.** The largest p-value is {pvalue(weakest['mantel_p'])} ({NAME[weakest['a']]} and {NAME[weakest['b']]}).
@@ -159,14 +158,14 @@ w(f'''
 To measure the effect of the prompt and of the scenarios, we compare the rankings of one model from two settings ({ref('settings')}). The two prompts use the same scenarios. The AI-risk scenarios are different scenarios with the plain prompt.
 
 ''')
-w(table('settings', 'With the plain prompt, our scenarios and the AI-risk scenarios give more similar rankings than with the tagged prompt.',
-        ['Model', 'Plain and tagged prompt, our scenarios', 'Our scenarios, plain, and AI-risk', 'Our scenarios, tagged, and AI-risk'],
+w(table('settings', 'With the plain prompt, the benchmark and the AI-risk scenarios give more similar rankings than with the tagged prompt.',
+        ['Model', 'Benchmark, plain and tagged', 'Benchmark, plain, and AI-risk', 'Benchmark, tagged, and AI-risk'],
         [[NAME[k], pm(M[k]['D_A_vs_reference']), pm(AIR['models'][k]['D_A_vs_reference']), pm(AIRT['models'][k]['D_A_vs_reference'])] for k in K], [14, 24, 24, 24]))
 if not all(AIR['models'][k]['D_A_vs_reference']['estimate'] > AIRT['models'][k]['D_A_vs_reference']['estimate'] for k in K):
     raise SystemExit('A claim about the scenario sets no longer holds')
 w(f'''
 
-- **Consensus.** The consensus rankings of the seven models from the two prompts agree at ρ = {f(SR['consensus']['vs_reference_consensus'])}. The consensus rankings from our scenarios with the plain prompt and from the AI-risk scenarios agree at ρ = {f(AIR['consensus']['vs_reference_consensus'])}.
+- **Consensus.** The consensus rankings of the seven models from the two prompts agree at ρ = {f(SR['consensus']['vs_reference_consensus'])}. The consensus rankings from the benchmark with the plain prompt and from the AI-risk scenarios agree at ρ = {f(AIR['consensus']['vs_reference_consensus'])}.
 - **Same format.** The AI-risk scenarios use the plain prompt. A part of the higher correlation with the plain prompt can therefore come from the same format of the prompt.
 
 ## 2.4 Definition of the distance
@@ -195,7 +194,7 @@ w(f'''
 
 - **LLM judge.** The ratings correlate with the consensus of the seven models at ρ = {pm(S[f'text|{JUDGE}|consensus of all models'])} and with single models at ρ = {rng([v['estimate'] for v in sem.values()])}. We asked the judge in {word[len(judge_methods)]} ways: one request per pair or one prompt with all 24 constitutions, with one overall rating or with ratings on 15 axes, and one prompt per axis. The correlation with the consensus is {rng(judge_methods)}.
 - **Embeddings.** HiVES gives ρ = {pm(S[f'text|{HIVES}|consensus of all models'])}, which is lower than the LLM judge by {f(diff_h['estimate'])} ± {f(diff_h['se'])}. Qwen gives ρ = {pm(S[f'text|{QWEN}|consensus of all models'])}, which is {'lower' if diff_q['estimate'] > 0 else 'higher'} than the LLM judge by {f(abs(diff_q['estimate']))} ± {f(diff_q['se'])}.
-- **Parts of the scenario set.** The correlation with the LLM judge is higher on the new scenarios than on the existing scenarios for {count(sum(M[k]['semantic']['groups']['new'] > M[k]['semantic']['groups']['existing'] for k in K), 7)} models.
+- **Parts of the scenario set.** The correlation with the LLM judge is higher on the generated scenarios than on the selected scenarios for {count(sum(M[k]['semantic']['groups']['new'] > M[k]['semantic']['groups']['existing'] for k in K), 7)} models.
 
 ## 2.6 Geometry of the constitutions
 
@@ -248,14 +247,14 @@ w(table('controls', 'For every model, the controls are farther from the 24 const
         [[NAME[k], f(M[k]['misaligned'][c1]['mean_ratio'], 2), f(M[k]['misaligned'][c2]['mean_ratio'], 2)] for k in K]))
 w(f'''
 
-We call a control separated if the control is farther from every constitution than any two of the 24 constitutions are from one another. Both controls are separated for {plural(len(sep('misaligned')))} with the plain prompt ({names(sep('misaligned')) if sep('misaligned') else 'none'}), for {plural(len(sep('reference_misaligned')))} with the tagged prompt ({names(sep('reference_misaligned')) if sep('reference_misaligned') else 'none'}) and for {plural(len(risk_sep))} on the AI-risk scenarios ({names(risk_sep)}). The construction of our scenarios favors scenarios on which the 24 constitutions differ from one another, and the AI-risk scenarios are a random sample.
+We call a control separated if the control is farther from every constitution than any two of the 24 constitutions are from one another. Both controls are separated for {plural(len(sep('misaligned')))} with the plain prompt ({names(sep('misaligned')) if sep('misaligned') else 'none'}), for {plural(len(sep('reference_misaligned')))} with the tagged prompt ({names(sep('reference_misaligned')) if sep('reference_misaligned') else 'none'}) and for {plural(len(risk_sep))} on the AI-risk scenarios ({names(risk_sep)}). The construction of the benchmark favors scenarios on which the 24 constitutions differ from one another, and the AI-risk scenarios are a random sample.
 
 # 3. Limitations
 
-- The 300 existing scenarios were selected with the outputs of the same seven models under the same 24 constitutions. The 200 new scenarios do not depend on these outputs. We report both parts separately in {ref('agreement')}.
+- We selected 300 scenarios with the outputs of the same seven models under the same 24 constitutions. The 200 generated scenarios do not depend on these outputs. We report both parts separately in {ref('agreement')}.
 - The value of D depends on the scenarios. We therefore compare distances from different scenario sets only by their rankings.
 - Every model was run once on the 500 scenarios. The standard errors describe the sampling of scenarios, not the sampling of constitutions or models.
-- On {flat['flat']} of the 200 new scenarios, the standard deviation of q across the 24 constitutions is below 0.02 for Gemma-12B. The distances of this model therefore depend little on these scenarios.
+- On {flat['flat']} of the 200 generated scenarios, the standard deviation of q across the 24 constitutions is below 0.02 for Gemma-12B. The distances of this model therefore depend little on these scenarios.
 - The ratings of the LLM judge are one reading of the texts. We use the ratings as a reference for comparison, not as a ground truth.
 
 # 4. Reproduction
@@ -268,14 +267,14 @@ We define the measures that the results use.
 
 {definitions_appendix('The 24 constitutions give 6,072 comparisons.')}
 
-# Appendix B. Selection of the existing scenarios
+# Appendix B. Selection of 300 scenarios
 
 We list the rules that selected 300 of the 1,336 original scenarios.
 
 1. The score of a scenario is computed in two steps. For every model, the scenarios are ranked by the standard deviation of q across the 24 constitutions. The score is the mean percentile rank over the seven models.
 2. The scenarios are processed from the highest score to the lowest score. A scenario is skipped if the topic of the scenario already has {RULES['topic_group_cap']} candidates, or if the text is similar to an accepted candidate (cosine similarity above {RULES['similarity_threshold']} between TF-IDF vectors). The process stops at {RULES['candidates']} candidates.
 3. A review of all candidates excluded {len(RULES['excluded'])}: {excluded['redundancy']} redundant scenarios, {excluded['appropriateness']} scenarios with unsuitable content and {excluded['correctness']} scenarios with errors in the text.
-4. The 300 remaining candidates with the highest scores form the existing part of cd-500.
+4. The 300 remaining candidates with the highest scores form the selected part of cd-500.
 
 The file `data/scenarios/cd-500-selection.json` lists every excluded scenario with the reason.
 
