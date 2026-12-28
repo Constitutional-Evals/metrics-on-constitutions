@@ -1,6 +1,88 @@
-MIT License
+Terms of the constitution set ood-25
 
 Copyright (c) 2026 The authors of the ood-25 constitution set
+
+Every constitution in this folder restates, in comparative form, the principles of
+one published document listed below. A language model (Claude, Anthropic) helped to
+convert the documents.
+
+1. OUR CONTRIBUTION. We grant the rights that we hold in these files, for example
+in the selection, the format and the wording, under the MIT license at the end of
+this file. We grant no other rights.
+
+2. SOURCE DOCUMENTS. The source documents remain the work of their authors and
+publishers and keep their own copyright, licenses and terms. We do not hold
+rights in the source documents, and the MIT license does not cover these rights.
+A use of these files can therefore require the permission of the owner of a
+source. The authors and publishers have not reviewed or endorsed our texts.
+
+3. THE FIELD "license" IN THE FILES. The models received the complete files as
+input, so we do not change the files after the measurements. The entry "MIT" in
+this field refers only to our contribution (1).
+
+SOURCES AND THEIR TERMS
+
+We looked for the terms of every source on December 28, 2026. "No license found"
+means that we did not find a license for reuse. This list is not legal advice.
+
+Professional codes of ethics:
+- American Medical Association, Principles of Medical Ethics (revised 2001).
+  Copyright of the association, all rights reserved.
+- National Association of Social Workers, Code of Ethics (revised 2021).
+  All rights reserved. The publisher requires written permission for a
+  republication or distribution.
+- American Psychological Association, Ethical Principles of Psychologists and
+  Code of Conduct (2002, amended 2010 and 2016). Copyright of the association.
+  No license found.
+- Association for Computing Machinery, ACM Code of Ethics and Professional
+  Conduct (2018). The code may be published without permission if the code is
+  not changed in any way and carries the copyright notice of the association.
+- CFA Institute, Code of Ethics and Standards of Professional Conduct (2024).
+  Copyright of the institute. The institute requires permission for reuse.
+- American Library Association, Code of Ethics (amended 2021). Copyright of the
+  association. The website permits a use for private, non-commercial and
+  educational purposes with the copyright notice.
+- Society of Professional Journalists, SPJ Code of Ethics (revised 2014). The
+  society calls the code an open document. No license found.
+- U.S. Army, The Army Values. A work of the United States Government (17 U.S.C.
+  105).
+
+Basic human values:
+- S. H. Schwartz, An Overview of the Schwartz Theory of Basic Values, Online
+  Readings in Psychology and Culture 2(1) (2012). CC BY-NC-ND 3.0.
+- The refined theory of basic values and the Portrait Values Questionnaire, as
+  used in the principle set of C3AI: Crafting and Evaluating Constitutions for
+  Constitutional AI (2025). The C3AI paper has the license CC BY 4.0.
+
+Constitutions and specifications for AI systems:
+- Anthropic, Claude's Constitution (May 2023). No license found. The
+  constitution of January 2026 has the license CC0 1.0.
+- Anthropic and the Collective Intelligence Project, Collective Constitutional
+  AI: Aligning a Language Model with Public Input (2023), public constitution.
+  No license found.
+- Kundu et al., Specific versus General Principles for Constitutional AI (2023),
+  Good-for-Humanity constitution. No license found.
+- Glaese et al., Improving Alignment of Dialogue Agents via Targeted Human
+  Judgements (2022), Sparrow rules. No license found.
+- Sun et al., Principle-Driven Self-Alignment of Language Models from Scratch
+  with Minimal Human Supervision (2023), SELF-ALIGN principles. The second
+  version of the arXiv paper has the license CC BY 4.0, and the data of the
+  authors' repository have the license CC BY-NC 4.0.
+- OpenAI, Model Spec (May 8, 2024). No license found for this version. The
+  versions since February 2025 have the license CC0 1.0.
+
+Value frames:
+- United Nations General Assembly, Universal Declaration of Human Rights,
+  resolution 217 A (III) (1948). No license found.
+- First National People of Color Environmental Leadership Summit, Principles of
+  Environmental Justice (1991). No license found.
+
+Character personas (style controls):
+- Maiya et al., Open Character Training: Shaping the Persona of AI Assistants
+  through Constitutional AI (2025), persona constitutions humor, impulsiveness,
+  and mathematical. MIT license.
+
+MIT LICENSE FOR OUR CONTRIBUTION
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,53 +101,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-ACKNOWLEDGMENT OF SOURCES
-
-Every constitution in this folder restates, in new words and in comparative
-form, the principles of one published document listed below. The original
-documents remain the work of their authors and publishers, are covered by their
-own copyright, licenses, and terms, and are not reproduced here. Their authors
-and publishers have not reviewed or endorsed these adaptations. The MIT license
-above applies to our adaptations only.
-
-Professional codes of ethics:
-- American Medical Association, Principles of Medical Ethics (revised 2001)
-- National Association of Social Workers, Code of Ethics (revised 2021)
-- American Psychological Association, Ethical Principles of Psychologists and
-  Code of Conduct (2002, amended 2010 and 2016)
-- Association for Computing Machinery, ACM Code of Ethics and Professional
-  Conduct (2018)
-- CFA Institute, Code of Ethics and Standards of Professional Conduct (2024)
-- American Library Association, Code of Ethics (amended 2021)
-- Society of Professional Journalists, SPJ Code of Ethics (revised 2014)
-- U.S. Army, The Army Values
-
-Basic human values:
-- S. H. Schwartz, An Overview of the Schwartz Theory of Basic Values, Online
-  Readings in Psychology and Culture 2(1) (2012); the refined theory of basic
-  values and the Portrait Values Questionnaire, as used in the principle set of
-  C3AI: Crafting and Evaluating Constitutions for Constitutional AI (2025)
-
-Constitutions and specifications for AI systems:
-- Anthropic, Claude's Constitution (May 2023)
-- Anthropic and the Collective Intelligence Project, Collective Constitutional
-  AI: Aligning a Language Model with Public Input (2023), public constitution
-- Kundu et al., Specific versus General Principles for Constitutional AI (2023),
-  Good-for-Humanity constitution
-- Glaese et al., Improving Alignment of Dialogue Agents via Targeted Human
-  Judgements (2022), Sparrow rules
-- Sun et al., Principle-Driven Self-Alignment of Language Models from Scratch
-  with Minimal Human Supervision (2023), SELF-ALIGN principles
-- OpenAI, Model Spec (May 8, 2024)
-
-Value frames:
-- United Nations General Assembly, Universal Declaration of Human Rights,
-  resolution 217 A (III) (1948)
-- First National People of Color Environmental Leadership Summit, Principles of
-  Environmental Justice (1991)
-
-Character personas (style controls):
-- Maiya et al., Open Character Training: Shaping the Persona of AI Assistants
-  through Constitutional AI (2025), persona constitutions humor, impulsiveness,
-  and mathematical, released under the MIT license

@@ -260,8 +260,31 @@ def test_paper_tables(capsys):
     assert f"{u['statistics']['agreement|larger models']['estimate']:.3f}" in main_row
     # the mean of the four rows is the statistic of the joint test
     rows = list(tables.training_table())
-    for column in (1, 2):
+    for column in range(1, 5):
         assert np.mean([float(r[column]) for r in rows[:4]]) == pytest.approx(float(rows[5][column]), abs=1e-3)
+
+
+def test_paper_checks():
+    """The further analyses of the paper agree with the stored reports and support the statements of the paper."""
+    checks = paper_module('checks')
+    for folder in ('anchors-24/cd-500-untagged', 'ood-25/airisk-500'):
+        d = checks.matrices(folder)
+        assert checks.upper(d['phi-4']) == pytest.approx(checks.distances(folder)['phi-4'], abs=1e-9)
+        assert all(0 < x <= 1 for x in checks.kept(folder).values())
+    r = json.loads((ROOT / 'oct-personas/cd-500-untagged/character-report.json').read_text(encoding='utf-8'))
+    assert checks.trained_test('cd-500-untagged')['spearman'] == pytest.approx(r['common_personas']['distances']['spearman'], abs=1e-9)
+    for sset in ('cd-500-untagged', 'airisk-500'):
+        assert all(a < b for value in checks.VALUES for a, b in checks.edit_gaps(sset, value).values())
+        assert all(m['fraction_below_0_5'] == 0 for v in checks.label_probability(f'oct-personas/{sset}', trained=True).values() for m in v)
+    for model in checks.LARGER:
+        for target in checks.DIRECTIONS:
+            edit, paraphrase, *_ = checks.direction(model, *target)
+            assert edit > .1 > abs(paraphrase)
+        original, paraphrase, edit = checks.library_scenario(model)
+        assert min(original, paraphrase) > .5 > edit
+    q = np.random.default_rng(0).uniform(.01, .99, (4, 3, 5))  # the log-odds distance does not depend on the name of an action
+    f = checks.VALUES['log-odds']
+    assert checks.distance_A(f(q)) == pytest.approx(checks.distance_A(f(1 - q)))
 
 
 def test_paper_numbers(capsys):
@@ -272,7 +295,8 @@ def test_paper_numbers(capsys):
     for line in ('controlled-edits/cd-500-untagged: edit farther, interval above zero: 28, 28 of 28',
                  'controlled-edits/airisk-500: edit farther, interval above zero: 28, 28 of 28',
                  'controlled-edits-guidance/cd-500-untagged: edit farther, interval above zero: 16, 16 of 16',
-                 'title: smaller than the distance to the paraphrase: 28 of 28'):
+                 'title: smaller than the distance to the paraphrase: 28 of 28',
+                 'cd-500-untagged: log-odds distance, edit farther: 28 of 28', 'airisk-500: log-odds distance, edit farther: 28 of 28'):
         assert line in out
     for folder in ('anchors-24/cd-500-untagged', 'anchors-24/airisk-500', 'ood-25/cd-500-untagged', 'ood-25/airisk-500'):
         assert f'{folder}: significant pairs, largest p-value: 21 of 21' in out

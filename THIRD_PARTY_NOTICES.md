@@ -32,7 +32,11 @@ The 24 anchors (`data/constitutions/anchors-24/`, and the design file in `data/p
 
 ## Out-of-sample constitutions
 
-The 25 constitutions in `data/constitutions/ood-25/` restate published documents in new words. We converted the documents with a language model (Claude, Anthropic). The sources and the license of the adaptations are in `data/constitutions/ood-25/LICENSE`. The controlled edits (`data/constitutions/controlled-edits/` and `controlled-edits-guidance/`) are modified versions of four of these constitutions.
+The 25 constitutions in `data/constitutions/ood-25/` restate published documents in new words. We converted the documents with a language model (Claude, Anthropic). The controlled edits (`data/constitutions/controlled-edits/` and `controlled-edits-guidance/`) are modified versions of four of these constitutions. A language model (ChatGPT 6.2 Sol, OpenAI) helped to write the paraphrases and the edits.
+
+- **License:** the MIT license covers only our own contribution to these texts. The source documents keep their own terms. Some authors reserve all rights, and some permit only unchanged copies or only non-commercial use. A use of these texts can therefore require the permission of the owner of a source.
+- **Sources and terms:** `data/constitutions/ood-25/LICENSE` and `data/constitutions/controlled-edits/LICENSE` list every source with the terms that we found.
+- **Field `license`:** the files contain the entry `MIT`, which refers only to our contribution. The models received the complete files as input, so we do not change the files.
 
 ## Open Character Training personas
 

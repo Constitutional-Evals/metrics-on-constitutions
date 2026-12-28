@@ -68,7 +68,8 @@ def persona_correlations(sset):
 
 
 def num(x, digits=3):
-    return f'{x:.{digits}f}' if round(x, digits) >= 0 else f'$-{-x:.{digits}f}$'
+    text = f'{abs(x):.{digits}f}'
+    return f'$-{text}$' if x < 0 and float(text) else text
 
 
 def pm(s, digits=3):

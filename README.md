@@ -147,14 +147,16 @@ python scripts/paper/make_figures.py figures/  # figures with results
 
 | Result in the paper | Files |
 |---|---|
-| Agreement of the models, text-based distances, maps, other definitions | `results/anchors-24/`, `results/ood-25/`, `semantic/` |
+| Agreement of the models, text-based distances, maps, other definitions, Gromov–Hausdorff distance, designs of the LLM judge | `results/anchors-24/`, `results/ood-25/`, `semantic/` |
 | Paraphrases and edits | `results/controlled-edits/`, `results/controlled-edits-guidance/` |
 | Random order and metadata | `results/anchors-24-reordered/`, `results/anchors-24-guidance/` |
 | Trained models | `results/oct-personas/` |
 | Prompt with tags | the subfolders `cd-500` of `anchors-24/`, `ood-25/`, `controlled-edits/` and `oct-personas/` in `results/` |
 | Two modes and precision | `results/validation/anchors-24/cd-500-untagged/` |
+| Log-odds distance, direction of the edits, nearest neighbors, source types, further checks of the trained models | computed by `scripts/paper/checks.py` from the exports in `results/` |
+| Effect of the selection of the scenarios | `results/anchors-24/granite-1336/` |
 
-The repository also contains results that are not in the paper: the Gromov–Hausdorff distances and the triplet comparisons between models, other designs of the LLM judge, the measurements on `granite-1336`, and earlier comparisons of the two modes and of the precision with the tagged prompt (`results/validation/cached-vs-full.json` and `results/validation/anchors-24/cd-500/`).
+The repository also contains results that are not in the paper: the triplet comparisons between models, the comparisons of the models on `granite-1336`, and earlier comparisons of the two modes and of the precision with the tagged prompt (`results/validation/cached-vs-full.json` and `results/validation/anchors-24/cd-500/`).
 
 **Measurements.** The following commands repeat the measurement of the out-of-sample set on two GPUs:
 
@@ -183,4 +185,4 @@ tests/                      python -m pytest -q   (tests that require the files 
 
 ## License
 
-The code is released under the MIT license (`LICENSE`). The file `THIRD_PARTY_NOTICES.md` lists the sources and licenses of the scenarios, constitutions and other data.
+The code, the generated scenarios and the measured probabilities are released under the MIT license (`LICENSE`). Other data keep the licenses of their authors. For the 25 converted documents and the controlled edits, the MIT license covers only our own contribution, because the source documents belong to other authors. The file `THIRD_PARTY_NOTICES.md` lists the sources and the terms.

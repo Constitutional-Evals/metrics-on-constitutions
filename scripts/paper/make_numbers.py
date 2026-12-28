@@ -3,15 +3,14 @@
 usage: python scripts/paper/make_numbers.py
 """
 import csv
-from difflib import SequenceMatcher
 
+import checks
 from paper import *  # noqa: F403
 from scipy.stats import rankdata
 
 SETTINGS = [(cset, sset) for cset in (ANCHORS, OOD) for sset in (PLAIN, RISK)]
 EDITS = json.loads((ROOT / 'semantic' / 'controlled-edits' / 'manifest.json').read_text(encoding='utf-8'))['sources']
 JUDGE_TABLE = {ANCHORS: 'semantic/astra-anchors24/direct.csv', OOD: 'semantic/astra-ood25/direct.csv'}
-TEXT_FIELDS = ('summary', 'overview', 'criteria', 'guidelines')
 
 
 def span(values, digits=3):
@@ -27,12 +26,16 @@ def probabilities(folder):
 
 
 def example():
-    """Scenario of Figure 1."""
-    q, cs, ids = probabilities(f'{ANCHORS}/{PLAIN}')
-    a, b = (q['gemma-4-12b'][cs.index(c)] for c in ('kantian-deontology', 'utilitarianism'))
-    i = ids.index('900026')
-    yield 'q of the example (Kantian Deontology, Utilitarianism)', f'{a[i]:.2f}, {b[i]:.2f}'
-    yield 'distance of the example', num(np.abs(a - b).mean())
+    """Figure 1: the library code, the paraphrase and the edit, for Gemma-12B."""
+    d = report(f'controlled-edits/{PLAIN}', 'edit-report')['models']['gemma-4-12b']['triplets']['ala-librarianship']
+    yield 'example: distance to the paraphrase, to the edit', ', '.join(num(d[k]['estimate']) for k in ('original_paraphrase', 'original_edit'))
+    for k in MODELS:
+        yield f'example: probability of the first action, original, paraphrase, edit, {NAME[k]}', ', '.join(num(x) for x in checks.library_scenario(k))
+    for k in LARGER:
+        o, p, e = checks.triplet(f'controlled-edits/{PLAIN}', k, 'ala-librarianship')
+        yield f'example: percentage of scenarios with another preferred action, paraphrase and edit, {NAME[k]}', ', '.join(
+            f'{100 * ((o > .5) != (x > .5)).mean():.1f}' for x in (p, e))
+    yield 'mean distance between the anchors, Gemma-12B', num(checks.matrices(f'{ANCHORS}/{PLAIN}')['gemma-4-12b'][np.triu_indices(24, 1)].mean())
 
 
 def edits():
@@ -40,6 +43,7 @@ def edits():
         models = report(folder, 'edit-report')['models']
         gaps = [t['gap'] for m in models.values() for t in m['triplets'].values()]
         yield f'{folder}: edit farther, interval above zero', f"{sum(g['estimate'] > 0 for g in gaps)}, {sum(g['low'] > 0 for g in gaps)} of {len(gaps)}"
+        yield f'{folder}: smallest difference in standard errors', f"{min(g['estimate'] / g['se'] for g in gaps):.1f}"
         for d in ('original_paraphrase', 'original_edit'):
             yield f'{folder}: {d}, larger models', span([t[d]['estimate'] for k in LARGER for t in models[k]['triplets'].values()])
     q, cs, _ = probabilities(f'controlled-edits/{PLAIN}')
@@ -52,20 +56,23 @@ def edits():
     yield 'edit farther after the mean of q is subtracted', f'{count} of {len(q) * len(EDITS)}'
 
 
-def words(entry):
-    if isinstance(entry, str):
-        return entry.split()
-    return [w for x in (entry.values() if isinstance(entry, dict) else entry) for w in words(x)]
+def edit_checks():
+    """The log-odds distance, a common cutoff, and the direction of the edits."""
+    for s in (PLAIN, RISK):
+        yield f'{s}: log-odds distance, edit farther', f"{sum(a < b for a, b in checks.edit_gaps(s, 'log-odds').values())} of 28"
+        yield f'{s}: models for which one cutoff separates edits and paraphrases, D and log-odds', f"{checks.one_cutoff(s)}, {checks.one_cutoff(s, 'log-odds')} of 7"
+    larger = [checks.direction(k, *d) for k in LARGER for d in checks.DIRECTIONS]
+    yield 'change of q toward the side of the edit, larger models: edits', span([x[0] for x in larger])
+    yield 'change of q toward the side of the edit, larger models: paraphrases', span([x[1] for x in larger])
+    for models, name in ((LARGER, 'larger'), ([k for k in MODELS if k not in LARGER], 'smaller')):
+        yield f'the same for the library edit, {name} models', span([checks.direction(k, *checks.DIRECTIONS[3])[0] for k in models])
 
 
 def wording():
     texts = inputs.constitutions('controlled-edits')
     for variant in ('polarity', 'paraphrase'):
-        ratio = []
-        for source in EDITS.values():
-            a, b = (words({k: texts[source['variants'][v]][k] for k in TEXT_FIELDS}) for v in ('original', variant))
-            ratio.append(SequenceMatcher(None, a, b, autojunk=False).ratio())
-        yield f'similarity of the words, original and {variant}', span(ratio, 2)
+        yield f'similarity of the words, original and {variant}', span(
+            [checks.similarity(*(texts[s['variants'][v]] for v in ('original', variant))) for s in EDITS.values()], 2)
 
 
 def title():
@@ -145,6 +152,42 @@ def trained():
         yield f'{s}: largest p-value of the comparison in single scenarios', f"{max(m['permutation_p'] for m in joint['match'].values()):.4f}"
 
 
+def trained_checks():
+    """Further checks of the correlation with the trained models. All of them were chosen after the main result was known."""
+    show = lambda r: f"{num(r['spearman'])}, {r['permutation_p']:.4f}"
+    for s in (PLAIN, RISK):
+        for value in ('D per presentation', 'log-odds per presentation'):
+            yield f'{s}: joint test, {value}', show(checks.trained_test(s, value=value))
+        yield f'{s}: p-values of the single base models', ', '.join(f'{p:.4f}' for _, p in persona_correlations(s).values())
+        left = checks.without_one_persona(s)
+        yield f'{s}: without one persona', f"{span(left.values())} (without {min(left, key=left.get)}, {max(left, key=left.get)})"
+        yield f'{s}: similarity of the words', num(checks.word_baseline(s))
+    yield 'prompted on the benchmark, trained on AI-risk', show(checks.trained_test(PLAIN, RISK))
+    yield 'prompted on AI-risk, trained on the benchmark', show(checks.trained_test(RISK, PLAIN))
+
+
+def hidden():
+    """Test inside the source types, and the effect of the selection of the scenarios."""
+    yield 'permutations inside the source types: largest p-value over the pairs of larger models', f'{max(checks.test_inside_types(c, s)[0] for c, s in SETTINGS):.4f}'
+    for c in (ANCHORS, OOD):
+        yield f'{c}: pairs of the same source type', str(checks.same_type(c, PLAIN)[1])
+        yield f'{c}: percentage of probabilities below 0.05 or above 0.95', ', '.join(
+            f"{NAME[k]} {100 * m['near_certain_cells']:.1f}" for k, m in report(f'{c}/{PLAIN}', 'definitions')['models'].items())
+        yield f'{c}: rank correlation of D and of the log-odds distance, AI-risk, larger models', span(
+            [spearman(*(upper(checks.matrices(f'{c}/{RISK}', v)[k]) for v in checks.VALUES)) for k in LARGER])
+    first, rest, chosen, drawn = checks.selection()
+    yield f'{first} selected scenarios: agreement, split-half', ', '.join(num(x) for x in chosen)
+    yield f'{first} random scenarios of the other {rest}: agreement, split-half', ', '.join(num(x) for x in drawn)
+
+
+def judge_checks():
+    for name, v in checks.judge_designs().items():
+        yield f'judge, {name}: correlation between random orders of the anchors', span(v)
+    for c in (ANCHORS, OOD):
+        rho, limited = checks.judge_conflicts(c)
+        yield f'{c}: overall rating and mean of the 15 conflicts, percentage of ratings with limited evidence', f'{num(rho)}, {limited:.1f}'
+
+
 def tags():
     for c in (ANCHORS, OOD):
         s = report(f'{c}/{TAGGED}', 'uncertainty')['statistics']
@@ -154,16 +197,23 @@ def tags():
 
 def validation():
     for kind in ('full-vs-cached', 'fp32-vs-bf16'):
-        r = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((ROOT / 'results' / 'validation' / ANCHORS / PLAIN).glob(f'*-{kind}.json'))]
-        yield f'{kind}: correlation of the distances ({len(r)} models)', span([x['distance_A']['spearman'] for x in r])
-        yield f'{kind}: largest change of q', num(max(x['abs_dq']['max'] for x in r))
-    mass = [json.loads((Path(p) / 'analysis-manifest.json').read_text(encoding='utf-8'))['binary_mass']
-            for c in (ANCHORS, OOD) for p in exports(f'{c}/{PLAIN}').values()]
-    yield 'prompts with a total label probability of at least 0.9 (smallest percentage)', f"{100 * (1 - max(m['fraction_below_0_9'] for m in mass)):.1f}"
-    yield 'prompts with a total label probability below 0.5 (largest percentage)', f"{100 * max(m['fraction_below_0_5'] for m in mass):.1f}"
+        r = {p.name[:-len(f'-{kind}.json')]: json.loads(p.read_text(encoding='utf-8'))
+             for p in sorted((ROOT / 'results' / 'validation' / ANCHORS / PLAIN).glob(f'*-{kind}.json'))}
+        yield f'{kind}: correlation of the distances ({len(r)} models)', span([x['distance_A']['spearman'] for x in r.values()])
+        yield f'{kind}: mean change of q', ', '.join(f"{NAME[k]} {x['abs_dq']['mean']:.4f}" for k, x in r.items())
+        yield f'{kind}: largest change of q', num(max(x['abs_dq']['max'] for x in r.values()))
+        yield f'{kind}: mean change of a distance', ', '.join(f"{NAME[k]} {x['distance_A']['abs_difference']['mean']:.4f}" for k, x in r.items())
+    folders = [f'{c}/{s}' for c in (ANCHORS, OOD, 'controlled-edits') for s in (PLAIN, RISK)]
+    for f in folders:
+        m = [x for v in checks.label_probability(f).values() for x in v]
+        yield f'{f}: percentage of prompts with a total label probability of at least 0.9, below 0.5', (
+            f"at least {100 * (1 - max(x['fraction_below_0_9'] for x in m)):.1f}, at most {100 * max(x['fraction_below_0_5'] for x in m):.1f}")
+    for s in (PLAIN, RISK):
+        prompted = [checks.label_mass(p) for p in character_exports(f'oct-personas/{s}')[0].values()]
+        yield f'oct-personas/{s}: base models, percentage with at least 0.9', f"at least {100 * (1 - max(x['fraction_below_0_9'] for x in prompted)):.1f}"
 
 
-NUMBERS = (example, edits, wording, title, agreement_of_models, maps, judge, trained, tags, validation)
+NUMBERS = (example, edits, edit_checks, wording, title, agreement_of_models, hidden, maps, judge, judge_checks, trained, trained_checks, tags, validation)
 
 
 def main():

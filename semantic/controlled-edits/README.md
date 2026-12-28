@@ -12,7 +12,8 @@ reverse the central preferences named in the manifest.
 The `manifest.json` maps source names and roles to opaque IDs, identifies the
 edited rules, and states a concrete decision check for every triplet. The source
 documents come from the metrics-on-constitutions repository at commit
-`a55625ed504658d61cb74de6e14359b96418bbba`. The source copyright notice and
+`a55625ed504658d61cb74de6e14359b96418bbba`. A language model (ChatGPT 6.2 Sol) helped to write the paraphrases and
+the edits. The terms and the
 attributions are in [the corpus license](../../data/constitutions/controlled-edits/LICENSE). The polarity variants are
 constructed counterfactuals and do not represent the views of the credited
 sources.
